@@ -12,10 +12,12 @@ Build a trustworthy, browsable, reproducible atlas of AI model demonstrations, p
 4. Keep secrets, personal data, private prompts, private customer assets, and API keys out of the repository.
 5. Respect model, dataset, image, font, and source-content licenses. Attribute upstream creators.
 6. Prefer portable Markdown + YAML metadata. Do not make content dependent on one agent vendor.
-7. Keep the website static-first, accessible, responsive, and usable without API keys.
-8. Do not claim "one-click generation" means a free generation endpoint exists. The website's Remix action copies or prepares a prompt locally; actual generation happens in the user's chosen model/tool.
-9. Do not add dependencies or build tooling without explaining the value and maintenance cost in the PR.
-10. Preserve existing user work. Never force-push, rewrite history, or delete content without explicit maintainer approval.
+7. Keep original creator, submitter, verifier, and upstream source as distinct attribution roles; never silently transfer authorship.
+8. Publish public profile/contact links only with the named person's explicit consent. Never infer or expose private email, phone, or account details.
+9. Keep the website static-first, accessible, responsive, and usable without API keys.
+10. Do not claim "one-click generation" means a free generation endpoint exists. The website's Remix action copies or prepares a prompt locally; actual generation happens in the user's chosen model/tool.
+11. Do not add dependencies or build tooling without explaining the value and maintenance cost in the PR.
+12. Preserve existing user work. Never force-push, rewrite history, or delete content without explicit maintainer approval.
 
 ## Before editing
 - Inspect the relevant files, existing conventions, and git diff.
