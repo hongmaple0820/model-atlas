@@ -1,0 +1,39 @@
+# Content taxonomy / 内容目录规范
+
+ModelAtlas uses a small, predictable taxonomy. Keep content files portable and machine-readable.
+
+```text
+assets/brand/                 official logo, favicon, brand tokens
+catalog/
+  demos/<category>/<slug>/    README.md + metadata.yaml + assets/
+  prompts/<category>/<slug>/  PROMPT.md + metadata.yaml + assets/
+  workflows/<category>/<slug>/ README.md + metadata.yaml + assets/
+schemas/                      JSON schemas for catalog metadata
+skills/<skill-name>/          SKILL.md + optional references/
+docs/
+  data/catalog.js             website catalog index (single source for cards)
+  templates/                  contribution templates
+  guides/                     bilingual usage and integration guides
+```
+
+## Categories
+
+- Demos: `image`, `video`, `audio`, `text`, `code`, `multimodal`, `3d`, `automation`, `research`.
+- Prompts: `image`, `video`, `writing`, `coding`, `reasoning`, `audio`, `design`, `productivity`.
+- Workflows: `content`, `development`, `research`, `knowledge`, `automation`.
+
+## Stable IDs
+Use `<category>-<short-slug>` as the content ID, e.g. `image-editorial-product-shot`. IDs are immutable once published; use redirects/aliases if a slug must change.
+
+## Metadata contract
+Every item must have: `id`, `title`, `summary`, `category`, `status`, `created`, `updated`, `author`, `tags`, `license`, `source`. Demos additionally need `model`, `settings`, `reproduction`, and `evidence`. Prompts additionally need `variables`, `prompt_file`, and `tested_models`.
+
+## Asset rules
+- Keep assets next to the item that uses them.
+- Use descriptive kebab-case filenames and web-friendly formats (SVG, WebP, PNG, JPG).
+- Include `ALT` text and source/license notes.
+- Do not commit generated binaries that can be recreated cheaply unless they are the actual demo output.
+- Never hotlink an asset without permission or a stable license.
+
+## Quality and discovery
+The website index at `docs/data/catalog.js` is the single source for gallery cards. Full instructions live in each item's Markdown. Do not duplicate full prompt bodies in the index. Every listing must link to a real file and declare its evidence state.
