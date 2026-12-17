@@ -5,7 +5,7 @@ ModelAtlas uses a small, predictable taxonomy. Keep content files portable and m
 ```text
 assets/brand/                 official logo, favicon, brand tokens
 catalog/
-  demos/<category>/<slug>/    README.md + metadata.yaml + assets/
+  demos/<category>/<slug>/    index.html + static assets (hosted demo entry)
   prompts/<category>/<slug>/  PROMPT.md + metadata.yaml + assets/
   workflows/<category>/<slug>/ README.md + metadata.yaml + assets/
 schemas/                      JSON schemas for catalog metadata
@@ -44,7 +44,7 @@ Published demos and prompts carry a semantic `version`, ISO `updatedAt`, an appe
 - Never hotlink an asset without permission or a stable license.
 
 ## Quality and discovery
-The website index at `docs/data/catalog.js` is the single source for gallery cards. Full instructions live in each item's Markdown. Do not duplicate full prompt bodies in the index. Every listing must link to a real file and declare its evidence state.
+The website index at `docs/data/catalog.js` is the single source for gallery cards and showcase metadata. Each work may have internal static hosting, an external website, a video/social platform, or an image gallery. Keep full source notes and creator-provided prompt text in the item record or its canonical Markdown file. Never fabricate an experience URL or original prompt.
 
 
 ## Model and provider directory
@@ -55,11 +55,14 @@ The provider directory is a discovery index, not a benchmark or a mirror of vend
 ## Platform information architecture
 
 The website is organized around user jobs rather than repository documentation:
-- Discover: goal-first entry, global search and curated discovery paths.
-- Models: provider index today; exact versioned model entities are the next data-layer milestone.
-- Examples: real outputs with model/settings/reproduction/evidence metadata.
-- Prompts: searchable, reusable prompts with local variable remix.
-- Workflows: repeatable multi-step recipes with tools, handoffs and verification.
+- Discover: a work-first entry point with searchable demos, creator links and original prompts.
+- Works / Demos: internal static demos, external sites, social/video demonstrations and image galleries.
+- Original prompts: preserve source wording and language; derivative/remixed prompts must be labelled separately.
+- Creators & provenance: creator profile, project website, original post, source code and documentation.
+- Workflows: repeatable multi-step recipes that explain how a work was made.
+- Models & tools: supporting entities connected to works, not the primary homepage destination.
 - Agent access: skills and machine-readable data; MCP/API must remain labelled planned until operationally implemented.
+
+See [SHOWCASE_SCHEMA.md](SHOWCASE_SCHEMA.md) for the work-first data contract, delivery modes, attribution and static-demo security rules.
 
 Do not display fabricated popularity counts, benchmark scores, model prices, user ratings or availability. When the data is not yet collected, show an honest empty or planned state.
