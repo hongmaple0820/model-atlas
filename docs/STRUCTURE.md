@@ -28,6 +28,10 @@ Use `<category>-<short-slug>` as the content ID, e.g. `image-editorial-product-s
 ## Metadata contract
 Every item must have: `id`, `title`, `summary`, `category`, `status`, `created`, `updated`, `author`, `tags`, `license`, `source`. Demos additionally need `model`, `settings`, `reproduction`, and `evidence`. Prompts additionally need `variables`, `prompt_file`, and `tested_models`.
 
+## Creator profiles and attribution
+
+The shared `window.MODELATLAS_AUTHORS` registry stores opt-in public creator profiles. Every demo and prompt references a profile via `authorId`; optional `contributors` credit co-authors. `attribution.workType` must be `original`, `adapted`, or `curated`; `submittedBy` and `license` are required. Optional public profile/contact links must use HTTPS and must be published only with the named person's consent. Keep original creator, submitter, verifier, and upstream source as distinct roles.
+
 ## Asset rules
 - Keep assets next to the item that uses them.
 - Use descriptive kebab-case filenames and web-friendly formats (SVG, WebP, PNG, JPG).
