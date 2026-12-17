@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-  <title id="title">ModelAtlas mark</title><desc id="desc">An open atlas book with a central navigation star and orbital path.</desc>
-  <defs><linearGradient id="cover" x1="18" y1="18" x2="108" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#244C43"/><stop offset="1" stop-color="#142C35"/></linearGradient></defs>
+  <title id="title">ModelAtlas mark</title>
+  <desc id="desc">An open atlas book with a central navigation star and orbital path.</desc>
+  <defs>
+    <linearGradient id="cover" x1="18" y1="18" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#244C43"/><stop offset="1" stop-color="#142C35"/>
+    </linearGradient>
+  </defs>
   <rect x="5" y="5" width="118" height="118" rx="30" fill="#F4F1E8"/>
   <path d="M25 39c14-7 27-5 39 4v55c-12-9-25-11-39-4V39Z" fill="url(#cover)" stroke="#244C43" stroke-width="3" stroke-linejoin="round"/>
   <path d="M103 39c-14-7-27-5-39 4v55c12-9 25-11 39-4V39Z" fill="#D7E6D9" stroke="#244C43" stroke-width="3" stroke-linejoin="round"/>
