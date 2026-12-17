@@ -10,10 +10,10 @@
   const compareHost=document.createElement("section"); compareHost.className="model-compare-tray"; compareHost.id="modelCompareTray"; $("modelGrid").after(compareHost);
   providers.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;providerFilter.append(o);});
   function render(){
-    const q=$("modelSearch").value.trim().toLowerCase(),provider=providerFilter.value,modality=$("modalityFilter").value,access=$("accessFilter").value;
+    const q=$("modelSearch").value.trim().toLowerCase(),provider=providerFilter.value,modality=$("modalityFilter").value,access=$("accessFilter").value,capability=$("capabilityFilter").value;
     const filtered=models.filter(m=>{
       const hay=[m.name,m.modelId,m.family,m.summary,m.summaryZh,...m.capabilities].join(" ").toLowerCase();
-      return (!q||hay.includes(q))&&(provider==="all"||m.providerId===provider)&&(modality==="all"||m.inputModalities.includes(modality)||m.outputModalities.includes(modality))&&(access==="all"||m.accessType===access);
+      return (!q||hay.includes(q))&&(provider==="all"||m.providerId===provider)&&(modality==="all"||m.inputModalities.includes(modality)||m.outputModalities.includes(modality))&&(access==="all"||m.accessType===access)&&(capability==="all"||m.capabilities.includes(capability));
     });
     $("modelCount").textContent=String(filtered.length).padStart(2,"0");
     $("providerCount").textContent=String(new Set(filtered.map(m=>m.providerId)).size).padStart(2,"0");
@@ -24,7 +24,7 @@
     }).join(""):'<div class="model-empty">没有匹配的模型记录。可调整筛选条件，或提交官方来源供收录。</div>';
     renderCompare();
   }
-  ["modelSearch","providerFilter","modalityFilter","accessFilter"].forEach(id=>$(id).addEventListener(id==="modelSearch"?"input":"change",render));
+  ["modelSearch","providerFilter","modalityFilter","accessFilter","capabilityFilter"].forEach(id=>$(id).addEventListener(id==="modelSearch"?"input":"change",render));
   $("modelGrid").addEventListener("change",e=>{const c=e.target.closest("[data-compare]");if(!c)return;if(c.checked){if(selected.size>=4){c.checked=false;return;}selected.add(c.dataset.compare);}else selected.delete(c.dataset.compare);renderCompare();});
   $("modelGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="已复制";}catch{b.textContent="复制失败";}});
   function renderCompare(){const chosen=models.filter(m=>selected.has(m.id));compareHost.innerHTML=chosen.length?`<div class="compare-head"><div><span class="section-index">COMPARE / 模型对比</span><h2>已选择 ${chosen.length} / 4 个模型</h2></div><button type="button" id="clearCompare">清空</button></div><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>比较项</th>${chosen.map(m=>`<th>${esc(m.name)}</th>`).join("")}</tr></thead><tbody>${[["API ID",m=>m.modelId],["厂商",m=>providerById.get(m.providerId)?.name||m.providerId],["上下文",m=>m.contextWindow?m.contextWindow.toLocaleString()+" tokens":"未提供"],["最大输出",m=>m.maxOutput?m.maxOutput.toLocaleString()+" tokens":"未提供"],["输入",m=>m.inputModalities.join(", ")],["输出",m=>m.outputModalities.join(", ")],["访问方式",m=>m.accessType],["输入价格",m=>m.pricing?"$"+m.pricing.inputPerMillionUsd:"未提供"],["输出价格",m=>m.pricing?"$"+m.pricing.outputPerMillionUsd:"未提供"],["证据",m=>m.sourceType],["复核日期",m=>m.reviewedAt]].map(row=>`<tr><th>${row[0]}</th>${chosen.map(m=>`<td>${esc(row[1](m))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:"";const clear=document.getElementById("clearCompare");if(clear)clear.addEventListener("click",()=>{selected.clear();render();});}
@@ -32,5 +32,6 @@
   if(params.has("q")) $("modelSearch").value=params.get("q");
   if(params.has("modality")) $("modalityFilter").value=params.get("modality");
   if(params.has("provider")) providerFilter.value=params.get("provider");
+  if(params.has("capability")) $("capabilityFilter").value=params.get("capability");
   render();
 })();
