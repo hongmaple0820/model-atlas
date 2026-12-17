@@ -32,6 +32,10 @@ for (const [index, entry] of entries.entries()) {
     assert.ok(entry.attribution && ["original", "adapted", "curated"].includes(entry.attribution.workType), `${where}: attribution.workType must be original, adapted, or curated`);
     assert.ok(entry.attribution.submittedBy && entry.attribution.license, `${where}: submitter and content license are required`);
   }
+  for (const relation of entry.relations || []) {
+    assert.ok(["derivedFrom", "inspiredBy", "basedOn", "integrates", "supersedes", "related"].includes(relation.type), `${where}: unsupported relation type ${relation.type}`);
+    assert.ok(relation.targetId && relation.targetId !== entry.id, `${where}: relation targetId is required and cannot reference itself`);
+  }
   for (const contributor of entry.contributors || []) {
     assert.ok(contributor.name && contributor.name.trim(), `${where}: contributor needs a name`);
     if (contributor.url) assert.ok(contributor.url.startsWith("https://"), `${where}: contributor profile must use HTTPS`);
@@ -39,6 +43,18 @@ for (const [index, entry] of entries.entries()) {
   assert.ok(allowedTypes.has(entry.type), `${where}: unsupported type ${entry.type}`);
   assert.ok(allowedStatuses.has(entry.status), `${where}: unsupported status ${entry.status}`);
   assert.ok(entry.title && entry.summary, `${where}: title and summary are required`);
+  if (["demo", "prompt"].includes(entry.type)) {
+    assert.match(entry.version || "", /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, `${where}: version must use semantic version format`);
+    assert.match(entry.updatedAt || "", /^\d{4}-\d{2}-\d{2}$/, `${where}: updatedAt must be YYYY-MM-DD`);
+    assert.ok(Array.isArray(entry.changelog) && entry.changelog.length > 0, `${where}: changelog must contain at least one release`);
+    assert.ok(entry.changelog.some(release => release.version === entry.version), `${where}: changelog must include the current version`);
+    for (const release of entry.changelog) {
+      assert.match(release.version || "", /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, `${where}: invalid changelog version`);
+      assert.match(release.date || "", /^\d{4}-\d{2}-\d{2}$/, `${where}: changelog date must be YYYY-MM-DD`);
+      assert.ok(release.note && release.note.trim(), `${where}: changelog note is required`);
+    }
+    assert.ok(Array.isArray(entry.relations), `${where}: relations must be an array`);
+  }
   assert.ok(Array.isArray(entry.tags), `${where}: tags must be an array`);
   assert.match(entry.source || "", /^https:\/\//, `${where}: source must be an HTTPS URL`);
   if (entry.type === "prompt") {
@@ -56,4 +72,5 @@ for (const [index, entry] of entries.entries()) {
     assert.ok(entry.model && entry.testedAt && entry.reproduction, `${where}: verified demos require model, testedAt, and reproduction metadata`);
   }
 }
+for (const entry of entries) for (const relation of entry.relations || []) assert.ok(ids.has(relation.targetId), `entry ${entry.id}: relation target ${relation.targetId} does not exist in the catalog`);
 console.log(`ModelAtlas catalog validation passed: ${entries.length} entries, ${ids.size} unique IDs.`);
