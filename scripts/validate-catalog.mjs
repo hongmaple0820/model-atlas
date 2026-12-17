@@ -1,0 +1,41 @@
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+
+const source = await readFile(new URL("../docs/data/catalog.js", import.meta.url), "utf8");
+const sandbox = { window: {} };
+vm.runInNewContext(source, sandbox, { timeout: 1000 });
+const entries = sandbox.window.MODELATLAS_CATALOG;
+assert.ok(Array.isArray(entries), "catalog must define window.MODELATLAS_CATALOG");
+assert.ok(entries.length > 0, "catalog must not be empty");
+
+const allowedTypes = new Set(["demo", "prompt", "workflow", "skill"]);
+const allowedStatuses = new Set(["verified", "community-reported", "illustrative", "needs-review"]);
+const ids = new Set();
+for (const [index, entry] of entries.entries()) {
+  const where = `catalog entry #${index + 1}`;
+  assert.equal(typeof entry.id, "string", `${where}: id is required`);
+  assert.match(entry.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${where}: id must be kebab-case`);
+  assert.ok(!ids.has(entry.id), `${where}: duplicate id ${entry.id}`);
+  ids.add(entry.id);
+  assert.ok(allowedTypes.has(entry.type), `${where}: unsupported type ${entry.type}`);
+  assert.ok(allowedStatuses.has(entry.status), `${where}: unsupported status ${entry.status}`);
+  assert.ok(entry.title && entry.summary, `${where}: title and summary are required`);
+  assert.ok(Array.isArray(entry.tags), `${where}: tags must be an array`);
+  assert.match(entry.source || "", /^https:\/\//, `${where}: source must be an HTTPS URL`);
+  if (entry.type === "prompt") {
+    assert.ok(entry.prompt && entry.prompt.trim(), `${where}: prompt body is required`);
+    const declared = new Set((entry.variables || []).map(v => v.name));
+    for (const variable of entry.prompt.matchAll(/{{\s*([a-zA-Z0-9_]+)\s*}}/g)) {
+      assert.ok(declared.has(variable[1]), `${where}: undeclared prompt variable ${variable[1]}`);
+    }
+    for (const v of entry.variables || []) {
+      assert.match(v.name || "", /^[a-zA-Z0-9_]+$/, `${where}: invalid variable name`);
+      assert.ok(v.label, `${where}: variable ${v.name} needs a label`);
+    }
+  }
+  if (entry.type === "demo" && entry.status === "verified") {
+    assert.ok(entry.model && entry.testedAt && entry.reproduction, `${where}: verified demos require model, testedAt, and reproduction metadata`);
+  }
+}
+console.log(`ModelAtlas catalog validation passed: ${entries.length} entries, ${ids.size} unique IDs.`);
