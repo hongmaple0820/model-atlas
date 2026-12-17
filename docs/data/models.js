@@ -102,7 +102,7 @@ window.MODELATLAS_MODELS = [
     relations: [],
     sourceType: "vendor-claim",
     reviewedAt: "2026-12-17"
-  }
+  },
   {
     id: "openai-gpt-6-3-astra",
     providerId: "openai",
