@@ -19,6 +19,11 @@
 - 工作流：`catalog/workflows/<category>/<slug>/`
 - Agent Skill：`skills/<skill-name>/SKILL.md`
 
+### 作者署名与内容来源
+- 原作者与提交者必须分开记录；共同作者、整理者、验证者和上游来源按实际角色标注。
+- 作者主页、GitHub、公开联系入口均为选填；仅在本人明确同意公开时展示，禁止推断或公开私人邮箱、电话及账号信息。
+- 明确标注原创、改编或整理，并填写内容许可证；改编内容同时保留原作者署名。
+
 ### 提交流程
 1. Fork 仓库并创建分支。
 2. 复制对应模板，填写完整元数据。
@@ -51,6 +56,9 @@ Contributions of reproducible demos, prompts, workflows, agent skills, fixes, an
 - Prompts: `catalog/prompts/<category>/<slug>/`
 - Workflows: `catalog/workflows/<category>/<slug>/`
 - Agent skills: `skills/<skill-name>/SKILL.md`
+
+### Creator attribution
+Credit original creators separately from submitters. Identify co-authors, curators, verifiers, and upstream sources by role. Public profile/contact links are optional and require explicit consent. Never infer or expose private contact details. Declare original/adapted/curated status and the content license.
 
 ### Pull request checklist
 Describe what is added, how it was tested, exact reproduction steps, asset attribution/license, and known limitations. Use lowercase kebab-case names and keep metadata complete.
