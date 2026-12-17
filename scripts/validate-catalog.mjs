@@ -152,14 +152,24 @@ for (const [index, entry] of entries.entries()) {
       assert.ok(v.label, `${where}: variable ${v.name} needs a label`);
     }
   }
-  const urlFields = ["previewUrl", "embedUrl"];
+  const urlFields = ["previewUrl", "embedUrl", "coverImage"];
   if (entry.demo !== undefined) {
     assert.ok(entry.type === "demo" && entry.demo && typeof entry.demo === "object", `${where}: demo presentation metadata is only valid on demo entries`);
     assert.ok(["hosted-static", "external-site", "video", "image-gallery", "interactive-embed"].includes(entry.demo.mode), `${where}: unsupported demo.mode`);
     for (const field of urlFields) if (entry.demo[field] !== undefined) assert.match(entry.demo[field], /^https:\/\//, `${where}: demo.${field} must be HTTPS`);
     if (entry.demo.embedUrl) assert.equal(entry.demo.embedAllowed, true, `${where}: embedUrl requires explicit embedAllowed consent/verification`);
     if (entry.demo.embedAllowed !== undefined) assert.equal(typeof entry.demo.embedAllowed, "boolean", `${where}: embedAllowed must be boolean`);
-    if (entry.demo.entryFile !== undefined) assert.match(entry.demo.entryFile, /^[a-zA-Z0-9_./-]+$/, `${where}: entryFile must be a relative path`);
+    if (entry.demo.entryFile !== undefined) {
+      assert.match(entry.demo.entryFile, /^[a-zA-Z0-9_./-]+$/, `${where}: entryFile must be a relative path`);
+      assert.ok(!entry.demo.entryFile.split("/").includes("..") && !entry.demo.entryFile.startsWith("/"), `${where}: entryFile cannot escape its demo directory`);
+    }
+    if (entry.demo.hostedPath !== undefined) {
+      assert.match(entry.demo.hostedPath, /^demos\/[a-z0-9-]+\/[a-z0-9-]+\/$/, `${where}: hostedPath must point to a catalog-owned demos directory`);
+    }
+    if (entry.demo.platform !== undefined) assert.ok(["custom", "bilibili", "douyin", "x", "youtube", "vimeo", "github", "other"].includes(entry.demo.platform), `${where}: unsupported demo.platform`);
+    if (entry.demo.mode === "hosted-static") assert.ok(entry.demo.hostedPath || entry.demo.previewUrl, `${where}: hosted-static demos need hostedPath or previewUrl`);
+    if (entry.demo.mode === "external-site") assert.ok(entry.demo.previewUrl || entry.demo.externalUrl, `${where}: external-site demos need a previewUrl or externalUrl`);
+    if (entry.demo.mode === "video") assert.ok(entry.demo.previewUrl || entry.demo.externalUrl, `${where}: video demos need a previewUrl or externalUrl`);
   }
   if (entry.links !== undefined) {
     assert.ok(entry.links && typeof entry.links === "object" && !Array.isArray(entry.links), `${where}: links must be an object`);
