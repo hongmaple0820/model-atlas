@@ -32,6 +32,10 @@ Every item must have: `id`, `title`, `summary`, `category`, `status`, `created`,
 
 The shared `window.MODELATLAS_AUTHORS` registry stores opt-in public creator profiles. Every demo and prompt references a profile via `authorId`; optional `contributors` credit co-authors. `attribution.workType` must be `original`, `adapted`, or `curated`; `submittedBy` and `license` are required. Optional public profile/contact links must use HTTPS and must be published only with the named person's consent. Keep original creator, submitter, verifier, and upstream source as distinct roles.
 
+## Versioning and provenance graph
+
+Published demos and prompts carry a semantic `version`, ISO `updatedAt`, an append-only `changelog`, and a `relations` array. Each relation uses a typed edge (`derivedFrom`, `inspiredBy`, `basedOn`, `integrates`, `supersedes`, or `related`) with a stable `targetId` and optional explanation. Targets must exist in the catalog; self-links and dangling references fail validation. Keep historical release notes rather than silently replacing published history. This static graph works on GitHub Pages without a backend.
+
 ## Asset rules
 - Keep assets next to the item that uses them.
 - Use descriptive kebab-case filenames and web-friendly formats (SVG, WebP, PNG, JPG).
