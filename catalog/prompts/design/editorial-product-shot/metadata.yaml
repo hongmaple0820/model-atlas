@@ -1,0 +1,16 @@
+id: design-editorial-product-shot
+title: "Editorial product photography"
+title_zh: "杂志风产品摄影"
+summary: "A reusable art-direction prompt for premium, realistic product photography."
+summary_zh: "用于高质感、真实产品摄影的可复用视觉指导提示词。"
+category: design
+status: illustrative
+created: "2026-12-17"
+updated: "2026-12-17"
+author: "hongmaple"
+tags: [image, photography, product, art-direction]
+license: "CC-BY-4.0"
+source: "Original ModelAtlas contribution"
+prompt_file: PROMPT.md
+variables: [product, surface, palette, aspect_ratio]
+tested_models: []
