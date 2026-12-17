@@ -1,4 +1,6 @@
-# ModelAtlas / 模型图鉴
+# <img src="assets/brand/model-atlas-mark.svg" width="36" alt="ModelAtlas logo" align="center"> ModelAtlas / 模型图鉴
+
+[简体中文](README.zh-CN.md) · [English](README.md)
 
 > **Explore Models. Discover Possibilities.**  
 > 探索模型 · 发现 AI 的无限可能
@@ -20,6 +22,9 @@ ModelAtlas 是一个开放、可复现、面向实践的 AI 模型案例与提�
 - [Workflows / 工作流](catalog/workflows/)
 - [Agent skills / Agent 技能](skills/)
 - [Contribution guide / 贡献指南](CONTRIBUTING.md)
+- [Agent integration / Agent 接入](docs/guides/AGENT-INTEGRATION.md)
+- [Skill library / Skills 库](skills/README.md)
+- [Website deployment / 官网部署](docs/DEPLOYMENT.md)
 
 ## Principles / 项目原则
 
