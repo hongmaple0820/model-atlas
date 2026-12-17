@@ -7,7 +7,9 @@ on:
       - "docs/data/catalog.js"
       - "docs/data/models.js"
       - "docs/**/*.js"
+      - "docs/demos/**"
       - "scripts/**"
+      - ".github/ISSUE_TEMPLATE/**"
       - ".github/workflows/validate.yml"
 jobs:
   validate-catalog:
@@ -21,3 +23,5 @@ jobs:
         run: node --check docs/site.js && node --check docs/item.js && node --check docs/providers.js && node --check docs/models.js && node --check docs/model-detail.js
       - name: Validate catalog metadata and prompt variables
         run: node scripts/validate-catalog.mjs
+      - name: Validate hosted demo files
+        run: node scripts/validate-showcases.mjs
