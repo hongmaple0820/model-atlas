@@ -1,5 +1,6 @@
 (() => {
   const catalog = Array.isArray(window.MODELATLAS_CATALOG) ? window.MODELATLAS_CATALOG : [];
+  const authors = Array.isArray(window.MODELATLAS_AUTHORS) ? window.MODELATLAS_AUTHORS : [];
   const root = document.getElementById("itemDetail");
   const lang = (navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en";
   const params = new URLSearchParams(location.search);
