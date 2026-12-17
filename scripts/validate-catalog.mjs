@@ -22,6 +22,44 @@ for (const provider of providers) {
   assert.ok(provider.notes && provider.notesZh, `provider ${provider.id}: bilingual editorial notes are required`);
   assert.match(provider.reviewedAt || "", /^\d{4}-\d{2}-\d{2}$/, `provider ${provider.id}: reviewedAt must be YYYY-MM-DD`);
 }
+
+const modelsSource = await readFile(new URL("../docs/data/models.js", import.meta.url), "utf8");
+const modelSandbox = { window: {} };
+vm.runInNewContext(modelsSource, modelSandbox, { timeout: 1000 });
+const models = modelSandbox.window.MODELATLAS_MODELS;
+assert.ok(Array.isArray(models), "model registry must define window.MODELATLAS_MODELS");
+assert.ok(models.length > 0, "model registry must not be empty");
+const modelIds = new Set();
+const exactModelIds = new Set();
+const allowedModalities = new Set(["text", "image", "audio", "video", "document", "spatial"]);
+const allowedAccessTypes = new Set(["proprietary-api", "open-weights", "open-api", "local"]);
+const allowedLifecycles = new Set(["active", "preview", "deprecated", "retired", "unknown"]);
+for (const [index, model] of models.entries()) {
+  const where = `model record #${index + 1}`;
+  assert.match(model.id || "", /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${where}: id must be kebab-case`);
+  assert.ok(!modelIds.has(model.id), `${where}: duplicate model record id ${model.id}`);
+  modelIds.add(model.id);
+  assert.ok(providerIds.has(model.providerId), `${where}: providerId must reference a registered provider`);
+  assert.ok(model.name && model.name.trim(), `${where}: name is required`);
+  assert.ok(model.modelId && model.modelId.trim(), `${where}: exact modelId is required`);
+  assert.ok(!exactModelIds.has(model.modelId), `${where}: duplicate exact modelId ${model.modelId}`);
+  exactModelIds.add(model.modelId);
+  assert.ok(model.family && model.releaseVersion, `${where}: family and releaseVersion are required`);
+  assert.ok(allowedLifecycles.has(model.lifecycle), `${where}: invalid lifecycle`);
+  assert.ok(allowedAccessTypes.has(model.accessType), `${where}: invalid accessType`);
+  assert.ok(["open", "closed", "unknown"].includes(model.weights), `${where}: weights must be open, closed, or unknown`);
+  assert.ok(Array.isArray(model.inputModalities) && model.inputModalities.length, `${where}: inputModalities are required`);
+  assert.ok(Array.isArray(model.outputModalities) && model.outputModalities.length, `${where}: outputModalities are required`);
+  for (const modality of [...model.inputModalities, ...model.outputModalities]) assert.ok(allowedModalities.has(modality), `${where}: unsupported modality ${modality}`);
+  assert.ok(Array.isArray(model.capabilities), `${where}: capabilities must be an array`);
+  assert.ok(Array.isArray(model.accessChannels) && model.accessChannels.length, `${where}: accessChannels are required`);
+  assert.ok(model.license && model.license.trim(), `${where}: license/access terms must be stated`);
+  assert.ok(model.summary && model.summaryZh, `${where}: bilingual summaries are required`);
+  assert.match(model.officialUrl || "", /^https:\/\//, `${where}: officialUrl must be HTTPS`);
+  assert.ok(["vendor-claim", "community-reported", "independently-tested"].includes(model.sourceType), `${where}: sourceType must identify evidence class`);
+  assert.match(model.reviewedAt || "", /^\d{4}-\d{2}-\d{2}$/, `${where}: reviewedAt must be YYYY-MM-DD`);
+}
+
 const entries = sandbox.window.MODELATLAS_CATALOG;
 const authors = sandbox.window.MODELATLAS_AUTHORS || [];
 assert.ok(Array.isArray(entries), "catalog must define window.MODELATLAS_CATALOG");
