@@ -1,5 +1,6 @@
 (() => {
   const catalog = Array.isArray(window.MODELATLAS_CATALOG) ? window.MODELATLAS_CATALOG : [];
+  const authors = Array.isArray(window.MODELATLAS_AUTHORS) ? window.MODELATLAS_AUTHORS : [];
   const $ = (id) => document.getElementById(id);
   let language = "en";
   let activeFilter = "all";
@@ -12,7 +13,7 @@
   function renderCards(type, target) {
     const q = ($("searchInput")?.value || "").toLowerCase().trim();
     const items = catalog.filter(item => item.type === type && (activeFilter === "all" || type !== "demo" || item.category === activeFilter) && [item.title,item.titleZh,item.summary,item.summaryZh,...(item.tags||[])].join(" ").toLowerCase().includes(q));
-    $(target).innerHTML = items.length ? items.map(item => `<article class="item-card"><div class="meta">${esc(item.category)} / ${esc(item.status)}</div><h3>${esc(localize(item,"title"))}</h3><p>${esc(localize(item,"summary"))}</p><div class="tags">${(item.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="card-actions"><a class="small-action" href="item.html?id=${encodeURIComponent(item.id)}">${language==="zh"?"查看详情 ↗":"View details ↗"}</a>${type==="prompt" ? `<button class="small-action" data-remix="${esc(item.id)}">${language==="zh"?"改写提示词 ↗":"Remix ↗"}</button>` : ""}<a class="small-action" href="${esc(item.source)}" target="_blank" rel="noreferrer">${language==="zh"?"查看源文件 ↗":"Source ↗"}</a></div></article>`).join("") : '<div class="empty">No matching entries yet. Try another search or contribute one.</div>';
+    $(target).innerHTML = items.length ? items.map(item => { const author=authors.find(a=>a.id===item.authorId); return `<article class="item-card"><div class="meta">${esc(item.category)} / ${esc(item.status)}</div><h3>${esc(localize(item,"title"))}</h3><p>${esc(localize(item,"summary"))}</p>${author?`<a class="card-author" href="author.html?id=${encodeURIComponent(author.id)}">${language==="zh"?"作者":"By"} · ${esc(localize(author,"name"))}</a>`:""}<div class="tags">${(item.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><div class="card-actions"><a class="small-action" href="item.html?id=${encodeURIComponent(item.id)}">${language==="zh"?"查看详情 ↗":"View details ↗"}</a>${type==="prompt" ? `<button class="small-action" data-remix="${esc(item.id)}">${language==="zh"?"改写提示词 ↗":"Remix ↗"}</button>` : ""}<a class="small-action" href="${esc(item.source)}" target="_blank" rel="noreferrer">${language==="zh"?"查看源文件 ↗":"Source ↗"}</a></div></article>`; }).join("") : '<div class="empty">No matching entries yet. Try another search or contribute one.</div>';
     const count = type === "demo" ? $("demoCount") : $("promptCount");
     if (count) count.textContent = String(items.length).padStart(2,"0");
   }
