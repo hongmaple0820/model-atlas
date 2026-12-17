@@ -11,7 +11,7 @@ catalog/
 schemas/                      JSON schemas for catalog metadata
 skills/<skill-name>/          SKILL.md + optional references/
 docs/
-  data/catalog.js             website catalog index (single source for cards)
+  data/catalog.js             website content catalog (single source for cards)\n  data/providers.js           provider registry with canonical official links\n  models.html / providers.js  searchable provider directory
   templates/                  contribution templates
   guides/                     bilingual usage and integration guides
 ```
@@ -45,3 +45,8 @@ Published demos and prompts carry a semantic `version`, ISO `updatedAt`, an appe
 
 ## Quality and discovery
 The website index at `docs/data/catalog.js` is the single source for gallery cards. Full instructions live in each item's Markdown. Do not duplicate full prompt bodies in the index. Every listing must link to a real file and declare its evidence state.
+
+
+## Model and provider directory
+
+The provider directory is a discovery index, not a benchmark or a mirror of vendor specifications. Each record must link to canonical official model and documentation pages. Do not hard-code fast-changing model availability, context limits, prices, or capability claims without a dated primary source and a review date. Individual model records should identify exact model/version, source URL, access date, modality, license/access conditions, and evidence scope. Clearly separate vendor-described capabilities from independently reproduced results.
