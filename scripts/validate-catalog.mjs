@@ -58,6 +58,13 @@ for (const [index, model] of models.entries()) {
   assert.match(model.officialUrl || "", /^https:\/\//, `${where}: officialUrl must be HTTPS`);
   assert.ok(["vendor-claim", "community-reported", "independently-tested"].includes(model.sourceType), `${where}: sourceType must identify evidence class`);
   assert.match(model.reviewedAt || "", /^\d{4}-\d{2}-\d{2}$/, `${where}: reviewedAt must be YYYY-MM-DD`);
+  if (model.contextWindow !== undefined) assert.ok(Number.isInteger(model.contextWindow) && model.contextWindow > 0, `${where}: contextWindow must be a positive integer`);
+  if (model.maxOutput !== undefined) assert.ok(Number.isInteger(model.maxOutput) && model.maxOutput > 0, `${where}: maxOutput must be a positive integer`);
+  if (model.pricing !== undefined) {
+    assert.ok(Number.isFinite(model.pricing.inputPerMillionUsd) && model.pricing.inputPerMillionUsd >= 0, `${where}: input price must be non-negative`);
+    assert.ok(Number.isFinite(model.pricing.outputPerMillionUsd) && model.pricing.outputPerMillionUsd >= 0, `${where}: output price must be non-negative`);
+  }
+  if (model.specsSourceUrl) assert.match(model.specsSourceUrl, /^https:\/\//, `${where}: specsSourceUrl must be HTTPS`);
 }
 
 const entries = sandbox.window.MODELATLAS_CATALOG;
