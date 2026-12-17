@@ -9,7 +9,7 @@ window.MODELATLAS_CATALOG = [
     summaryZh: "用于高质感、真实产品摄影的可复用视觉指导提示词。",
     tags: ["image", "photography", "product"],
     status: "illustrative",
-    source: "../catalog/prompts/design/editorial-product-shot/PROMPT.md",
+    source: "https://github.com/hongmaple0820/model-atlas/blob/main/catalog/prompts/design/editorial-product-shot/PROMPT.md",
     prompt: "Create a premium editorial product photograph featuring {{product}}.\nPlace it on {{surface}} and use a restrained {{palette}} color palette.\nCompose the frame with a clear visual hierarchy, intentional negative space, credible physical materials, realistic contact shadows, and refined commercial art direction. Use soft directional key light with subtle fill; preserve accurate product geometry, labels, proportions, and material texture. The image should feel like a real photograph made for a high-end design magazine, not a 3D render.\nOutput aspect ratio: {{aspect_ratio}}.\nDo not invent brand marks, text, accessories, or product features that are not present in the reference or supplied description.",
     variables: [
       {name:"product",label:"Product / 产品",placeholder:"e.g. a matte ceramic coffee dripper",required:true},
