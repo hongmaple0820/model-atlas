@@ -12,6 +12,14 @@
 - Content license / 内容许可证:
 - Upstream source / 上游来源:
 
+## Version history / 版本记录
+- Current version (SemVer) / 当前版本: `1.0.0`
+- Last updated / 最近更新: `YYYY-MM-DD`
+- Changelog / 更新记录: record each published change; do not silently overwrite earlier releases.
+
+## Provenance relations / 来源与衍生关系
+Record relation type, target entry ID, and explanation when this demo derives from, adapts, integrates, or supersedes another entry.
+
 ## Metadata
 See sibling `metadata.yaml`. Keep status honest: verified / community-reported / illustrative / needs-review.
 
