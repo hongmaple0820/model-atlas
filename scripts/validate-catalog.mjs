@@ -41,7 +41,7 @@ function validateRelations(relations, where, sourceId, knownTargets) {
     assert.ok(relationTargetTypes.has(relation.targetType), `${where}: unsupported relation targetType ${relation.targetType}`);
     assert.ok(relation.targetId && relation.targetId !== sourceId, `${where}: relation targetId is required and cannot reference itself`);
     assert.ok(relationEvidenceTypes.has(relation.evidenceType), `${where}: relation evidenceType must identify evidence quality`);
-    assert.match(relation.sourceUrl || "", /^https:\\/\\//, `${where}: relation sourceUrl must be HTTPS`);
+    assert.ok(typeof relation.sourceUrl === "string" && relation.sourceUrl.startsWith("https://"), `${where}: relation sourceUrl must be HTTPS`);
     assert.ok(relation.note && relation.note.trim(), `${where}: relation note is required`);
     const key = [relation.type, relation.targetType, relation.targetId].join(":");
     assert.ok(!seen.has(key), `${where}: duplicate relation ${key}`);
@@ -113,10 +113,7 @@ for (const [index, entry] of entries.entries()) {
     assert.ok(entry.attribution && ["original", "adapted", "curated"].includes(entry.attribution.workType), `${where}: attribution.workType must be original, adapted, or curated`);
     assert.ok(entry.attribution.submittedBy && entry.attribution.license, `${where}: submitter and content license are required`);
   }
-  for (const relation of entry.relations || []) {
-    assert.ok(["derivedFrom", "inspiredBy", "basedOn", "integrates", "supersedes", "related"].includes(relation.type), `${where}: unsupported relation type ${relation.type}`);
-    assert.ok(relation.targetId && relation.targetId !== entry.id, `${where}: relation targetId is required and cannot reference itself`);
-  }
+  validateRelations(entry.relations, where, entry.id, { model: modelIds });
   for (const contributor of entry.contributors || []) {
     assert.ok(contributor.name && contributor.name.trim(), `${where}: contributor needs a name`);
     if (contributor.url) assert.ok(contributor.url.startsWith("https://"), `${where}: contributor profile must use HTTPS`);
