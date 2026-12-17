@@ -17,7 +17,7 @@ for (const provider of providers) {
   providerIds.add(provider.id);
   assert.ok(provider.name && provider.name.trim(), `provider ${provider.id} needs a name`);
   for (const field of ["website", "modelDirectory", "documentation"]) {
-    assert.match(provider[field] || "", /^https:\\/\\//, `provider ${provider.id}: ${field} must be HTTPS`);
+    assert.match(provider[field] || "", /^https:\/\//, `provider ${provider.id}: ${field} must be HTTPS`);
   }
   assert.ok(provider.notes && provider.notesZh, `provider ${provider.id}: bilingual editorial notes are required`);
 }
