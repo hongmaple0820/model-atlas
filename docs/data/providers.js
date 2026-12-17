@@ -37,11 +37,11 @@ window.MODELATLAS_PROVIDERS = [
     name: "Meta",
     category: "open-weight",
     website: "https://ai.meta.com/",
-    modelDirectory: "https://www.llama.com/",
+    modelDirectory: "https://dev.meta.ai/docs/overview",
     reviewedAt: "2026-12-17",
-    documentation: "https://www.llama.com/docs/",
-    notes: "Official Llama family site and documentation. License terms vary by release.",
-    notesZh: "Llama 系列官方站点与文档。不同版本的许可条款可能不同。"
+    documentation: "https://dev.meta.ai/docs/overview",
+    notes: "Official Meta Model API catalog, Muse family documentation, and Llama resources. Hosted APIs and downloadable weights have different access and license terms.",
+    notesZh: "Meta Model API、Muse 系列与 Llama 资源的官方入口。托管 API 与可下载权重的访问方式和许可条款不同。"
   },
   {
     id: "mistral",
