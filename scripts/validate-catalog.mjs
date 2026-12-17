@@ -30,6 +30,25 @@ const models = modelSandbox.window.MODELATLAS_MODELS;
 assert.ok(Array.isArray(models), "model registry must define window.MODELATLAS_MODELS");
 assert.ok(models.length > 0, "model registry must not be empty");
 const modelIds = new Set();
+const relationTypes = new Set(["tested-with", "recommended-by-publisher", "compatible-with", "derived-from", "inspired-by", "integrates", "supersedes", "related"]);
+const relationTargetTypes = new Set(["model", "prompt", "demo", "workflow", "skill"]);
+const relationEvidenceTypes = new Set(["vendor-claim", "community-report", "independently-reproduced"]);
+function validateRelations(relations, where, sourceId, knownTargets) {
+  assert.ok(Array.isArray(relations), `${where}: relations must be an array (use [] when none are verified)`);
+  const seen = new Set();
+  for (const relation of relations) {
+    assert.ok(relationTypes.has(relation.type), `${where}: unsupported relation type ${relation.type}`);
+    assert.ok(relationTargetTypes.has(relation.targetType), `${where}: unsupported relation targetType ${relation.targetType}`);
+    assert.ok(relation.targetId && relation.targetId !== sourceId, `${where}: relation targetId is required and cannot reference itself`);
+    assert.ok(relationEvidenceTypes.has(relation.evidenceType), `${where}: relation evidenceType must identify evidence quality`);
+    assert.match(relation.sourceUrl || "", /^https:\\/\\//, `${where}: relation sourceUrl must be HTTPS`);
+    assert.ok(relation.note && relation.note.trim(), `${where}: relation note is required`);
+    const key = [relation.type, relation.targetType, relation.targetId].join(":");
+    assert.ok(!seen.has(key), `${where}: duplicate relation ${key}`);
+    seen.add(key);
+    if (knownTargets?.[relation.targetType]) assert.ok(knownTargets[relation.targetType].has(relation.targetId), `${where}: relation target ${relation.targetType}:${relation.targetId} does not exist`);
+  }
+}
 const exactModelIds = new Set();
 const allowedModalities = new Set(["text", "image", "audio", "video", "document", "spatial"]);
 const allowedAccessTypes = new Set(["proprietary-api", "open-weights", "open-api", "local"]);
@@ -64,7 +83,7 @@ for (const [index, model] of models.entries()) {
     assert.ok(Number.isFinite(model.pricing.inputPerMillionUsd) && model.pricing.inputPerMillionUsd >= 0, `${where}: input price must be non-negative`);
     assert.ok(Number.isFinite(model.pricing.outputPerMillionUsd) && model.pricing.outputPerMillionUsd >= 0, `${where}: output price must be non-negative`);
   }
-  if (model.specsSourceUrl) assert.match(model.specsSourceUrl, /^https:\/\//, `${where}: specsSourceUrl must be HTTPS`);
+  if (model.specsSourceUrl) assert.match(model.specsSourceUrl, /^https:\/\//, `${where}: specsSourceUrl must be HTTPS`);\n  validateRelations(model.relations, where, model.id, null);
 }
 
 const entries = sandbox.window.MODELATLAS_CATALOG;
@@ -134,5 +153,8 @@ for (const [index, entry] of entries.entries()) {
     assert.ok(entry.model && entry.testedAt && entry.reproduction, `${where}: verified demos require model, testedAt, and reproduction metadata`);
   }
 }
-for (const entry of entries) for (const relation of entry.relations || []) assert.ok(ids.has(relation.targetId), `entry ${entry.id}: relation target ${relation.targetId} does not exist in the catalog`);
+const catalogTargets = { prompt: new Set(), demo: new Set(), workflow: new Set(), skill: new Set() };
+for (const entry of entries) catalogTargets[entry.type]?.add(entry.id);
+for (const entry of entries) validateRelations(entry.relations, `catalog entry ${entry.id}`, entry.id, { ...catalogTargets, model: modelIds });
+for (const model of models) validateRelations(model.relations, `model ${model.id}`, model.id, { ...catalogTargets, model: modelIds });
 console.log(`ModelAtlas catalog validation passed: ${entries.length} entries, ${ids.size} unique IDs.`);
