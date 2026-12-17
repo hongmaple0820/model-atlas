@@ -1,0 +1,19 @@
+name: Validate ModelAtlas catalog
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - "docs/data/catalog.js"
+      - "scripts/**"
+      - ".github/workflows/validate.yml"
+jobs:
+  validate-catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate catalog metadata and prompt variables
+        run: node scripts/validate-catalog.mjs
