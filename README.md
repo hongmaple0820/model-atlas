@@ -2,22 +2,24 @@
 
 [简体中文](README.zh-CN.md) · [English](README.md)
 
-> **Explore Models. Discover Possibilities.**  
-> 探索模型 · 发现 AI 的无限可能
+> **Discover AI Works. Experience Demos. Reuse the Original.**  
+> 发现 AI 作品 · 体验 Demo · 复用原版提示词
 
-ModelAtlas is an open, practical atlas of AI model demos, reproducible prompts, workflows, and agent-ready skills. It helps people discover what models can do, inspect how a result was made, and recreate or adapt it with their own inputs.
+ModelAtlas is an AI work discovery and reuse platform. Explore playable hosted demos, creator-hosted websites, social/video showcases, original prompts, creator profiles, project websites and source code. Model and workflow records provide supporting context for understanding and recreating each work.
 
-ModelAtlas 是一个开放、可复现、面向实践的 AI 模型案例与提示词知识库。你可以发现模型能力、查看案例制作方法、复用提示词，并将经过验证的工作流接入自己的 Agent。
+ModelAtlas 是一个围绕 AI 创作作品构建的发现与复用平台。你可以直接体验静态 Demo、访问作者部署的网站、观看 B站/抖音/X/YouTube 等演示，查看原版提示词、作者主页、项目官网和源码。模型与工作流记录用于补充作品的制作背景与复现路径。
 
-- **Demos / 案例** — real inputs, outputs, model settings, and reproducibility notes.
-- **Prompts / 提示词** — structured, parameterized prompts with copy-and-remix support.
+- **Works & demos / 作品与演示** — hosted static demos, external sites, videos, and image galleries.
+- **Original prompts / 原版提示词** — creator wording and source attribution, with separately labelled remix support.
+- **Creators & provenance / 作者与来源** — creator profiles, original posts, project websites, documentation and source repositories.
 - **Workflows / 工作流** — repeatable multi-step recipes across models and tools.
 - **Skills / Agent 技能** — portable instructions for Claude Code, Codex, Gemini CLI, Cursor, and compatible agents.
 
 ## Explore / 开始探索
 
 - [Official website / 官方网站](https://hongmaple0820.github.io/model-atlas/)
-- [Demo gallery / 模型案例](catalog/demos/)
+- [Demo gallery / 作品案例](docs/demos/README.md)
+- [Showcase schema / 作品数据规范](docs/SHOWCASE_SCHEMA.md)
 - [Prompt library / 提示词库](catalog/prompts/)
 - [Workflows / 工作流](catalog/workflows/)
 - [Agent skills / Agent 技能](skills/)
