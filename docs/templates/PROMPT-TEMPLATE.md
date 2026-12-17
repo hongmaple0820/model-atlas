@@ -2,6 +2,16 @@
 
 > What it helps you achieve. 适用目标。
 
+## Creator & attribution / 创作者与署名
+- Original creator / 原作者:
+- Public website or GitHub / 公开主页:
+- Public contact page (optional, with consent) / 公开联系入口（选填，需本人同意）:
+- Co-authors and roles / 共同作者及角色:
+- Submitted by / 提交者:
+- Work type: original / adapted / curated / 内容关系：原创、改编或整理:
+- Content license / 内容许可证:
+- Upstream source / 上游来源:
+
 ## Metadata
 See sibling `metadata.yaml`.
 
