@@ -152,6 +152,28 @@ for (const [index, entry] of entries.entries()) {
       assert.ok(v.label, `${where}: variable ${v.name} needs a label`);
     }
   }
+  const urlFields = ["previewUrl", "embedUrl"];
+  if (entry.demo !== undefined) {
+    assert.ok(entry.type === "demo" && entry.demo && typeof entry.demo === "object", `${where}: demo presentation metadata is only valid on demo entries`);
+    assert.ok(["hosted-static", "external-site", "video", "image-gallery", "interactive-embed"].includes(entry.demo.mode), `${where}: unsupported demo.mode`);
+    for (const field of urlFields) if (entry.demo[field] !== undefined) assert.match(entry.demo[field], /^https:\/\//, `${where}: demo.${field} must be HTTPS`);
+    if (entry.demo.embedUrl) assert.equal(entry.demo.embedAllowed, true, `${where}: embedUrl requires explicit embedAllowed consent/verification`);
+    if (entry.demo.embedAllowed !== undefined) assert.equal(typeof entry.demo.embedAllowed, "boolean", `${where}: embedAllowed must be boolean`);
+    if (entry.demo.entryFile !== undefined) assert.match(entry.demo.entryFile, /^[a-zA-Z0-9_./-]+$/, `${where}: entryFile must be a relative path`);
+  }
+  if (entry.links !== undefined) {
+    assert.ok(entry.links && typeof entry.links === "object" && !Array.isArray(entry.links), `${where}: links must be an object`);
+    for (const [field, value] of Object.entries(entry.links)) {
+      assert.ok(["creatorProfile", "creatorWebsite", "website", "sourceCode", "originalPost", "documentation", "externalDemo", "video"].includes(field), `${where}: unsupported link field ${field}`);
+      assert.match(value || "", /^https:\/\//, `${where}: links.${field} must be HTTPS`);
+    }
+  }
+  if (entry.originalPrompt !== undefined) {
+    assert.ok(entry.originalPrompt && typeof entry.originalPrompt.text === "string" && entry.originalPrompt.text.trim(), `${where}: originalPrompt.text is required`);
+    assert.ok(["creator-supplied", "source-quoted", "community-submitted"].includes(entry.originalPrompt.attribution), `${where}: originalPrompt.attribution must identify provenance`);
+    if (entry.originalPrompt.sourceUrl) assert.match(entry.originalPrompt.sourceUrl, /^https:\/\//, `${where}: originalPrompt.sourceUrl must be HTTPS`);
+    assert.ok(entry.originalPrompt.language && entry.originalPrompt.language.trim(), `${where}: originalPrompt.language is required`);
+  }
   if (entry.type === "demo" && entry.status === "verified") {
     assert.ok(entry.model && entry.testedAt && entry.reproduction, `${where}: verified demos require model, testedAt, and reproduction metadata`);
   }
