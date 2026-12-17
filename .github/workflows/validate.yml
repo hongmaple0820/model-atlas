@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "docs/data/catalog.js"
+      - "docs/data/catalog.js"\n      - "docs/data/models.js"
       - "docs/**/*.js"
       - "scripts/**"
       - ".github/workflows/validate.yml"
@@ -17,6 +17,6 @@ jobs:
         with:
           node-version: 22
       - name: Check website JavaScript syntax
-        run: node --check docs/site.js && node --check docs/item.js && node --check docs/providers.js
+        run: node --check docs/site.js && node --check docs/item.js && node --check docs/providers.js && node --check docs/models.js
       - name: Validate catalog metadata and prompt variables
         run: node scripts/validate-catalog.mjs
