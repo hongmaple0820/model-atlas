@@ -20,6 +20,7 @@ for (const provider of providers) {
     assert.match(provider[field] || "", /^https:\/\//, `provider ${provider.id}: ${field} must be HTTPS`);
   }
   assert.ok(provider.notes && provider.notesZh, `provider ${provider.id}: bilingual editorial notes are required`);
+  assert.match(provider.reviewedAt || "", /^\\d{4}-\\d{2}-\\d{2}$/, `provider ${provider.id}: reviewedAt must be YYYY-MM-DD`);
 }
 const entries = sandbox.window.MODELATLAS_CATALOG;
 const authors = sandbox.window.MODELATLAS_AUTHORS || [];
