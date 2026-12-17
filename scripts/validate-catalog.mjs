@@ -83,7 +83,8 @@ for (const [index, model] of models.entries()) {
     assert.ok(Number.isFinite(model.pricing.inputPerMillionUsd) && model.pricing.inputPerMillionUsd >= 0, `${where}: input price must be non-negative`);
     assert.ok(Number.isFinite(model.pricing.outputPerMillionUsd) && model.pricing.outputPerMillionUsd >= 0, `${where}: output price must be non-negative`);
   }
-  if (model.specsSourceUrl) assert.match(model.specsSourceUrl, /^https:\/\//, `${where}: specsSourceUrl must be HTTPS`);\n  validateRelations(model.relations, where, model.id, null);
+  if (model.specsSourceUrl) assert.match(model.specsSourceUrl, /^https:\/\//, `${where}: specsSourceUrl must be HTTPS`);
+  validateRelations(model.relations, where, model.id, null);
 }
 
 const entries = sandbox.window.MODELATLAS_CATALOG;
