@@ -9,7 +9,7 @@ The website is a static site in `docs/`. It has no build step and does not requi
 4. Re-run the **Deploy ModelAtlas website** workflow from the Actions tab.
 5. After a successful run, visit `https://hongmaple0820.github.io/model-atlas/`.
 
-The workflow uses `actions/configure-pages`, uploads the `docs/` directory, and deploys it with the official Pages actions. The workflow can request first-time enablement, but the connected GitHub integration may not have permission to create the Pages site. In that case, the repository owner must enable Pages once in Settings.
+The workflow uses `actions/configure-pages`, uploads the `docs/` directory, and deploys it with the official Pages actions. The first-time Pages site must be enabled by a repository administrator: the connected GitHub integration returned `Resource not accessible by integration` when attempting to create the site. In **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source, then rerun the workflow. This is a one-time repository setting, not an application-code defect.
 
 ## Local preview
 Open `docs/index.html` in a browser. The site uses local JavaScript and CSS; Google Fonts are an optional external enhancement with system-font fallbacks.
