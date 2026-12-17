@@ -12,6 +12,14 @@
 - Content license / 内容许可证:
 - Upstream source / 上游来源:
 
+## Version history / 版本记录
+- Current version (SemVer) / 当前版本: `1.0.0`
+- Last updated / 最近更新: `YYYY-MM-DD`
+- Changelog / 更新记录: list every published version, date, and user-visible change. Never erase a published release.
+
+## Provenance relations / 来源与衍生关系
+Use typed relations such as `derivedFrom`, `inspiredBy`, `basedOn`, `integrates`, `supersedes`, or `related`. Record target entry IDs and explain the relationship.
+
 ## Metadata
 See sibling `metadata.yaml`.
 
