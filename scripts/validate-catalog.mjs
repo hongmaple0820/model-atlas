@@ -75,6 +75,7 @@ for (const [index, model] of models.entries()) {
   assert.ok(model.license && model.license.trim(), `${where}: license/access terms must be stated`);
   assert.ok(model.summary && model.summaryZh, `${where}: bilingual summaries are required`);
   assert.match(model.officialUrl || "", /^https:\/\//, `${where}: officialUrl must be HTTPS`);
+  assert.match(model.specsSourceUrl || "", /^https:\/\//, `${where}: specsSourceUrl must be HTTPS`);
   assert.ok(["vendor-claim", "community-reported", "independently-tested"].includes(model.sourceType), `${where}: sourceType must identify evidence class`);
   assert.match(model.reviewedAt || "", /^\d{4}-\d{2}-\d{2}$/, `${where}: reviewedAt must be YYYY-MM-DD`);
   if (model.contextWindow !== undefined) assert.ok(Number.isInteger(model.contextWindow) && model.contextWindow > 0, `${where}: contextWindow must be a positive integer`);
@@ -82,6 +83,10 @@ for (const [index, model] of models.entries()) {
   if (model.pricing !== undefined) {
     assert.ok(Number.isFinite(model.pricing.inputPerMillionUsd) && model.pricing.inputPerMillionUsd >= 0, `${where}: input price must be non-negative`);
     assert.ok(Number.isFinite(model.pricing.outputPerMillionUsd) && model.pricing.outputPerMillionUsd >= 0, `${where}: output price must be non-negative`);
+  }
+  if (model.pricing !== undefined) {
+    assert.ok(model.pricing.inputPerMillionUsd !== undefined && model.pricing.outputPerMillionUsd !== undefined, `${where}: input and output prices must be provided together`);
+    if (model.pricing.note !== undefined) assert.ok(typeof model.pricing.note === "string" && model.pricing.note.trim(), `${where}: pricing note must be a non-empty string`);
   }
   if (model.specsSourceUrl) assert.match(model.specsSourceUrl, /^https:\/\//, `${where}: specsSourceUrl must be HTTPS`);
   validateRelations(model.relations, where, model.id, null);
