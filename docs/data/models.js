@@ -21,7 +21,8 @@ window.MODELATLAS_MODELS = [
     summaryZh: "Anthropic 将其定位于长周期 Agent 编程与知识工作。",
     officialUrl: "https://platform.claude.com/docs/en/models/overview",
     specsSourceUrl: "https://platform.claude.com/docs/en/models/overview",
-    relations: [],\n    sourceType: "vendor-claim",
+    relations: [],
+    sourceType: "vendor-claim",
     reviewedAt: "2026-12-17"
   },
   {
@@ -46,7 +47,8 @@ window.MODELATLAS_MODELS = [
     summaryZh: "Anthropic 将其定位为速度与智能表现之间的平衡选择。",
     officialUrl: "https://platform.claude.com/docs/en/models/overview",
     specsSourceUrl: "https://platform.claude.com/docs/en/models/overview",
-    relations: [],\n    sourceType: "vendor-claim",
+    relations: [],
+    sourceType: "vendor-claim",
     reviewedAt: "2026-12-17"
   },
   {
@@ -71,7 +73,8 @@ window.MODELATLAS_MODELS = [
     summaryZh: "Anthropic 将其定位于高吞吐、低延迟敏感任务。",
     officialUrl: "https://platform.claude.com/docs/en/models/overview",
     specsSourceUrl: "https://platform.claude.com/docs/en/models/overview",
-    relations: [],\n    sourceType: "vendor-claim",
+    relations: [],
+    sourceType: "vendor-claim",
     reviewedAt: "2026-12-17"
   },
   {
@@ -96,7 +99,8 @@ window.MODELATLAS_MODELS = [
     summaryZh: "Anthropic 将其推荐用于高要求推理和长周期 Agent 任务。",
     officialUrl: "https://platform.claude.com/docs/en/models/overview",
     specsSourceUrl: "https://platform.claude.com/docs/en/models/overview",
-    relations: [],\n    sourceType: "vendor-claim",
+    relations: [],
+    sourceType: "vendor-claim",
     reviewedAt: "2026-12-17"
   }
 ];
