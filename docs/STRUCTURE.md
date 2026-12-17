@@ -50,3 +50,16 @@ The website index at `docs/data/catalog.js` is the single source for gallery car
 ## Model and provider directory
 
 The provider directory is a discovery index, not a benchmark or a mirror of vendor specifications. Each record must link to canonical official model and documentation pages. Do not hard-code fast-changing model availability, context limits, prices, or capability claims without a dated primary source and a review date. Individual model records should identify exact model/version, source URL, access date, modality, license/access conditions, and evidence scope. Clearly separate vendor-described capabilities from independently reproduced results.
+
+
+## Platform information architecture
+
+The website is organized around user jobs rather than repository documentation:
+- Discover: goal-first entry, global search and curated discovery paths.
+- Models: provider index today; exact versioned model entities are the next data-layer milestone.
+- Examples: real outputs with model/settings/reproduction/evidence metadata.
+- Prompts: searchable, reusable prompts with local variable remix.
+- Workflows: repeatable multi-step recipes with tools, handoffs and verification.
+- Agent access: skills and machine-readable data; MCP/API must remain labelled planned until operationally implemented.
+
+Do not display fabricated popularity counts, benchmark scores, model prices, user ratings or availability. When the data is not yet collected, show an honest empty or planned state.
