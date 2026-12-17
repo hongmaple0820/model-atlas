@@ -1,10 +1,10 @@
+      - "docs/data/models.js"
 name: Validate ModelAtlas catalog
 on:
   pull_request:
   push:
     branches: [main]
     paths:
-      - "docs/data/catalog.js"\n      - "docs/data/models.js"
       - "docs/**/*.js"
       - "scripts/**"
       - ".github/workflows/validate.yml"
