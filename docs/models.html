@@ -1,25 +1,22 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="ModelAtlas provider directory with official model catalogs and documentation links.">
-  <title>Model & Provider Index — ModelAtlas</title>
-  <link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="data/providers.js"></script>
-  <script defer src="providers.js"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101916">
+  <meta name="description" content="ModelAtlas model and provider discovery — official model catalogs, documentation and dated source reviews.">
+  <title>模型图鉴与厂商目录 — ModelAtlas</title>
+  <link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
+  <script defer src="data/providers.js"></script><script defer src="providers.js"></script>
 </head>
-<body>
-  <header class="topbar">
+<body class="platform-home platform-directory-page">
+  <header class="platform-topbar">
     <a class="brand" href="index.html"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a>
-    <nav aria-label="Main navigation"><a href="index.html#demos">Demos</a><a href="index.html#prompts">Prompts</a><a href="models.html">Models</a><a href="index.html#workflows">Workflows</a><a href="index.html#contribute">Contribute</a></nav>
-    <a class="lang" href="index.html">Home / 首页</a>
+    <nav aria-label="主导航"><a href="index.html">发现</a><a class="nav-active" href="models.html">模型</a><a href="index.html#demos">案例</a><a href="index.html#prompts">提示词</a><a href="index.html#workflows">工作流</a><a href="index.html#agents">Agent</a></nav>
+    <div class="topbar-actions"><a class="submit-link" href="https://github.com/hongmaple0820/model-atlas/issues/new/choose">提交内容 ↗</a><a class="lang" href="index.html">首页</a></div>
   </header>
-  <main class="directory-wrap">
-    <section class="directory-hero"><p class="kicker">MODEL LANDSCAPE / 模型生态</p><h1>Find the source.<br><em>Verify the model.</em></h1><p>Browse provider directories and official documentation. Model names, versions, access, and capabilities change; this page links to canonical sources instead of copying stale specifications.</p><p>模型名称、版本、访问方式和能力会持续变化。本页优先链接厂商官方目录，避免把过期参数当作事实。</p></section>
-    <section class="directory-content"><div class="directory-head"><div><p class="kicker">PROVIDER INDEX</p><h2>Providers / 模型提供方</h2></div><span id="providerCount" class="count">00</span></div><input id="providerSearch" class="directory-search" type="search" placeholder="Search providers or capabilities / 搜索厂商或能力"><div id="providerGrid" class="provider-grid"></div><p class="directory-note">Editorial rule: a provider listing is not an endorsement or benchmark. Individual model records will be added only with a dated official source and clearly scoped capability evidence.</p></section>
+  <main class="platform-container provider-directory-main">
+    <section class="provider-directory-hero"><span class="section-index">MODEL LANDSCAPE / 模型生态</span><h1>模型发现，<em>从可靠来源开始。</em></h1><p>按厂商探索官方模型目录与文档。精确模型版本、模态、访问条件和能力证据将逐条建立记录；未核实的数据不会用猜测填充。</p><div class="directory-metrics"><div><strong id="providerCount">00</strong><span>已收录厂商入口</span></div><div><strong>PRIMARY</strong><span>官方来源优先</span></div><div><strong>DATED</strong><span>记录复核日期</span></div></div></section>
+    <section class="provider-directory-content"><div class="platform-section-heading"><div><span class="section-index">01 / PROVIDER INDEX</span><h2>模型提供方</h2></div><p>这不是模型排行榜，也不代表厂商背书。点击官方目录核对最新模型与可用性。</p></div><input id="providerSearch" class="provider-search-input" type="search" placeholder="搜索厂商、模型生态或能力方向…"><div id="providerGrid" class="provider-grid"></div><div class="registry-note"><strong>数据边界</strong><p>当前页面提供的是厂商入口索引，不把厂商目录等同于 ModelAtlas 已独立核验的模型记录。后续每个模型实体都会有稳定 ID、精确版本、模态、访问方式、许可、官方来源和复核时间；厂商自述与独立测试将分开展示。</p></div></section>
   </main>
-  <footer class="footer wrap"><div class="brand"><img src="assets/model-atlas-mark.svg" alt=""><span>ModelAtlas</span></div><p>Explore Models. Discover Possibilities.</p><a href="https://github.com/hongmaple0820/model-atlas">GitHub repository ↗</a></footer>
-</body>
-</html>
+  <footer class="platform-footer"><div class="platform-container footer-inner"><a class="brand" href="index.html"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a><p>Evidence first. No invented benchmarks.</p><div><a href="index.html">发现</a><a href="https://github.com/hongmaple0820/model-atlas">GitHub ↗</a></div><small>© 2026 ModelAtlas</small></div></footer>
+</body></html>
