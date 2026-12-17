@@ -29,7 +29,8 @@
   const link = (label, value) => { const url=safeUrl(value); return url ? '<a class="showcase-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>' : ""; };
   const links = item.links || {};
   const demo = item.demo || {};
-  const hostedUrl = demo.hostedPath ? demo.hostedPath + (demo.entryFile || "index.html") : "";\n  const previewUrl = safeUrl(demo.previewUrl || demo.externalUrl || hostedUrl);
+  const hostedUrl = demo.hostedPath ? demo.hostedPath + (demo.entryFile || "index.html") : "";
+  const previewUrl = safeUrl(demo.previewUrl || demo.externalUrl || hostedUrl);
   const embedUrl = safeUrl(demo.embedUrl);
   const canEmbed = demo.embedAllowed === true && embedUrl;
   const showcasePanel = item.type === "demo" ? '<section class="detail-panel showcase-panel"><div class="showcase-heading"><div><p class="creator-eyebrow">' + t("LIVE SHOWCASE","作品体验") + '</p><h2>' + t("Experience this work","体验这个作品") + '</h2></div><span class="showcase-kind">' + esc(demo.mode || "external") + '</span></div>' +
