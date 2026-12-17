@@ -1,6 +1,20 @@
+window.MODELATLAS_AUTHORS = [
+  {
+    id: "modelatlas-team",
+    name: "ModelAtlas Editorial Team",
+    nameZh: "ModelAtlas 编辑团队",
+    bio: "Maintainers of ModelAtlas. We curate reusable AI practices and clearly label what has—and has not—been tested.",
+    bioZh: "ModelAtlas 维护团队，负责整理可复用的 AI 实践，并如实标注已验证与未验证的内容。",
+    website: "https://github.com/hongmaple0820/model-atlas",
+    github: "https://github.com/hongmaple0820"
+  }
+];
+
 window.MODELATLAS_CATALOG = [
   {
     id: "design-editorial-product-shot",
+    authorId: "modelatlas-team",
+    attribution: { workType: "original", submittedBy: "ModelAtlas Editorial Team", license: "CC BY 4.0" },
     type: "prompt",
     category: "design",
     title: "Editorial product photography",
@@ -20,6 +34,8 @@ window.MODELATLAS_CATALOG = [
   },
   {
     id: "demo-coming-soon",
+    authorId: "modelatlas-team",
+    attribution: { workType: "original", submittedBy: "ModelAtlas Editorial Team", license: "CC BY 4.0" },
     type: "demo",
     category: "image",
     title: "First verified demo is coming",
