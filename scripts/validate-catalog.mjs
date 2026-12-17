@@ -5,6 +5,22 @@ import assert from "node:assert/strict";
 const source = await readFile(new URL("../docs/data/catalog.js", import.meta.url), "utf8");
 const sandbox = { window: {} };
 vm.runInNewContext(source, sandbox, { timeout: 1000 });
+const providersSource = await readFile(new URL("../docs/data/providers.js", import.meta.url), "utf8");
+const providerSandbox = { window: {} };
+vm.runInNewContext(providersSource, providerSandbox, { timeout: 1000 });
+const providers = providerSandbox.window.MODELATLAS_PROVIDERS;
+assert.ok(Array.isArray(providers) && providers.length > 0, "provider registry must not be empty");
+const providerIds = new Set();
+for (const provider of providers) {
+  assert.match(provider.id || "", /^[a-z0-9]+(?:-[a-z0-9]+)*$/, "provider id must be kebab-case");
+  assert.ok(!providerIds.has(provider.id), `duplicate provider id ${provider.id}`);
+  providerIds.add(provider.id);
+  assert.ok(provider.name && provider.name.trim(), `provider ${provider.id} needs a name`);
+  for (const field of ["website", "modelDirectory", "documentation"]) {
+    assert.match(provider[field] || "", /^https:\\/\\//, `provider ${provider.id}: ${field} must be HTTPS`);
+  }
+  assert.ok(provider.notes && provider.notesZh, `provider ${provider.id}: bilingual editorial notes are required`);
+}
 const entries = sandbox.window.MODELATLAS_CATALOG;
 const authors = sandbox.window.MODELATLAS_AUTHORS || [];
 assert.ok(Array.isArray(entries), "catalog must define window.MODELATLAS_CATALOG");
