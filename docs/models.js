@@ -1,0 +1,27 @@
+(() => {
+  const models=Array.isArray(window.MODELATLAS_MODELS)?window.MODELATLAS_MODELS:[];
+  const providers=Array.isArray(window.MODELATLAS_PROVIDERS)?window.MODELATLAS_PROVIDERS:[];
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const providerById=new Map(providers.map(p=>[p.id,p]));
+  const labels={text:"文本",image:"图像",audio:"音频",video:"视频",vision:"视觉理解","tool-use":"工具调用",multilingual:"多语言","agentic-work":"Agent 工作", "advanced-reasoning":"高级推理","low-latency":"低延迟"};
+  const providerFilter=$("providerFilter");
+  providers.forEach(p=>{const o=document.createElement("option");o.value=p.id;o.textContent=p.name;providerFilter.append(o);});
+  function render(){
+    const q=$("modelSearch").value.trim().toLowerCase(),provider=providerFilter.value,modality=$("modalityFilter").value,access=$("accessFilter").value;
+    const filtered=models.filter(m=>{
+      const hay=[m.name,m.modelId,m.family,m.summary,m.summaryZh,...m.capabilities].join(" ").toLowerCase();
+      return (!q||hay.includes(q))&&(provider==="all"||m.providerId===provider)&&(modality==="all"||m.inputModalities.includes(modality)||m.outputModalities.includes(modality))&&(access==="all"||m.accessType===access);
+    });
+    $("modelCount").textContent=String(filtered.length).padStart(2,"0");
+    $("providerCount").textContent=String(new Set(filtered.map(m=>m.providerId)).size).padStart(2,"0");
+    $("modelGrid").innerHTML=filtered.length?filtered.map(m=>{
+      const p=providerById.get(m.providerId);
+      const inputs=m.inputModalities.map(x=>labels[x]||x).join(" · "),outputs=m.outputModalities.map(x=>labels[x]||x).join(" · ");
+      return `<article class="model-record"><div class="model-record-top"><span>${esc(p?.name||m.providerId)}</span><span class="model-evidence">${m.sourceType==="vendor-claim"?"厂商声明":"来源待核验"}</span></div><h3>${esc(m.name)}</h3><p class="model-id-line"><code>${esc(m.modelId)}</code><button type="button" data-copy="${esc(m.modelId)}" aria-label="复制模型 ID">复制 ID</button></p><p class="model-summary">${esc(m.summaryZh||m.summary)}</p><div class="model-facts"><div><small>输入</small><b>${esc(inputs)}</b></div><div><small>输出</small><b>${esc(outputs)}</b></div><div><small>访问方式</small><b>${m.accessType==="proprietary-api"?"闭源 API":esc(m.accessType)}</b></div><div><small>生命周期</small><b>${m.lifecycle==="active"?"当前列示":esc(m.lifecycle)}</b></div></div><div class="model-tags">${m.capabilities.map(x=>`<span>${esc(labels[x]||x)}</span>`).join("")}</div><div class="model-record-footer"><span>复核于 ${esc(m.reviewedAt)}</span><a href="${esc(m.officialUrl)}" target="_blank" rel="noopener noreferrer">官方来源 ↗</a></div></article>`;
+    }).join(""):'<div class="model-empty">没有匹配的模型记录。可调整筛选条件，或提交官方来源供收录。</div>';
+  }
+  ["modelSearch","providerFilter","modalityFilter","accessFilter"].forEach(id=>$(id).addEventListener(id==="modelSearch"?"input":"change",render));
+  $("modelGrid").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="已复制";}catch{b.textContent="复制失败";}});
+  render();
+})();
