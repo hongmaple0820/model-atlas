@@ -152,7 +152,7 @@ for (const [index, entry] of entries.entries()) {
       assert.ok(v.label, `${where}: variable ${v.name} needs a label`);
     }
   }
-  const urlFields = ["previewUrl", "embedUrl", "coverImage"];
+  const urlFields = ["previewUrl", "embedUrl", "externalUrl", "coverImage"];
   if (entry.demo !== undefined) {
     assert.ok(entry.type === "demo" && entry.demo && typeof entry.demo === "object", `${where}: demo presentation metadata is only valid on demo entries`);
     assert.ok(["hosted-static", "external-site", "video", "image-gallery", "interactive-embed"].includes(entry.demo.mode), `${where}: unsupported demo.mode`);
