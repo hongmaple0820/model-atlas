@@ -10,7 +10,8 @@ This roadmap describes direction, not a delivery promise. Status is explicit.
 
 ## Next
 - [PLAN] Model/provider capability pages with verified links and version-aware notes.
-- [WIP] Creator profiles, co-author credits, provenance, and opt-in public contact links.
+- [DONE] Creator profiles, co-author credits, provenance metadata, and opt-in public contact links.
+- [WIP] Semantic content versions, append-only changelogs, and typed provenance relations between catalog entries.
 - [PLAN] Prompt version history, forks, favorites, and community submissions.
 - [PLAN] Workflow visualizations and downloadable portable skill bundles.
 - [PLAN] Automated screenshot and accessibility checks for the website.
