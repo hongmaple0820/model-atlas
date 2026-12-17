@@ -1,0 +1,103 @@
+name: Submit an AI work or demo
+description: Share a real AI creation, runnable demo, video showcase, or reusable prompt.
+title: "[Showcase] "
+labels: ["showcase-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. Keep creator attribution and original sources intact. Unknown or unpublished information may be left blank; do not guess.
+  - type: input
+    id: title
+    attributes:
+      label: Work title
+      description: Original title if available; otherwise a clear descriptive title.
+      placeholder: A short, specific title
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What does this work do?
+      description: Describe the actual output or user experience, not unverified capability claims.
+    validations:
+      required: true
+  - type: dropdown
+    id: delivery
+    attributes:
+      label: Demo / showcase type
+      options:
+        - Hosted static demo
+        - External interactive website
+        - Video or social post
+        - Image gallery
+        - Prompt only
+        - Workflow
+    validations:
+      required: true
+  - type: input
+    id: demo_url
+    attributes:
+      label: Demo or original post URL
+      description: HTTPS URL. A video link is a showcase, not a runnable demo.
+  - type: input
+    id: creator_name
+    attributes:
+      label: Original creator name
+      description: Leave blank if unknown. Do not attribute the work to the submitter unless they created it.
+  - type: input
+    id: creator_profile
+    attributes:
+      label: Creator profile URL
+      description: Public profile URL, if available.
+  - type: input
+    id: project_website
+    attributes:
+      label: Project website
+  - type: input
+    id: source_code
+    attributes:
+      label: Source code URL
+  - type: input
+    id: original_post
+    attributes:
+      label: Original publication URL
+      description: Link to the original post or publication, not a repost when the original is known.
+  - type: textarea
+    id: original_prompt
+    attributes:
+      label: Original prompt (optional)
+      description: Paste only text you have permission to share. Preserve original wording and language. If unpublished or unknown, leave blank.
+  - type: dropdown
+    id: prompt_attribution
+    attributes:
+      label: Prompt provenance
+      options:
+        - Creator supplied
+        - Quoted from a public source
+        - Community submitted with permission
+        - Not provided / unknown
+  - type: input
+    id: model_tools
+    attributes:
+      label: Models and tools used
+      description: Include exact model/version when known; distinguish creator claims from your own tests.
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps and evidence
+      description: Inputs, settings, steps, observed output, limitations, and date tested. Do not claim independent verification unless you performed it.
+  - type: input
+    id: license
+    attributes:
+      label: License / reuse permission
+      description: Link or state the license. If unclear, say unknown.
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Contributor confirmations
+      options:
+        - label: I have provided accurate source and attribution information to the best of my knowledge.
+          required: true
+        - label: I have permission to submit any non-public prompt, media, or assets included here.
+          required: true
