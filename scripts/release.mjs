@@ -93,8 +93,12 @@ if (target === 'cloudflare' || target === 'both') {
     log(c.green('  authenticated ✓'));
 
     log('\n▶ Ensure Pages project `' + PROJECT + '` exists');
+    let pagesDomain = PROJECT + '.pages.dev';
     const list = npx(['pages', 'project', 'list'], { capture: true });
     const combined = (list.stdout || '') + (list.stderr || '');
+    const projectLine = combined.split('\n').find(l => l.includes(PROJECT) && l.includes('.pages.dev'));
+    const domainMatch = projectLine && projectLine.match(/([a-z0-9][a-z0-9.-]*\.pages\.dev)/);
+    if (domainMatch) pagesDomain = domainMatch[1];
     if (list.status === 0 && !combined.includes(PROJECT)) {
       log('  project not found — creating it…');
       const created = npx(['pages', 'project', 'create', PROJECT, '--production-branch=' + BRANCH]);
@@ -123,12 +127,18 @@ if (target === 'cloudflare' || target === 'both') {
         else log(c.dim('  custom domain API returned ' + res.status + ' — attach `' + host + '` manually in Pages → Custom domains if not already present.'));
       } catch { log(c.dim('  custom domain API call skipped (network).')); }
     } else {
-      log(c.dim('  tip: attach `' + host + '` in Cloudflare Pages → Custom domains (CNAME ' + host.split('.')[0] + ' → ' + PROJECT + '.pages.dev) if not already attached.'));
+      log(c.dim('  tip: attach `' + host + '` in Cloudflare Pages → Custom domains (DNS: CNAME ' + host + ' → ' + pagesDomain + ', Proxied) if not already attached.'));
     }
 
+    const pagesUrl = 'https://' + pagesDomain + '/';
+    const pagesStatus = await probe(pagesUrl);
+    log('\n  Pages URL:  ' + pagesUrl + ' → ' + pagesStatus);
     const status = await probe(SITE_URL);
-    log('\n  ' + SITE_URL + ' → ' + status);
-    if (status !== 200) log(c.dim('  Custom domain may still be propagating/attaching. The Pages URL is https://' + PROJECT + '.pages.dev/'));
+    log('  Primary:    ' + SITE_URL + ' → ' + status);
+    if (status !== 200) {
+      log(c.dim('  Custom domain is not live yet. In Cloudflare DNS add: CNAME  ' + host.split('.')[0] + '  →  ' + pagesDomain + '  (Proxied), and make sure `' + host + '` is listed in Pages → Custom domains.'));
+      log(c.dim('  The site is already reachable at ' + pagesUrl));
+    }
   }
 }
 
