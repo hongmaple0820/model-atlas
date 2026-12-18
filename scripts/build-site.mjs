@@ -178,10 +178,11 @@ const precache = [
   ...(await walk(path.join(distDir, 'assets', 'js'))).map(p => 'assets/js/' + p),
   ...works.map(w => 'work/' + w.id + '/index.html')
 ];
+const versionedPrecache = precache.map(p => /\.(css|js)$/.test(p) || p.startsWith('data/') ? p + '?v=' + buildId : p);
 const sw = [
   'const VERSION = ' + JSON.stringify(buildId) + ';',
   'const CACHE = "modelatlas-" + VERSION;',
-  'const PRECACHE = ' + JSON.stringify(precache, null, 2) + ';',
+  'const PRECACHE = ' + JSON.stringify(versionedPrecache, null, 2) + ';',
   'self.addEventListener("install", event => {',
   '  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));',
   '});',
@@ -208,6 +209,20 @@ const sw = [
 ].join('\n');
 await writeFile(path.join(distDir, 'sw.js'), sw);
 
+// ---- asset versioning (cache-busting with buildId) ----
+for (const rel of await walk(distDir)) {
+  const full = path.join(distDir, rel);
+  if (rel.endsWith('.html')) {
+    let html = await readFile(full, 'utf8');
+    html = html.replace(/(href|src)="([^"?#]+\.(?:css|js))(?:\?[^"]*)?"/g, (m, attr, url) => /^(https?:|data:)/.test(url) ? m : attr + '="' + url + '?v=' + buildId + '"');
+    html = html.replace(/(href|src)="([^"?#]+\.(?:css|js))\?v=' + buildId + '\?v=' + buildId + '"/g, '$1="$2?v=' + buildId + '"');
+    await writeFile(full, html);
+  } else if (rel.startsWith('assets/js/') && rel.endsWith('.js')) {
+    let js = await readFile(full, 'utf8');
+    js = js.replace(/(["'])(\.{1,2}\/[^"']+\.js)(?:\?[^"']*)?\1/g, (m, q, url) => q + url + '?v=' + buildId + q);
+    await writeFile(full, js);
+  }
+}
 const hosted = works.filter(w => w.demo && w.demo.mode === 'hosted-static').length;
 console.log('Built ' + distDir);
 console.log('  build id: ' + buildId);

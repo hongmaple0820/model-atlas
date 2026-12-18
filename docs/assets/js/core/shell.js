@@ -94,5 +94,6 @@ function registerServiceWorker() {
   const build = document.querySelector('meta[name="atlas-build"]');
   if (!build || !('serviceWorker' in navigator)) return;
   if (!/^https?:$/.test(location.protocol)) return;
-  window.addEventListener('load', () => { navigator.serviceWorker.register(new URL('sw.js', BASE).href).catch(() => {}); });
+  const swUrl = new URL('sw.js' + (build.content ? '?v=' + encodeURIComponent(build.content) : ''), BASE);
+  window.addEventListener('load', () => { navigator.serviceWorker.register(swUrl.href).catch(() => {}); });
 }
