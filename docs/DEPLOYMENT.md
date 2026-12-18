@@ -11,6 +11,29 @@ npm run dev                     # build + serve dist at http://127.0.0.1:4174/, 
 npm run check                   # validate + unit tests + build + dist checks
 ```
 
+## One-command release (`npm run release`)
+
+The release script does everything except the one-time browser login/authorization:
+
+```bash
+npm run release                         # validate + tests + build + check + deploy to Cloudflare Pages
+npm run release -- --target=github      # validate + tests + build + check + git push (triggers GitHub Pages workflow)
+npm run release -- --target=both        # Cloudflare Pages deploy + push to GitHub Pages
+npm run release -- --dry-run            # run all local checks, print what would be deployed, touch nothing remote
+npm run release -- --skip-tests         # skip unit tests (not recommended)
+npm run release -- --site-url=https://atlas.hongmaple.top/
+```
+
+What the Cloudflare path does automatically:
+1. `validate-catalog` → `validate-showcases` → `node --test` → build → `check-dist`.
+2. Checks `wrangler whoami`; if not logged in it launches `wrangler login` (browser OAuth — this is the only thing you do).
+3. Creates the Pages project `model-atlas` if it does not exist yet.
+4. Uploads `dist/` with `wrangler pages deploy dist --project-name=model-atlas --branch=main`.
+5. If `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` are also in the environment, tries to attach the custom domain via the Pages API; otherwise prints the one-line reminder for Pages → Custom domains.
+6. Probes `https://atlas.hongmaple.top/` and reports the HTTP status.
+
+The script uses `npx --yes wrangler@3` (downloaded on demand; no repo dependencies are added). `--dry-run` never calls npx, git push or the network.
+
 ## Hosting targets (dual hosting)
 
 Every push to `main` can publish to **both** targets at once:
