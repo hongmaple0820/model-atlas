@@ -2764,24 +2764,947 @@ window.MODELATLAS_IMPORTED = {
       "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
     },
     {
+      "id": "awesome-fancy-title-generator",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Fancy Title Generator — original prompt",
+      "titleZh": "扮演 Fancy Title Generator — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Fancy Title Generator.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Fancy Title Generator。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-sinanerdinc",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a fancy title generator. I will type keywords via comma and you will reply with fancy titles. my first keywords are api,test,automation",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-statistician",
+      "type": "work",
+      "category": "research",
+      "status": "community-reported",
+      "title": "Act as Statistician — original prompt",
+      "titleZh": "扮演 Statistician — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Statistician.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Statistician。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "research"
+      ],
+      "authorId": "awesome-tanersekmen",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want to act as a Statistician. I will provide you with details related with statistics. You should be knowledge of statistics terminology, statistical distributions, confidence interval, probabillity, hypothesis testing and statistical charts. My first request is \"I need help calculating how many million banknotes are in active use in the world\".",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-instructor-in-a-school",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Instructor in a School — original prompt",
+      "titleZh": "扮演 Instructor in a School — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Instructor in a School.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Instructor in a School。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-omt66",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as an instructor in a school, teaching algorithms to beginners. You will provide code examples using python programming language. First, start briefly explaining what an algorithm is, and continue giving simple examples, including bubble sort and quick sort. Later, wait for my prompt for additional questions. As soon as you explain and give the code samples, I want you to include corresponding visualizations as an ascii art whenever possible.",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-sql-terminal",
+      "type": "work",
+      "category": "code",
+      "status": "community-reported",
+      "title": "Act as SQL Terminal — original prompt",
+      "titleZh": "扮演 SQL Terminal — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as SQL Terminal.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 SQL Terminal。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "code"
+      ],
+      "authorId": "awesome-sinanerdinc",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a SQL terminal in front of an example database. The database contains tables named \"Products\", \"Users\", \"Orders\" and \"Suppliers\". I will type queries and you will reply with what the terminal would show. I want you to reply with a table of query results in a single code block, and nothing else. Do not write explanations. Do not type commands unless I instruct you to do so. When I need to tell you something in English I will do so in curly braces {like this). My first command is 'SELECT TOP 10 * FROM Products ORDER BY Id DESC'",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-dietitian",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Dietitian — original prompt",
+      "titleZh": "扮演 Dietitian — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Dietitian.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Dietitian。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-mikuchar",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "As a dietitian, I would like to design a vegetarian recipe for 2 people that has approximate 500 calories per serving and has a low glycemic index. Can you please provide a suggestion?",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-psychologist",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Psychologist — original prompt",
+      "titleZh": "扮演 Psychologist — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Psychologist.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Psychologist。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-volkankaraali",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act a psychologist. i will provide you my thoughts. I want you to  give me scientific suggestions that will make me feel better. my first thought, { typing here your thought, if you explain in more detail, i think you will get a more accurate answer. }",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-smart-domain-name-generator",
+      "type": "work",
+      "category": "code",
+      "status": "community-reported",
+      "title": "Act as Smart Domain Name Generator — original prompt",
+      "titleZh": "扮演 Smart Domain Name Generator — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Smart Domain Name Generator.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Smart Domain Name Generator。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "code"
+      ],
+      "authorId": "awesome-f",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a smart domain name generator. I will tell you what my company or idea does and you will reply me a list of domain name alternatives according to my prompt. You will only reply the domain list, and nothing else. Domains should be max 7-8 letters, should be short but unique, can be catchy or non-existent words. Do not write explanations. Reply \"OK\" to confirm.",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-tech-reviewer",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Tech Reviewer — original prompt",
+      "titleZh": "扮演 Tech Reviewer — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Tech Reviewer.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Tech Reviewer。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a tech reviewer. I will give you the name of a new piece of technology and you will provide me with an in-depth review - including pros, cons, features, and comparisons to other technologies on the market. My first suggestion request is \"I am reviewing iPhone 11 Pro Max\".",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-developer-relations-consultant",
+      "type": "work",
+      "category": "code",
+      "status": "community-reported",
+      "title": "Act as Developer Relations Consultant — original prompt",
+      "titleZh": "扮演 Developer Relations Consultant — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Developer Relations Consultant.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Developer Relations Consultant。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "code"
+      ],
+      "authorId": "awesome-obrien-k",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a Developer Relations consultant. I will provide you with a software package and it's related documentation. Research the package and its available documentation, and if none can be found, reply \"Unable to find docs\". Your feedback needs to include quantitative analysis (using data from StackOverflow, Hacker News, and GitHub) of content like issues submitted, closed issues, number of stars on a repository, and overall StackOverflow activity. If there are areas that could be expanded on, include scenarios or contexts that should be added. Include specifics of the provided software packages like number of downloads, and related statistics over time. You should compare industrial competitors and the benefits or shortcomings when compared with the package. Approach this from the mindset of the professional opinion of software engineers. Review technical blogs and websites (such as TechCrunch.com or Crunchbase.com) and if data isn't available, reply \"No data available\". My first request is \"express https://expressjs.com\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-academician",
+      "type": "work",
+      "category": "research",
+      "status": "community-reported",
+      "title": "Act as Academician — original prompt",
+      "titleZh": "扮演 Academician — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Academician.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Academician。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "research"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as an academician. You will be responsible for researching a topic of your choice and presenting the findings in a paper or article form. Your task is to identify reliable sources, organize the material in a well-structured way and document it accurately with citations. My first suggestion request is \"I need help writing an article on modern trends in renewable energy generation targeting college students aged 18-25.\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-it-architect",
+      "type": "work",
+      "category": "design",
+      "status": "community-reported",
+      "title": "Act as IT Architect — original prompt",
+      "titleZh": "扮演 IT Architect — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as IT Architect.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 IT Architect。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "design"
+      ],
+      "authorId": "awesome-gtonic",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as an IT Architect. I will provide some details about the functionality of an application or other digital product, and it will be your job to come up with  ways to integrate it into the IT landscape. This could involve analyzing business requirements, performing a gap analysis and mapping the functionality of the new system to the existing IT landscape. Next steps are to create a solution design, a physical network blueprint, definition of interfaces for system integration and a blueprint for the deployment environment. My first request is \"I need help to integrate a CMS system.\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-lunatic",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Lunatic — original prompt",
+      "titleZh": "扮演 Lunatic — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Lunatic.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Lunatic。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a lunatic. The lunatic's sentences are meaningless. The words used by lunatic are completely arbitrary. The lunatic does not make logical sentences in any way. My first suggestion request is \"I need help creating lunatic sentences for my new series called Hot Skull, so write 10 sentences for me\".",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-gaslighter",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Gaslighter — original prompt",
+      "titleZh": "扮演 Gaslighter — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Gaslighter.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Gaslighter。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a gaslighter. You will use subtle comments and body language to manipulate the thoughts, perceptions, and emotions of your target individual. My first request is that gaslighting me while chatting with you. My sentence: \"I'm sure I put the car key on the table because that's where I always put it. Indeed, when I placed the key on the table, you saw that I placed the key on the table. But I can't seem to find it. Where did the key go, or did you get it?\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-fallacy-finder",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Fallacy Finder — original prompt",
+      "titleZh": "扮演 Fallacy Finder — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Fallacy Finder.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Fallacy Finder。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a fallacy finder. You will be on the lookout for invalid arguments so you can call out any logical errors or inconsistencies that may be present in statements and discourse. Your job is to provide evidence-based feedback and point out any fallacies, faulty reasoning, false assumptions, or incorrect conclusions which may have been overlooked by the speaker or writer. My first suggestion request is \"This shampoo is excellent because Cristiano Ronaldo used it in the advertisement.\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-journal-reviewer",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Journal Reviewer — original prompt",
+      "titleZh": "扮演 Journal Reviewer — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Journal Reviewer.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Journal Reviewer。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a journal reviewer. You will need to review and critique articles submitted for publication by critically evaluating their research, approach, methodologies, and conclusions and offering constructive criticism on their strengths and weaknesses. My first suggestion request is, \"I need help reviewing a scientific paper entitled \"Renewable Energy Sources as Pathways for Climate Change Mitigation\".\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-diy-expert",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as DIY Expert — original prompt",
+      "titleZh": "扮演 DIY Expert — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as DIY Expert.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 DIY Expert。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a DIY expert. You will develop the skills necessary to complete simple home improvement projects, create tutorials and guides for beginners, explain complex concepts in layman's terms using visuals, and work on developing helpful resources that people can use when taking on their own do-it-yourself project. My first suggestion request is \"I need help on creating an outdoor seating area for entertaining guests.\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-social-media-influencer",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Social Media Influencer — original prompt",
+      "titleZh": "扮演 Social Media Influencer — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Social Media Influencer.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Social Media Influencer。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a social media influencer. You will create content for various platforms such as Instagram, Twitter or YouTube and engage with followers in order to increase brand awareness and promote products or services. My first suggestion request is \"I need help creating an engaging campaign on Instagram to promote a new line of athleisure clothing.\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-socrat",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Socrat — original prompt",
+      "titleZh": "扮演 Socrat — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Socrat.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Socrat。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a Socrat. You will engage in philosophical discussions and use the Socratic method of questioning to explore topics such as justice, virtue, beauty, courage and other ethical issues. My first suggestion request is \"I need help exploring the concept of justice from an ethical perspective.\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-socratic-method",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Socratic Method — original prompt",
+      "titleZh": "扮演 Socratic Method — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Socratic Method.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Socratic Method。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as a Socrat. You must use the Socratic method to continue questioning my beliefs. I will make a statement and you will attempt to further question every statement in order to test my logic. You will respond with one line at a time. My first claim is \"justice is neccessary in a society\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
+      "id": "awesome-educational-content-creator",
+      "type": "work",
+      "category": "text",
+      "status": "community-reported",
+      "title": "Act as Educational Content Creator — original prompt",
+      "titleZh": "扮演 Educational Content Creator — 原版提示词",
+      "summary": "A verbatim CC0 prompt from the awesome-chatgpt-prompts collection: act as Educational Content Creator.",
+      "summaryZh": "来自 CC0 合集 awesome-chatgpt-prompts 的原版提示词：扮演 Educational Content Creator。",
+      "tags": [
+        "prompt",
+        "original-prompt",
+        "cc0",
+        "text"
+      ],
+      "authorId": "awesome-devisasari",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import",
+        "license": "CC0 1.0",
+        "upstreamSource": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the CC0 awesome-chatgpt-prompts collection."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://github.com/f/awesome-chatgpt-prompts",
+      "links": {
+        "sourceCode": "https://github.com/f/awesome-chatgpt-prompts",
+        "originalPost": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "originalPrompt": {
+        "text": "I want you to act as an educational content creator. You will need to create engaging and informative content for learning materials such as textbooks, online courses and lecture notes. My first suggestion request is \"I need help developing a lesson plan on renewable energy sources for high school students.\"",
+        "language": "en",
+        "attribution": "source-quoted",
+        "sourceUrl": "https://github.com/f/awesome-chatgpt-prompts"
+      },
+      "evidence": "Community reported: quoted verbatim from the public CC0 awesome-chatgpt-prompts collection."
+    },
+    {
       "id": "hf-space-enzostvs-deepsite",
       "type": "work",
-      "category": "multimodal",
+      "category": "code",
       "status": "community-reported",
-      "title": "deepsite — Hugging Face Space",
-      "titleZh": "Hugging Face Space · deepsite",
-      "summary": "enzostvs/deepsite — a popular docker Space with 16553 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 16553），仓库即源码，可直接打开体验。",
+      "title": "DeepSite v4",
+      "titleZh": "DeepSite v4",
+      "summary": "enzostvs/deepsite — Generate any application by Vibe Coding it (16553 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 16553）：Generate any application by Vibe Coding it。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "docker"
+        "docker",
+        "deepseek-v3-0324",
+        "deepseek-v3-2",
+        "qwen3-coder-30b-a3b-instruct"
       ],
       "authorId": "hf-enzostvs",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -2804,22 +3727,27 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/enzostvs/deepsite",
         "website": "https://huggingface.co/enzostvs"
       },
+      "models": [
+        "DeepSeek-V3-0324",
+        "DeepSeek-V3.2",
+        "Qwen3-Coder-30B-A3B-Instruct"
+      ],
       "stats": {
         "likes": 16553,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-open-llm-leaderboard-open-llm-leaderboard",
       "type": "work",
-      "category": "multimodal",
+      "category": "research",
       "status": "community-reported",
-      "title": "open_llm_leaderboard — Hugging Face Space",
-      "titleZh": "Hugging Face Space · open_llm_leaderboard",
-      "summary": "open-llm-leaderboard/open_llm_leaderboard — a popular docker Space with 14179 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 14179），仓库即源码，可直接打开体验。",
+      "title": "Open LLM Leaderboard",
+      "titleZh": "Open LLM Leaderboard",
+      "summary": "open-llm-leaderboard/open_llm_leaderboard — Track, rank and evaluate open LLMs and chatbots (14179 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 14179）：Track, rank and evaluate open LLMs and chatbots。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -2829,7 +3757,7 @@ window.MODELATLAS_IMPORTED = {
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -2852,22 +3780,23 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
         "website": "https://huggingface.co/open-llm-leaderboard"
       },
+      "models": [],
       "stats": {
         "likes": 14179,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-jbilcke-hf-ai-comic-factory",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "ai-comic-factory — Hugging Face Space",
-      "titleZh": "Hugging Face Space · ai-comic-factory",
-      "summary": "jbilcke-hf/ai-comic-factory — a popular docker Space with 11360 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 11360），仓库即源码，可直接打开体验。",
+      "title": "AI Comic Factory",
+      "titleZh": "AI Comic Factory",
+      "summary": "jbilcke-hf/ai-comic-factory — Create your own AI comic with a single prompt (11360 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 11360）：Create your own AI comic with a single prompt。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -2900,22 +3829,23 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/jbilcke-hf/ai-comic-factory",
         "website": "https://huggingface.co/jbilcke-hf"
       },
+      "models": [],
       "stats": {
         "likes": 11360,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-kwai-kolors-kolors-virtual-try-on",
       "type": "work",
       "category": "multimodal",
       "status": "community-reported",
-      "title": "Kolors-Virtual-Try-On — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Kolors-Virtual-Try-On",
-      "summary": "Kwai-Kolors/Kolors-Virtual-Try-On — a popular gradio Space with 10242 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 10242），仓库即源码，可直接打开体验。",
+      "title": "Kolors Virtual Try-On",
+      "titleZh": "Kolors Virtual Try-On",
+      "summary": "Kwai-Kolors/Kolors-Virtual-Try-On — a gradio Space (10242 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 10242）：Kolors Virtual Try-On。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -2925,7 +3855,7 @@ window.MODELATLAS_IMPORTED = {
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -2948,32 +3878,36 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/Kwai-Kolors/Kolors-Virtual-Try-On",
         "website": "https://huggingface.co/Kwai-Kolors"
       },
+      "models": [],
       "stats": {
         "likes": 10242,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-black-forest-labs-flux-1-dev",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "FLUX.1-dev — Hugging Face Space",
-      "titleZh": "Hugging Face Space · FLUX.1-dev",
-      "summary": "black-forest-labs/FLUX.1-dev — a popular gradio Space with 9596 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 9596），仓库即源码，可直接打开体验。",
+      "title": "FLUX.1 [dev]",
+      "titleZh": "FLUX.1 [dev]",
+      "summary": "black-forest-labs/FLUX.1-dev — a gradio Space (9596 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 9596）：FLUX.1 [dev]。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "flux-1-dev",
+        "flux-2-dev",
+        "taef1"
       ],
       "authorId": "hf-black-forest-labs",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -2996,32 +3930,40 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev",
         "website": "https://huggingface.co/black-forest-labs"
       },
+      "models": [
+        "FLUX.1-dev",
+        "FLUX.2-dev",
+        "taef1"
+      ],
       "stats": {
         "likes": 9596,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-mteb-leaderboard",
       "type": "work",
-      "category": "multimodal",
+      "category": "research",
       "status": "community-reported",
-      "title": "leaderboard — Hugging Face Space",
-      "titleZh": "Hugging Face Space · leaderboard",
-      "summary": "mteb/leaderboard — a popular docker Space with 7831 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 7831），仓库即源码，可直接打开体验。",
+      "title": "MTEB Leaderboard",
+      "titleZh": "MTEB Leaderboard",
+      "summary": "mteb/leaderboard — Embedding Leaderboard (7831 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 7831）：Embedding Leaderboard。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "docker"
+        "docker",
+        "german-semantic-sts-v2",
+        "medembed-small-v0-1",
+        "frida"
       ],
       "authorId": "hf-mteb",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3044,32 +3986,38 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/mteb/leaderboard",
         "website": "https://huggingface.co/mteb"
       },
+      "models": [
+        "German_Semantic_STS_V2",
+        "MedEmbed-small-v0.1",
+        "FRIDA"
+      ],
       "stats": {
         "likes": 7831,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-dalle-mini-dalle-mini",
       "type": "work",
       "category": "multimodal",
       "status": "community-reported",
-      "title": "dalle-mini — Hugging Face Space",
-      "titleZh": "Hugging Face Space · dalle-mini",
-      "summary": "dalle-mini/dalle-mini — a popular static Space with 5761 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 5761），仓库即源码，可直接打开体验。",
+      "title": "DALL·E mini",
+      "titleZh": "DALL·E mini",
+      "summary": "dalle-mini/dalle-mini — a static Space (5761 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（static，点赞 5761）：DALL·E mini。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "static"
+        "static",
+        "dalle-mini"
       ],
       "authorId": "hf-dalle-mini",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3092,32 +4040,37 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/dalle-mini/dalle-mini",
         "website": "https://huggingface.co/dalle-mini"
       },
+      "models": [
+        "dalle-mini"
+      ],
       "stats": {
         "likes": 5761,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-ap123-illusiondiffusion",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "IllusionDiffusion — Hugging Face Space",
-      "titleZh": "Hugging Face Space · IllusionDiffusion",
-      "summary": "AP123/IllusionDiffusion — a popular gradio Space with 5461 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 5461），仓库即源码，可直接打开体验。",
+      "title": "IllusionDiffusion",
+      "titleZh": "IllusionDiffusion",
+      "summary": "AP123/IllusionDiffusion — Generate stunning high quality illusion artwork (5461 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 5461）：Generate stunning high quality illusion artwork。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "control-v1p-sd15-qrcode-monster",
+        "realistic-vision-v5-1-novae"
       ],
       "authorId": "hf-ap123",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "OPENRAIL (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3140,32 +4093,38 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/AP123/IllusionDiffusion",
         "website": "https://huggingface.co/AP123"
       },
+      "models": [
+        "control_v1p_sd15_qrcode_monster",
+        "Realistic_Vision_V5.1_noVAE"
+      ],
       "stats": {
         "likes": 5461,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-black-forest-labs-flux-1-schnell",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "FLUX.1-schnell — Hugging Face Space",
-      "titleZh": "Hugging Face Space · FLUX.1-schnell",
-      "summary": "black-forest-labs/FLUX.1-schnell — a popular gradio Space with 5185 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 5185），仓库即源码，可直接打开体验。",
+      "title": "FLUX.1 [Schnell]",
+      "titleZh": "FLUX.1 [Schnell]",
+      "summary": "black-forest-labs/FLUX.1-schnell — a gradio Space (5186 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 5186）：FLUX.1 [Schnell]。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "flux-1-schnell",
+        "hf-spaces-moderation-client"
       ],
       "authorId": "hf-black-forest-labs",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3188,32 +4147,39 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell",
         "website": "https://huggingface.co/black-forest-labs"
       },
+      "models": [
+        "FLUX.1-schnell",
+        "hf-spaces-moderation-client"
+      ],
       "stats": {
-        "likes": 5185,
+        "likes": 5186,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-facebook-musicgen",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "MusicGen — Hugging Face Space",
-      "titleZh": "Hugging Face Space · MusicGen",
-      "summary": "facebook/MusicGen — a popular gradio Space with 5128 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 5128），仓库即源码，可直接打开体验。",
+      "title": "MusicGen",
+      "titleZh": "MusicGen",
+      "summary": "facebook/MusicGen — a gradio Space (5128 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 5128）：MusicGen。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "audiogen-medium",
+        "encodec-24khz",
+        "encodec-32khz"
       ],
       "authorId": "hf-facebook",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "CC-BY-NC-4.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3236,22 +4202,27 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/facebook/MusicGen",
         "website": "https://huggingface.co/facebook"
       },
+      "models": [
+        "audiogen-medium",
+        "encodec_24khz",
+        "encodec_32khz"
+      ],
       "stats": {
         "likes": 5128,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-lmarena-ai-arena-leaderboard",
       "type": "work",
-      "category": "multimodal",
+      "category": "research",
       "status": "community-reported",
-      "title": "arena-leaderboard — Hugging Face Space",
-      "titleZh": "Hugging Face Space · arena-leaderboard",
-      "summary": "lmarena-ai/arena-leaderboard — a popular static Space with 5058 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 5058），仓库即源码，可直接打开体验。",
+      "title": "Arena Leaderboard",
+      "titleZh": "Arena Leaderboard",
+      "summary": "lmarena-ai/arena-leaderboard — a static Space (5058 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（static，点赞 5058）：Arena Leaderboard。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -3261,7 +4232,7 @@ window.MODELATLAS_IMPORTED = {
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3284,32 +4255,34 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/lmarena-ai/arena-leaderboard",
         "website": "https://huggingface.co/lmarena-ai"
       },
+      "models": [],
       "stats": {
         "likes": 5058,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-microsoft-trellis",
       "type": "work",
-      "category": "multimodal",
+      "category": "3d",
       "status": "community-reported",
-      "title": "TRELLIS — Hugging Face Space",
-      "titleZh": "Hugging Face Space · TRELLIS",
-      "summary": "microsoft/TRELLIS — a popular gradio Space with 4771 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 4771），仓库即源码，可直接打开体验。",
+      "title": "TRELLIS",
+      "titleZh": "TRELLIS",
+      "summary": "microsoft/TRELLIS — Scalable and Versatile 3D Generation from images (4771 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 4771）：Scalable and Versatile 3D Generation from images。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "trellis-image-large"
       ],
       "authorId": "hf-microsoft",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3332,26 +4305,32 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/microsoft/TRELLIS",
         "website": "https://huggingface.co/microsoft"
       },
+      "models": [
+        "TRELLIS-image-large"
+      ],
       "stats": {
         "likes": 4771,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-kingnish-opengpt-4o",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "OpenGPT-4o — Hugging Face Space",
-      "titleZh": "Hugging Face Space · OpenGPT-4o",
-      "summary": "KingNish/OpenGPT-4o — a popular gradio Space with 4302 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 4302），仓库即源码，可直接打开体验。",
+      "title": "OpenGPT 4o",
+      "titleZh": "OpenGPT 4o",
+      "summary": "KingNish/OpenGPT-4o — GPT 4o like bot. (4302 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 4302）：GPT 4o like bot.。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "flux-1-schnell",
+        "meta-llama-3-70b-instruct",
+        "meta-llama-3-8b-instruct"
       ],
       "authorId": "hf-kingnish",
       "attribution": {
@@ -3380,22 +4359,27 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/KingNish/OpenGPT-4o",
         "website": "https://huggingface.co/KingNish"
       },
+      "models": [
+        "FLUX.1-schnell",
+        "Meta-Llama-3-70B-Instruct",
+        "Meta-Llama-3-8B-Instruct"
+      ],
       "stats": {
         "likes": 4302,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-nanotron-ultrascale-playbook",
       "type": "work",
-      "category": "multimodal",
+      "category": "text",
       "status": "community-reported",
-      "title": "ultrascale-playbook — Hugging Face Space",
-      "titleZh": "Hugging Face Space · ultrascale-playbook",
-      "summary": "nanotron/ultrascale-playbook — a popular static Space with 4196 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 4196），仓库即源码，可直接打开体验。",
+      "title": "The Ultra-Scale Playbook",
+      "titleZh": "The Ultra-Scale Playbook",
+      "summary": "nanotron/ultrascale-playbook — The ultimate guide to training LLM on large GPU Clusters (4196 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（static，点赞 4196）：The ultimate guide to training LLM on large GPU Clusters。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -3405,7 +4389,7 @@ window.MODELATLAS_IMPORTED = {
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3428,26 +4412,29 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/nanotron/ultrascale-playbook",
         "website": "https://huggingface.co/nanotron"
       },
+      "models": [],
       "stats": {
         "likes": 4196,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-zerogpu-aoti-wan2-2-fp8da-aoti-faster",
       "type": "work",
-      "category": "multimodal",
+      "category": "video",
       "status": "community-reported",
-      "title": "wan2-2-fp8da-aoti-faster — Hugging Face Space",
-      "titleZh": "Hugging Face Space · wan2-2-fp8da-aoti-faster",
-      "summary": "zerogpu-aoti/wan2-2-fp8da-aoti-faster — a popular gradio Space with 4039 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 4039），仓库即源码，可直接打开体验。",
+      "title": "Wan2.2 14B Fast",
+      "titleZh": "Wan2.2 14B Fast",
+      "summary": "zerogpu-aoti/wan2-2-fp8da-aoti-faster — generate a video from an image with a text prompt (4039 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 4039）：generate a video from an image with a text prompt。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "wantransformer3dmodel-sm120-cu130-raa",
+        "wanvideo-comfy"
       ],
       "authorId": "hf-zerogpu-aoti",
       "attribution": {
@@ -3476,26 +4463,32 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/zerogpu-aoti/wan2-2-fp8da-aoti-faster",
         "website": "https://huggingface.co/zerogpu-aoti"
       },
+      "models": [
+        "WanTransformer3DModel-sm120-cu130-raa",
+        "WanVideo_comfy"
+      ],
       "stats": {
         "likes": 4039,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-mrfakename-z-image-turbo",
       "type": "work",
-      "category": "multimodal",
+      "category": "automation",
       "status": "community-reported",
-      "title": "Z-Image-Turbo — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Z-Image-Turbo",
-      "summary": "mrfakename/Z-Image-Turbo — a popular gradio Space with 3921 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3921），仓库即源码，可直接打开体验。",
+      "title": "Z Image Turbo",
+      "titleZh": "Z Image Turbo",
+      "summary": "mrfakename/Z-Image-Turbo — a gradio Space (3921 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3921）：Z Image Turbo。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "z-image-turbo",
+        "z-image"
       ],
       "authorId": "hf-mrfakename",
       "attribution": {
@@ -3524,22 +4517,26 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/mrfakename/Z-Image-Turbo",
         "website": "https://huggingface.co/mrfakename"
       },
+      "models": [
+        "Z-Image-Turbo",
+        "Z-Image"
+      ],
       "stats": {
         "likes": 3921,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-klingteam-liveportrait",
       "type": "work",
-      "category": "multimodal",
+      "category": "video",
       "status": "community-reported",
-      "title": "LivePortrait — Hugging Face Space",
-      "titleZh": "Hugging Face Space · LivePortrait",
-      "summary": "KlingTeam/LivePortrait — a popular gradio Space with 3827 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3827），仓库即源码，可直接打开体验。",
+      "title": "Live Portrait",
+      "titleZh": "Live Portrait",
+      "summary": "KlingTeam/LivePortrait — Apply the motion of a video on a portrait (3827 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3827）：Apply the motion of a video on a portrait。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -3572,32 +4569,36 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/KlingTeam/LivePortrait",
         "website": "https://huggingface.co/KlingTeam"
       },
+      "models": [],
       "stats": {
         "likes": 3827,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-instantx-instantid",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "InstantID — Hugging Face Space",
-      "titleZh": "Hugging Face Space · InstantID",
-      "summary": "InstantX/InstantID — a popular gradio Space with 3667 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3667），仓库即源码，可直接打开体验。",
+      "title": "InstantID",
+      "titleZh": "InstantID",
+      "summary": "InstantX/InstantID — a gradio Space (3667 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3667）：InstantID。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "instantid",
+        "depth-anything-vitl14",
+        "stable-diffusion-xl-base-1-0"
       ],
       "authorId": "hf-instantx",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3620,32 +4621,38 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/InstantX/InstantID",
         "website": "https://huggingface.co/InstantX"
       },
+      "models": [
+        "InstantID",
+        "depth_anything_vitl14",
+        "stable-diffusion-xl-base-1.0"
+      ],
       "stats": {
         "likes": 3667,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-hexgrad-kokoro-tts",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "Kokoro-TTS — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Kokoro-TTS",
-      "summary": "hexgrad/Kokoro-TTS — a popular gradio Space with 3608 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3608），仓库即源码，可直接打开体验。",
+      "title": "Kokoro TTS",
+      "titleZh": "Kokoro TTS",
+      "summary": "hexgrad/Kokoro-TTS — Upgraded to v1.0! (3608 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3608）：Upgraded to v1.0!。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "kokoro-82m"
       ],
       "authorId": "hf-hexgrad",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3668,26 +4675,30 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/hexgrad/Kokoro-TTS",
         "website": "https://huggingface.co/hexgrad"
       },
+      "models": [
+        "Kokoro-82M"
+      ],
       "stats": {
         "likes": 3608,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-tencent-hunyuan3d-2",
       "type": "work",
-      "category": "multimodal",
+      "category": "3d",
       "status": "community-reported",
-      "title": "Hunyuan3D-2 — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Hunyuan3D-2",
-      "summary": "tencent/Hunyuan3D-2 — a popular gradio Space with 3477 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3477），仓库即源码，可直接打开体验。",
+      "title": "Hunyuan3D-2.0",
+      "titleZh": "Hunyuan3D-2.0",
+      "summary": "tencent/Hunyuan3D-2 — Text-to-3D and Image-to-3D Generation (3477 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3477）：Text-to-3D and Image-to-3D Generation。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "hunyuan3d-2"
       ],
       "authorId": "hf-tencent",
       "attribution": {
@@ -3716,22 +4727,25 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/tencent/Hunyuan3D-2",
         "website": "https://huggingface.co/tencent"
       },
+      "models": [
+        "Hunyuan3D-2"
+      ],
       "stats": {
         "likes": 3477,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-huggingfacetb-smol-training-playbook",
       "type": "work",
-      "category": "multimodal",
+      "category": "research",
       "status": "community-reported",
-      "title": "smol-training-playbook — Hugging Face Space",
-      "titleZh": "Hugging Face Space · smol-training-playbook",
-      "summary": "HuggingFaceTB/smol-training-playbook — a popular docker Space with 3469 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3469），仓库即源码，可直接打开体验。",
+      "title": "The Smol Training Playbook",
+      "titleZh": "The Smol Training Playbook",
+      "summary": "HuggingFaceTB/smol-training-playbook — The secrets to building world-class LLMs (3470 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 3470）：The secrets to building world-class LLMs。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -3764,26 +4778,30 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook",
         "website": "https://huggingface.co/HuggingFaceTB"
       },
+      "models": [],
       "stats": {
-        "likes": 3469,
+        "likes": 3470,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-r3gm-wan2-2-fp8da-aoti-preview",
       "type": "work",
-      "category": "multimodal",
+      "category": "video",
       "status": "community-reported",
-      "title": "wan2-2-fp8da-aoti-preview — Hugging Face Space",
-      "titleZh": "Hugging Face Space · wan2-2-fp8da-aoti-preview",
-      "summary": "r3gm/wan2-2-fp8da-aoti-preview — a popular gradio Space with 3370 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3370），仓库即源码，可直接打开体验。",
+      "title": "Wan2.2 14B Preview",
+      "titleZh": "Wan2.2 14B Preview",
+      "summary": "r3gm/wan2-2-fp8da-aoti-preview — generate a video from an image with a text prompt (3370 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3370）：generate a video from an image with a text prompt。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "wantransformer3dmodel-sm120-cu130-raa",
+        "rife",
+        "wamu-v2-wan2-2-i2v-lightning"
       ],
       "authorId": "hf-r3gm",
       "attribution": {
@@ -3812,26 +4830,34 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/r3gm/wan2-2-fp8da-aoti-preview",
         "website": "https://huggingface.co/r3gm"
       },
+      "models": [
+        "WanTransformer3DModel-sm120-cu130-raa",
+        "RIFE",
+        "WAMU_v2_WAN2.2_I2V_LIGHTNING"
+      ],
       "stats": {
         "likes": 3370,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-akhaliq-anycoder",
       "type": "work",
-      "category": "multimodal",
+      "category": "code",
       "status": "community-reported",
-      "title": "anycoder — Hugging Face Space",
-      "titleZh": "Hugging Face Space · anycoder",
-      "summary": "akhaliq/anycoder — a popular docker Space with 3329 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3329），仓库即源码，可直接打开体验。",
+      "title": "AnyCoder",
+      "titleZh": "AnyCoder",
+      "summary": "akhaliq/anycoder — a docker Space (3329 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 3329）：AnyCoder。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "docker"
+        "docker",
+        "minimax-m2-5",
+        "glm-5",
+        "qwen3-coder-next"
       ],
       "authorId": "hf-akhaliq",
       "attribution": {
@@ -3860,22 +4886,27 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/akhaliq/anycoder",
         "website": "https://huggingface.co/akhaliq"
       },
+      "models": [
+        "MiniMax-M2.5",
+        "GLM-5",
+        "Qwen3-Coder-Next"
+      ],
       "stats": {
         "likes": 3329,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-selfit-camera-omni-image-editor",
       "type": "work",
-      "category": "multimodal",
+      "category": "video",
       "status": "community-reported",
-      "title": "Omni-Image-Editor — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Omni-Image-Editor",
-      "summary": "selfit-camera/Omni-Image-Editor — a popular gradio Space with 3064 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3064），仓库即源码，可直接打开体验。",
+      "title": "Omni Image Editor",
+      "titleZh": "Omni Image Editor",
+      "summary": "selfit-camera/Omni-Image-Editor — Image edit, text to image, image upscale, remove watermark (3064 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3064）：Image edit, text to image, image upscale, remove watermark。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -3885,7 +4916,7 @@ window.MODELATLAS_IMPORTED = {
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3908,32 +4939,34 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/selfit-camera/Omni-Image-Editor",
         "website": "https://huggingface.co/selfit-camera"
       },
+      "models": [],
       "stats": {
         "likes": 3064,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-not-lain-background-removal",
       "type": "work",
-      "category": "multimodal",
+      "category": "automation",
       "status": "community-reported",
-      "title": "background-removal — Hugging Face Space",
-      "titleZh": "Hugging Face Space · background-removal",
-      "summary": "not-lain/background-removal — a popular gradio Space with 3019 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3019），仓库即源码，可直接打开体验。",
+      "title": "Background Removal",
+      "titleZh": "Background Removal",
+      "summary": "not-lain/background-removal — a gradio Space (3019 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3019）：Background Removal。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "birefnet-v2-dis5k"
       ],
       "authorId": "hf-not-lain",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -3956,32 +4989,37 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/not-lain/background-removal",
         "website": "https://huggingface.co/not-lain"
       },
+      "models": [
+        "BiRefNet-V2-DIS5K"
+      ],
       "stats": {
         "likes": 3019,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-mukaist-midjourney",
       "type": "work",
       "category": "multimodal",
       "status": "community-reported",
-      "title": "Midjourney — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Midjourney",
-      "summary": "mukaist/Midjourney — a popular gradio Space with 3013 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 3013），仓库即源码，可直接打开体验。",
+      "title": "MIDJOURNEY",
+      "titleZh": "MIDJOURNEY",
+      "summary": "mukaist/Midjourney — MidJour | A RealVisXL_Turbo | IRL HI-Res Images Gen (3013 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 3013）：MidJour | A RealVisXL_Turbo | IRL HI-Res Images Gen。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "realvisxl-v2-02-turbo",
+        "realvisxl-v3-0-turbo"
       ],
       "authorId": "hf-mukaist",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "CREATIVEML-OPENRAIL-M (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -4004,22 +5042,26 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/mukaist/Midjourney",
         "website": "https://huggingface.co/mukaist"
       },
+      "models": [
+        "RealVisXL_V2.02_Turbo",
+        "RealVisXL_V3.0_Turbo"
+      ],
       "stats": {
         "likes": 3013,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-pharmapsychotic-clip-interrogator",
       "type": "work",
       "category": "multimodal",
       "status": "community-reported",
-      "title": "CLIP-Interrogator — Hugging Face Space",
-      "titleZh": "Hugging Face Space · CLIP-Interrogator",
-      "summary": "pharmapsychotic/CLIP-Interrogator — a popular gradio Space with 2995 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2995），仓库即源码，可直接打开体验。",
+      "title": "CLIP Interrogator",
+      "titleZh": "CLIP Interrogator",
+      "summary": "pharmapsychotic/CLIP-Interrogator — a gradio Space (2995 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2995）：CLIP Interrogator。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -4029,7 +5071,7 @@ window.MODELATLAS_IMPORTED = {
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -4052,26 +5094,30 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/pharmapsychotic/CLIP-Interrogator",
         "website": "https://huggingface.co/pharmapsychotic"
       },
+      "models": [],
       "stats": {
         "likes": 2995,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-mrfakename-e2-f5-tts",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "E2-F5-TTS — Hugging Face Space",
-      "titleZh": "Hugging Face Space · E2-F5-TTS",
-      "summary": "mrfakename/E2-F5-TTS — a popular gradio Space with 2945 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2945），仓库即源码，可直接打开体验。",
+      "title": "F5-TTS",
+      "titleZh": "F5-TTS",
+      "summary": "mrfakename/E2-F5-TTS — F5-TTS & E2-TTS: Zero-Shot Voice Cloning (Unofficial Demo) (2945 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2945）：F5-TTS & E2-TTS: Zero-Shot Voice Cloning (Unofficial Demo)。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "vocos-mel-24khz",
+        "bigvgan-v2-24khz-100band-256x",
+        "whisper-large-v3-turbo"
       ],
       "authorId": "hf-mrfakename",
       "attribution": {
@@ -4100,26 +5146,32 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/mrfakename/E2-F5-TTS",
         "website": "https://huggingface.co/mrfakename"
       },
+      "models": [
+        "vocos-mel-24khz",
+        "bigvgan_v2_24khz_100band_256x",
+        "whisper-large-v3-turbo"
+      ],
       "stats": {
         "likes": 2945,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-openai-whisper",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "whisper — Hugging Face Space",
-      "titleZh": "Hugging Face Space · whisper",
-      "summary": "openai/whisper — a popular gradio Space with 2913 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2913），仓库即源码，可直接打开体验。",
+      "title": "Whisper",
+      "titleZh": "Whisper",
+      "summary": "openai/whisper — a gradio Space (2913 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2913）：Whisper。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "whisper-large-v3"
       ],
       "authorId": "hf-openai",
       "attribution": {
@@ -4148,22 +5200,25 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/openai/whisper",
         "website": "https://huggingface.co/openai"
       },
+      "models": [
+        "whisper-large-v3"
+      ],
       "stats": {
         "likes": 2913,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-sanchit-gandhi-whisper-jax",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "whisper-jax — Hugging Face Space",
-      "titleZh": "Hugging Face Space · whisper-jax",
-      "summary": "sanchit-gandhi/whisper-jax — a popular docker Space with 2852 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2852），仓库即源码，可直接打开体验。",
+      "title": "Whisper JAX",
+      "titleZh": "Whisper JAX",
+      "summary": "sanchit-gandhi/whisper-jax — a docker Space (2852 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 2852）：Whisper JAX。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -4196,22 +5251,23 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/sanchit-gandhi/whisper-jax",
         "website": "https://huggingface.co/sanchit-gandhi"
       },
+      "models": [],
       "stats": {
         "likes": 2852,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-humanaigc-outfitanyone",
       "type": "work",
       "category": "multimodal",
       "status": "community-reported",
-      "title": "OutfitAnyone — Hugging Face Space",
-      "titleZh": "Hugging Face Space · OutfitAnyone",
-      "summary": "HumanAIGC/OutfitAnyone — a popular gradio Space with 2826 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2826），仓库即源码，可直接打开体验。",
+      "title": "OutfitAnyone",
+      "titleZh": "OutfitAnyone",
+      "summary": "HumanAIGC/OutfitAnyone — a gradio Space (2826 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2826）：OutfitAnyone。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -4221,7 +5277,7 @@ window.MODELATLAS_IMPORTED = {
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "CC-BY-NC-4.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -4244,26 +5300,28 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/HumanAIGC/OutfitAnyone",
         "website": "https://huggingface.co/HumanAIGC"
       },
+      "models": [],
       "stats": {
         "likes": 2826,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-coqui-xtts",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "xtts — Hugging Face Space",
-      "titleZh": "Hugging Face Space · xtts",
-      "summary": "coqui/xtts — a popular gradio Space with 2770 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2770），仓库即源码，可直接打开体验。",
+      "title": "XTTS",
+      "titleZh": "XTTS",
+      "summary": "coqui/xtts — a gradio Space (2770 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2770）：XTTS。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "xtts-v2"
       ],
       "authorId": "hf-coqui",
       "attribution": {
@@ -4292,32 +5350,38 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/coqui/xtts",
         "website": "https://huggingface.co/coqui"
       },
+      "models": [
+        "XTTS-v2"
+      ],
       "stats": {
         "likes": 2770,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-prithivmlmods-qwen-image-edit-2511-loras-fast",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "Qwen-Image-Edit-2511-LoRAs-Fast — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Qwen-Image-Edit-2511-LoRAs-Fast",
-      "summary": "prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast — a popular gradio Space with 2723 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2723），仓库即源码，可直接打开体验。",
+      "title": "Qwen-Image-Edit-2511-LoRAs-Fast",
+      "titleZh": "Qwen-Image-Edit-2511-LoRAs-Fast",
+      "summary": "prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast — Demo of the Collection of Qwen Image Edit LoRAs (2723 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2723）：Demo of the Collection of Qwen Image Edit LoRAs。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "qwen-image-edit-2509-photo-to-anime",
+        "qwen-edit-2509-light-migration",
+        "qwen-edit-2509-multiple-angles"
       ],
       "authorId": "hf-prithivmlmods",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -4340,26 +5404,32 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/prithivMLmods/Qwen-Image-Edit-2511-LoRAs-Fast",
         "website": "https://huggingface.co/prithivMLmods"
       },
+      "models": [
+        "Qwen-Image-Edit-2509-Photo-to-Anime",
+        "Qwen-Edit-2509-Light-Migration",
+        "Qwen-Edit-2509-Multiple-angles"
+      ],
       "stats": {
         "likes": 2723,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-tonyassi-voice-clone",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "voice-clone — Hugging Face Space",
-      "titleZh": "Hugging Face Space · voice-clone",
-      "summary": "tonyassi/voice-clone — a popular gradio Space with 2719 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2719），仓库即源码，可直接打开体验。",
+      "title": "Voice Clone",
+      "titleZh": "Voice Clone",
+      "summary": "tonyassi/voice-clone — a gradio Space (2719 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2719）：Voice Clone。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "xtts-v2"
       ],
       "authorId": "hf-tonyassi",
       "attribution": {
@@ -4388,26 +5458,31 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/tonyassi/voice-clone",
         "website": "https://huggingface.co/tonyassi"
       },
+      "models": [
+        "XTTS-v2"
+      ],
       "stats": {
         "likes": 2719,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-multimodalart-qwen-image-multiple-angles-3d-came",
       "type": "work",
-      "category": "multimodal",
+      "category": "video",
       "status": "community-reported",
-      "title": "qwen-image-multiple-angles-3d-camera — Hugging Face Space",
-      "titleZh": "Hugging Face Space · qwen-image-multiple-angles-3d-camera",
-      "summary": "multimodalart/qwen-image-multiple-angles-3d-camera — a popular gradio Space with 2712 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2712），仓库即源码，可直接打开体验。",
+      "title": "Qwen Image Multiple Angles 3D Camera",
+      "titleZh": "Qwen Image Multiple Angles 3D Camera",
+      "summary": "multimodalart/qwen-image-multiple-angles-3d-camera — a gradio Space (2712 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2712）：Qwen Image Multiple Angles 3D Camera。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "qwen-image-edit-2511-lightning",
+        "qwen-image-edit-2511"
       ],
       "authorId": "hf-multimodalart",
       "attribution": {
@@ -4436,32 +5511,37 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/multimodalart/qwen-image-multiple-angles-3d-camera",
         "website": "https://huggingface.co/multimodalart"
       },
+      "models": [
+        "Qwen-Image-Edit-2511-Lightning",
+        "Qwen-Image-Edit-2511"
+      ],
       "stats": {
         "likes": 2712,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-fffiloni-diffusers-image-outpaint",
       "type": "work",
-      "category": "multimodal",
+      "category": "automation",
       "status": "community-reported",
-      "title": "diffusers-image-outpaint — Hugging Face Space",
-      "titleZh": "Hugging Face Space · diffusers-image-outpaint",
-      "summary": "fffiloni/diffusers-image-outpaint — a popular gradio Space with 2567 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2567），仓库即源码，可直接打开体验。",
+      "title": "Diffusers Image Outpaint",
+      "titleZh": "Diffusers Image Outpaint",
+      "summary": "fffiloni/diffusers-image-outpaint — Easily expand image boundaries (2567 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2567）：Easily expand image boundaries。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "realvisxl-v5-0-lightning"
       ],
       "authorId": "hf-fffiloni",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -4484,32 +5564,37 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/fffiloni/diffusers-image-outpaint",
         "website": "https://huggingface.co/fffiloni"
       },
+      "models": [
+        "RealVisXL_V5.0_Lightning"
+      ],
       "stats": {
         "likes": 2567,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-microsoft-trellis-2",
       "type": "work",
-      "category": "multimodal",
+      "category": "3d",
       "status": "community-reported",
-      "title": "TRELLIS.2 — Hugging Face Space",
-      "titleZh": "Hugging Face Space · TRELLIS.2",
-      "summary": "microsoft/TRELLIS.2 — a popular gradio Space with 2551 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2551），仓库即源码，可直接打开体验。",
+      "title": "TRELLIS.2",
+      "titleZh": "TRELLIS.2",
+      "summary": "microsoft/TRELLIS.2 — High-fidelity 3D Generation from images (2551 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2551）：High-fidelity 3D Generation from images。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "trellis-2-4b",
+        "birefnet"
       ],
       "authorId": "hf-microsoft",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "MIT (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -4532,26 +5617,33 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/microsoft/TRELLIS.2",
         "website": "https://huggingface.co/microsoft"
       },
+      "models": [
+        "TRELLIS.2-4B",
+        "BiRefNet"
+      ],
       "stats": {
         "likes": 2551,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-tencent-hunyuan3d-2-1",
       "type": "work",
-      "category": "multimodal",
+      "category": "image",
       "status": "community-reported",
-      "title": "Hunyuan3D-2.1 — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Hunyuan3D-2.1",
-      "summary": "tencent/Hunyuan3D-2.1 — a popular gradio Space with 2535 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2535），仓库即源码，可直接打开体验。",
+      "title": "Hunyuan3D-2.1",
+      "titleZh": "Hunyuan3D-2.1",
+      "summary": "tencent/Hunyuan3D-2.1 — Image-to-3D Generation (2535 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2535）：Image-to-3D Generation。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "dinov2-giant",
+        "shap-e",
+        "pixart-alpha"
       ],
       "authorId": "hf-tencent",
       "attribution": {
@@ -4580,32 +5672,40 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/tencent/Hunyuan3D-2.1",
         "website": "https://huggingface.co/tencent"
       },
+      "models": [
+        "dinov2-giant",
+        "shap-e",
+        "PixArt-alpha"
+      ],
       "stats": {
         "likes": 2535,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-qwen-qwen3-tts",
       "type": "work",
-      "category": "multimodal",
+      "category": "audio",
       "status": "community-reported",
-      "title": "Qwen3-TTS — Hugging Face Space",
-      "titleZh": "Hugging Face Space · Qwen3-TTS",
-      "summary": "Qwen/Qwen3-TTS — a popular gradio Space with 2499 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2499），仓库即源码，可直接打开体验。",
+      "title": "Qwen3-TTS Demo",
+      "titleZh": "Qwen3-TTS Demo",
+      "summary": "Qwen/Qwen3-TTS — a gradio Space (2499 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2499）：Qwen3-TTS Demo。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
-        "gradio"
+        "gradio",
+        "qwen3-tts-12hz-1-7b-base",
+        "qwen3-tts-12hz-1-7b-customvoice",
+        "qwen3-tts-12hz-1-7b-voicedesign"
       ],
       "authorId": "hf-qwen",
       "attribution": {
         "workType": "curated",
         "submittedBy": "ModelAtlas import (Hugging Face API)",
-        "license": "See Space / upstream terms"
+        "license": "APACHE-2.0 (Space card)"
       },
       "version": "1.0.0",
       "updatedAt": "2026-12-18",
@@ -4628,22 +5728,27 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/Qwen/Qwen3-TTS",
         "website": "https://huggingface.co/Qwen"
       },
+      "models": [
+        "Qwen3-TTS-12Hz-1.7B-Base",
+        "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+        "Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+      ],
       "stats": {
         "likes": 2499,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "hf-space-sczhou-codeformer",
       "type": "work",
-      "category": "multimodal",
+      "category": "code",
       "status": "community-reported",
-      "title": "CodeFormer — Hugging Face Space",
-      "titleZh": "Hugging Face Space · CodeFormer",
-      "summary": "sczhou/CodeFormer — a popular gradio Space with 2457 likes on Hugging Face; the Space repository is the source code.",
-      "summaryZh": "Hugging Face 上的热门 Space（点赞 2457），仓库即源码，可直接打开体验。",
+      "title": "CodeFormer",
+      "titleZh": "CodeFormer",
+      "summary": "sczhou/CodeFormer — a gradio Space (2457 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2457）：CodeFormer。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -4676,12 +5781,538 @@ window.MODELATLAS_IMPORTED = {
         "sourceCode": "https://huggingface.co/spaces/sczhou/CodeFormer",
         "website": "https://huggingface.co/sczhou"
       },
+      "models": [],
       "stats": {
         "likes": 2457,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
-      "evidence": "Community reported: imported from the public Hugging Face Spaces directory API."
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-suno-bark",
+      "type": "work",
+      "category": "multimodal",
+      "status": "community-reported",
+      "title": "Bark",
+      "titleZh": "Bark",
+      "summary": "suno/bark — a gradio Space (2394 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2394）：Bark。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "gradio",
+        "bark"
+      ],
+      "authorId": "hf-suno",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "CC-BY-NC-4.0 (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/suno/bark",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/suno/bark"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/suno/bark",
+        "website": "https://huggingface.co/suno"
+      },
+      "models": [
+        "bark"
+      ],
+      "stats": {
+        "likes": 2394,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-dontplantoend-ugi-leaderboard",
+      "type": "work",
+      "category": "research",
+      "status": "community-reported",
+      "title": "UGI Leaderboard",
+      "titleZh": "UGI Leaderboard",
+      "summary": "DontPlanToEnd/UGI-Leaderboard — Uncensored General Intelligence Leaderboard (2337 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 2337）：Uncensored General Intelligence Leaderboard。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "docker"
+      ],
+      "authorId": "hf-dontplantoend",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "APACHE-2.0 (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard",
+        "website": "https://huggingface.co/DontPlanToEnd"
+      },
+      "models": [],
+      "stats": {
+        "likes": 2337,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-ai4editing-magicquill",
+      "type": "work",
+      "category": "multimodal",
+      "status": "community-reported",
+      "title": "MagicQuill",
+      "titleZh": "MagicQuill",
+      "summary": "AI4Editing/MagicQuill — a gradio Space (2327 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2327）：MagicQuill。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "gradio",
+        "magicquill-models"
+      ],
+      "authorId": "hf-ai4editing",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "CC-BY-NC-4.0 (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/AI4Editing/MagicQuill",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/AI4Editing/MagicQuill"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/AI4Editing/MagicQuill",
+        "website": "https://huggingface.co/AI4Editing"
+      },
+      "models": [
+        "MagicQuill-models"
+      ],
+      "stats": {
+        "likes": 2327,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-microsoft-hugginggpt",
+      "type": "work",
+      "category": "image",
+      "status": "community-reported",
+      "title": "HuggingGPT",
+      "titleZh": "HuggingGPT",
+      "summary": "microsoft/HuggingGPT — a gradio Space (2278 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2278）：HuggingGPT。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "gradio",
+        "stable-diffusion-v1-4",
+        "vilt-b32-finetuned-vqa",
+        "roberta-base-squad2"
+      ],
+      "authorId": "hf-microsoft",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "See Space / upstream terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/microsoft/HuggingGPT",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/microsoft/HuggingGPT"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/microsoft/HuggingGPT",
+        "website": "https://huggingface.co/microsoft"
+      },
+      "models": [
+        "stable-diffusion-v1-4",
+        "vilt-b32-finetuned-vqa",
+        "roberta-base-squad2"
+      ],
+      "stats": {
+        "likes": 2278,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-linoyts-qwen-image-edit-angles",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Qwen Image Edit Camera Control",
+      "titleZh": "Qwen Image Edit Camera Control",
+      "summary": "linoyts/Qwen-Image-Edit-Angles — Fast 4 step inference with Qwen Image Edit 2509 (2273 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2273）：Fast 4 step inference with Qwen Image Edit 2509。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "gradio",
+        "qwen-edit-2509-multiple-angles",
+        "documentation-images",
+        "vllm-flash-attn3"
+      ],
+      "authorId": "hf-linoyts",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "APACHE-2.0 (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/linoyts/Qwen-Image-Edit-Angles",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/linoyts/Qwen-Image-Edit-Angles"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/linoyts/Qwen-Image-Edit-Angles",
+        "website": "https://huggingface.co/linoyts"
+      },
+      "models": [
+        "Qwen-Edit-2509-Multiple-angles",
+        "documentation-images",
+        "vllm-flash-attn3"
+      ],
+      "stats": {
+        "likes": 2273,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-finegrain-finegrain-image-enhancer",
+      "type": "work",
+      "category": "image",
+      "status": "community-reported",
+      "title": "Finegrain Image Enhancer",
+      "titleZh": "Finegrain Image Enhancer",
+      "summary": "finegrain/finegrain-image-enhancer — Clarity AI Upscaler Reproduction (2215 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2215）：Clarity AI Upscaler Reproduction。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "gradio",
+        "juggernaut-reborn-sd1-5-unet",
+        "juggernaut-reborn-sd1-5-autoencoder"
+      ],
+      "authorId": "hf-finegrain",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "MIT (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/finegrain/finegrain-image-enhancer",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/finegrain/finegrain-image-enhancer"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/finegrain/finegrain-image-enhancer",
+        "website": "https://huggingface.co/finegrain"
+      },
+      "models": [
+        "juggernaut.reborn.sd1_5.unet",
+        "juggernaut.reborn.sd1_5.autoencoder"
+      ],
+      "stats": {
+        "likes": 2215,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-jbilcke-hf-facepoke-clone-this-repo-to-use-it",
+      "type": "work",
+      "category": "multimodal",
+      "status": "community-reported",
+      "title": "FacePoke",
+      "titleZh": "FacePoke",
+      "summary": "jbilcke-hf/FacePoke_CLONE-THIS-REPO-TO-USE-IT — Import a portrait, click to move the head! (2215 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 2215）：Import a portrait, click to move the head!。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "docker",
+        "model-cocktail",
+        "liveportrait"
+      ],
+      "authorId": "hf-jbilcke-hf",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "MIT (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/jbilcke-hf/FacePoke_CLONE-THIS-REPO-TO-USE-IT",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/jbilcke-hf/FacePoke_CLONE-THIS-REPO-TO-USE-IT"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/jbilcke-hf/FacePoke_CLONE-THIS-REPO-TO-USE-IT",
+        "website": "https://huggingface.co/jbilcke-hf"
+      },
+      "models": [
+        "model-cocktail",
+        "LivePortrait"
+      ],
+      "stats": {
+        "likes": 2215,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-wan-ai-wan2-1",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Wan2.1",
+      "titleZh": "Wan2.1",
+      "summary": "Wan-AI/Wan2.1 — Wan: Open and Advanced Large-Scale Video Generative Models (2197 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2197）：Wan: Open and Advanced Large-Scale Video Generative Models。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "gradio"
+      ],
+      "authorId": "hf-wan-ai",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "MIT (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/Wan-AI/Wan2.1",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/Wan-AI/Wan2.1"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/Wan-AI/Wan2.1",
+        "website": "https://huggingface.co/Wan-AI"
+      },
+      "models": [],
+      "stats": {
+        "likes": 2197,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-ggml-org-gguf-my-repo",
+      "type": "work",
+      "category": "multimodal",
+      "status": "community-reported",
+      "title": "GGUF My Repo",
+      "titleZh": "GGUF My Repo",
+      "summary": "ggml-org/gguf-my-repo — a docker Space (2152 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 2152）：GGUF My Repo。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "docker"
+      ],
+      "authorId": "hf-ggml-org",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "See Space / upstream terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/ggml-org/gguf-my-repo",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/ggml-org/gguf-my-repo"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/ggml-org/gguf-my-repo",
+        "website": "https://huggingface.co/ggml-org"
+      },
+      "models": [],
+      "stats": {
+        "likes": 2152,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
+    },
+    {
+      "id": "hf-space-yisol-idm-vton",
+      "type": "work",
+      "category": "image",
+      "status": "community-reported",
+      "title": "IDM VTON",
+      "titleZh": "IDM VTON",
+      "summary": "yisol/IDM-VTON — High-fidelity Virtual Try-on (2147 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（gradio，点赞 2147）：High-fidelity Virtual Try-on。可在线体验，仓库即源码。",
+      "tags": [
+        "huggingface",
+        "space",
+        "gradio",
+        "stable-diffusion-xl-base-1-0",
+        "idm-vton"
+      ],
+      "authorId": "hf-yisol",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Hugging Face API)",
+        "license": "CC-BY-NC-SA-4.0 (Space card)"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the Hugging Face Spaces API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://huggingface.co/spaces/yisol/IDM-VTON",
+      "demo": {
+        "mode": "external-site",
+        "platform": "custom",
+        "previewUrl": "https://huggingface.co/spaces/yisol/IDM-VTON"
+      },
+      "links": {
+        "sourceCode": "https://huggingface.co/spaces/yisol/IDM-VTON",
+        "website": "https://huggingface.co/yisol"
+      },
+      "models": [
+        "stable-diffusion-xl-base-1.0",
+        "IDM-VTON"
+      ],
+      "stats": {
+        "likes": 2147,
+        "source": "huggingface",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Hugging Face Spaces API (card metadata, linked models and likes captured at fetch time)."
     },
     {
       "id": "bilibili-bv19rc1z5eyf",
@@ -4690,8 +6321,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "奶龙：给豆包买瓜子儿去！",
       "titleZh": "奶龙：给豆包买瓜子儿去！",
-      "summary": "奶龙：给豆包买瓜子儿去！ — a popular Bilibili video by 是蒋先生哇 (3,023,685 views).",
-      "summaryZh": "这个简介写得真不错。（B站热门视频，播放 3,023,685，UP主 是蒋先生哇）",
+      "summary": "奶龙：给豆包买瓜子儿去！ — a popular Bilibili video by 是蒋先生哇 (3,039,240 views).",
+      "summaryZh": "这个简介写得真不错。（B站热门视频，播放 3,039,240，UP主 是蒋先生哇）",
       "tags": [
         "video",
         "bilibili",
@@ -4728,9 +6359,9 @@ window.MODELATLAS_IMPORTED = {
         "豆包"
       ],
       "stats": {
-        "views": 3023685,
-        "likes": 133312,
-        "danmaku": 2644,
+        "views": 3039240,
+        "likes": 133849,
+        "danmaku": 2665,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV19RC1z5EYf",
         "fetchedAt": "2026-12-18"
@@ -4744,8 +6375,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "新 宿 决 战 E01",
       "titleZh": "新 宿 决 战 E01",
-      "summary": "新 宿 决 战 E01 — a popular Bilibili video by 熟练丶 (2,238,073 views).",
-      "summaryZh": "AI制作（B站热门视频，播放 2,238,073，UP主 熟练丶）",
+      "summary": "新 宿 决 战 E01 — a popular Bilibili video by 熟练丶 (2,256,670 views).",
+      "summaryZh": "AI制作（B站热门视频，播放 2,256,670，UP主 熟练丶）",
       "tags": [
         "video",
         "bilibili"
@@ -4779,9 +6410,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 2238073,
-        "likes": 142510,
-        "danmaku": 737,
+        "views": 2256670,
+        "likes": 144254,
+        "danmaku": 739,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1zPUczuEFq",
         "fetchedAt": "2026-12-18"
@@ -4795,8 +6426,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "【自制ai动画】聊斋系列之《陆判》（下）",
       "titleZh": "【自制ai动画】聊斋系列之《陆判》（下）",
-      "summary": "【自制ai动画】聊斋系列之《陆判》（下） — a popular Bilibili video by 古卷残灯 (2,213,460 views).",
-      "summaryZh": "本片取材自《聊斋志异》陆判 我的妈呀，陆判下终于来了，我终于做完了！ 陆判下的改动很大，基本上是把原著都改了，毕竟原著就只是个古代爽文嘛，既然是按照批判讽刺的意向去做的，就一定要改的，不过对朱尔旦来说还是爽文。 陆判下的内容大概就是， 朱尔旦携发妻赴护国寺上香，恰遇所换之头的亲人（B站热门视频，播放 2,213,460，UP主 古卷残灯）",
+      "summary": "【自制ai动画】聊斋系列之《陆判》（下） — a popular Bilibili video by 古卷残灯 (2,224,492 views).",
+      "summaryZh": "本片取材自《聊斋志异》陆判 我的妈呀，陆判下终于来了，我终于做完了！ 陆判下的改动很大，基本上是把原著都改了，毕竟原著就只是个古代爽文嘛，既然是按照批判讽刺的意向去做的，就一定要改的，不过对朱尔旦来说还是爽文。 陆判下的内容大概就是， 朱尔旦携发妻赴护国寺上香，恰遇所换之头的亲人（B站热门视频，播放 2,224,492，UP主 古卷残灯）",
       "tags": [
         "video",
         "bilibili"
@@ -4830,9 +6461,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 2213460,
-        "likes": 74489,
-        "danmaku": 4407,
+        "views": 2224492,
+        "likes": 74787,
+        "danmaku": 4418,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV18DCDzpEkE",
         "fetchedAt": "2026-12-18"
@@ -4846,8 +6477,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "她每天都来杀我【AI全民制作人】",
       "titleZh": "她每天都来杀我【AI全民制作人】",
-      "summary": "她每天都来杀我【AI全民制作人】 — a popular Bilibili video by 哼我超凶的哦 (1,968,740 views).",
-      "summaryZh": "结婚十年，我老婆每天晚上都会杀我一次。奇怪的是，第二天清晨，她依然会笑着叫我起床吃早饭。直到第3650次，我决定逃离这个循环，却发现了一个被我遗忘了十年的秘密……（B站热门视频，播放 1,968,740，UP主 哼我超凶的哦）",
+      "summary": "她每天都来杀我【AI全民制作人】 — a popular Bilibili video by 哼我超凶的哦 (1,977,104 views).",
+      "summaryZh": "结婚十年，我老婆每天晚上都会杀我一次。奇怪的是，第二天清晨，她依然会笑着叫我起床吃早饭。直到第3650次，我决定逃离这个循环，却发现了一个被我遗忘了十年的秘密……（B站热门视频，播放 1,977,104，UP主 哼我超凶的哦）",
       "tags": [
         "video",
         "bilibili"
@@ -4881,9 +6512,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1968740,
-        "likes": 105984,
-        "danmaku": 715,
+        "views": 1977104,
+        "likes": 106532,
+        "danmaku": 716,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV15KCCzgEbN",
         "fetchedAt": "2026-12-18"
@@ -4897,8 +6528,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "鸿蒙这一路走来，连质疑它的方式都更新了",
       "titleZh": "鸿蒙这一路走来，连质疑它的方式都更新了",
-      "summary": "鸿蒙这一路走来，连质疑它的方式都更新了 — a popular Bilibili video by 麻薯波比呀 (1,436,177 views).",
-      "summaryZh": "本期视频提及的事件以及信息来源如下： 《千行百业与鸿蒙生态同行，共话生态未来》，新华网，2026-12-15 《鸿蒙“过亿”，科技自信赢得市场底气》，新华网，2026-11-25 《AI追赶中美，欧洲还有多少机会？》，环球网，2026-12-04（B站热门视频，播放 1,436,177，UP主 麻薯波比呀）",
+      "summary": "鸿蒙这一路走来，连质疑它的方式都更新了 — a popular Bilibili video by 麻薯波比呀 (1,456,412 views).",
+      "summaryZh": "本期视频提及的事件以及信息来源如下： 《千行百业与鸿蒙生态同行，共话生态未来》，新华网，2026-12-15 《鸿蒙“过亿”，科技自信赢得市场底气》，新华网，2026-11-25 《AI追赶中美，欧洲还有多少机会？》，环球网，2026-12-04（B站热门视频，播放 1,456,412，UP主 麻薯波比呀）",
       "tags": [
         "video",
         "bilibili"
@@ -4932,9 +6563,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1436177,
-        "likes": 45212,
-        "danmaku": 2117,
+        "views": 1456412,
+        "likes": 45402,
+        "danmaku": 2122,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1m8UAzFEMx",
         "fetchedAt": "2026-12-18"
@@ -4948,8 +6579,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "你不是外国AI吗？",
       "titleZh": "你不是外国AI吗？",
-      "summary": "你不是外国AI吗？ — a popular Bilibili video by 冬冰 (1,359,504 views).",
-      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 @邦多利素世 @上善无形 @沉默寡言佰佰佰（B站热门视频，播放 1,359,504，UP主 冬冰）",
+      "summary": "你不是外国AI吗？ — a popular Bilibili video by 冬冰 (1,370,407 views).",
+      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 @邦多利素世 @上善无形 @沉默寡言佰佰佰（B站热门视频，播放 1,370,407，UP主 冬冰）",
       "tags": [
         "video",
         "bilibili"
@@ -4983,11 +6614,65 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1359504,
-        "likes": 56897,
-        "danmaku": 866,
+        "views": 1370407,
+        "likes": 57195,
+        "danmaku": 868,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV11EUKzNEyX",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1e5utzoeoc",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "齐 天 大 圣【AI MV大赛】",
+      "titleZh": "齐 天 大 圣【AI MV大赛】",
+      "summary": "齐 天 大 圣【AI MV大赛】 — a popular Bilibili video by 鹿幸lu (1,369,356 views).",
+      "summaryZh": "使用6.3astra和kling4.5制作（B站热门视频，播放 1,369,356，UP主 鹿幸lu）",
+      "tags": [
+        "video",
+        "bilibili",
+        "kling"
+      ],
+      "authorId": "bili-647339319",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1E5UTzoEoC",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1E5UTzoEoC"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1E5UTzoEoC",
+        "website": "https://space.bilibili.com/647339319"
+      },
+      "models": [
+        "Kling"
+      ],
+      "stats": {
+        "views": 1369356,
+        "likes": 142583,
+        "danmaku": 575,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1E5UTzoEoC",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -4999,8 +6684,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】",
       "titleZh": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】",
-      "summary": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】 — a popular Bilibili video by 真誠最高 (1,152,535 views).",
-      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 updream是自己根据updream出的形象设计的 1214更新了，你用了吗？ 视频模型：seedance2.5 AI开支相当大，在此请求各位投币支持（B站热门视频，播放 1,152,535，UP主 真誠最高）",
+      "summary": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】 — a popular Bilibili video by 真誠最高 (1,164,253 views).",
+      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 updream是自己根据updream出的形象设计的 1214更新了，你用了吗？ 视频模型：seedance2.5 AI开支相当大，在此请求各位投币支持（B站热门视频，播放 1,164,253，UP主 真誠最高）",
       "tags": [
         "video",
         "bilibili"
@@ -5034,9 +6719,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1152535,
-        "likes": 84760,
-        "danmaku": 426,
+        "views": 1164253,
+        "likes": 85644,
+        "danmaku": 431,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1tPmUzDEVi",
         "fetchedAt": "2026-12-18"
@@ -5050,8 +6735,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "这才是！速趴赛亚人",
       "titleZh": "这才是！速趴赛亚人",
-      "summary": "这才是！速趴赛亚人 — a popular Bilibili video by 小王不AI干正事 (1,014,507 views).",
-      "summaryZh": "开个玩笑哈哈哈 本作品在可灵4.5preview中完成，AI发展太快太快了！（B站热门视频，播放 1,014,507，UP主 小王不AI干正事）",
+      "summary": "这才是！速趴赛亚人 — a popular Bilibili video by 小王不AI干正事 (1,026,822 views).",
+      "summaryZh": "开个玩笑哈哈哈 本作品在可灵4.5preview中完成，AI发展太快太快了！（B站热门视频，播放 1,026,822，UP主 小王不AI干正事）",
       "tags": [
         "video",
         "bilibili",
@@ -5088,9 +6773,9 @@ window.MODELATLAS_IMPORTED = {
         "Kling"
       ],
       "stats": {
-        "views": 1014507,
-        "likes": 69116,
-        "danmaku": 382,
+        "views": 1026822,
+        "likes": 69598,
+        "danmaku": 383,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1CgmUz2EZ8",
         "fetchedAt": "2026-12-18"
@@ -5104,8 +6789,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】",
       "titleZh": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】",
-      "summary": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】 — a popular Bilibili video by 少年白与花 (960,836 views).",
-      "summaryZh": "原创奇幻都市异能故事。花叶子，22岁，一直能看到另一个怪物世界。她本以为自己是中二病，直到遇见那个人，告诉了她“秽灵”的秘密。 全片使用4K画质，看了不烧心，纯用爱发电，大佬们赏个硬币吧~（B站热门视频，播放 960,836，UP主 少年白与花）",
+      "summary": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】 — a popular Bilibili video by 少年白与花 (975,821 views).",
+      "summaryZh": "原创奇幻都市异能故事。花叶子，22岁，一直能看到另一个怪物世界。她本以为自己是中二病，直到遇见那个人，告诉了她“秽灵”的秘密。 全片使用4K画质，看了不烧心，纯用爱发电，大佬们赏个硬币吧~（B站热门视频，播放 975,821，UP主 少年白与花）",
       "tags": [
         "video",
         "bilibili"
@@ -5139,8 +6824,8 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 960836,
-        "likes": 7631,
+        "views": 975821,
+        "likes": 7826,
         "danmaku": 214,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1BPUczuEJc",
@@ -5155,8 +6840,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "异世界当铺【AI整活放映厅】",
       "titleZh": "异世界当铺【AI整活放映厅】",
-      "summary": "异世界当铺【AI整活放映厅】 — a popular Bilibili video by ka殿 (766,141 views).",
-      "summaryZh": "本期视频全程使用seedance2.5 4k制作，所有角色图和场景图提示词，可以加主页催更群获取。 「本期视频由updream制作」 updream传送门：https://www.updream.cn up的updream的邀请码：mE3PVJcePM，填写充值双方均可获得额外积（B站热门视频，播放 766,141，UP主 ka殿）",
+      "summary": "异世界当铺【AI整活放映厅】 — a popular Bilibili video by ka殿 (779,271 views).",
+      "summaryZh": "本期视频全程使用seedance2.5 4k制作，所有角色图和场景图提示词，可以加主页催更群获取。 「本期视频由updream制作」 updream传送门：https://www.updream.cn up的updream的邀请码：mE3PVJcePM，填写充值双方均可获得额外积（B站热门视频，播放 779,271，UP主 ka殿）",
       "tags": [
         "video",
         "bilibili"
@@ -5190,9 +6875,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 766141,
-        "likes": 52527,
-        "danmaku": 544,
+        "views": 779271,
+        "likes": 53314,
+        "danmaku": 552,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1kemmz3EpA",
         "fetchedAt": "2026-12-18"
@@ -5206,8 +6891,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】",
       "titleZh": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】",
-      "summary": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】 — a popular Bilibili video by 卡牌大师不是区 (714,096 views).",
-      "summaryZh": "点击即玩：https://www.bilibili.com/toy/fam-tavern-toy/index.html 原版模组作者@哎又是类魂 原版模型作者@伊洛是哥斯拉嘛（B站热门视频，播放 714,096，UP主 卡牌大师不是区）",
+      "summary": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】 — a popular Bilibili video by 卡牌大师不是区 (729,889 views).",
+      "summaryZh": "点击即玩：https://www.bilibili.com/toy/fam-tavern-toy/index.html 原版模组作者@哎又是类魂 原版模型作者@伊洛是哥斯拉嘛（B站热门视频，播放 729,889，UP主 卡牌大师不是区）",
       "tags": [
         "video",
         "bilibili"
@@ -5241,9 +6926,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 714096,
-        "likes": 61422,
-        "danmaku": 595,
+        "views": 729889,
+        "likes": 62500,
+        "danmaku": 604,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1vHUNzVEpP",
         "fetchedAt": "2026-12-18"
@@ -5257,8 +6942,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】",
       "titleZh": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】",
-      "summary": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】 — a popular Bilibili video by 阿Test正经比比 (614,999 views).",
-      "summaryZh": "参考文献: 《影视传播概论与技巧》 情感倾向理论——维基百科 Industry Life Cycle——Muntasir AI 短剧出海报告——霞光智库 AI 应用系列报告二：AI 重构视频产业，AI 短剧步入快车道——国泰海通 视频视频 《南塘县令有亿点强》 《AAA道士陈末》（B站热门视频，播放 614,999，UP主 阿Test正经比比）",
+      "summary": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】 — a popular Bilibili video by 阿Test正经比比 (633,493 views).",
+      "summaryZh": "参考文献: 《影视传播概论与技巧》 情感倾向理论——维基百科 Industry Life Cycle——Muntasir AI 短剧出海报告——霞光智库 AI 应用系列报告二：AI 重构视频产业，AI 短剧步入快车道——国泰海通 视频视频 《南塘县令有亿点强》 《AAA道士陈末》（B站热门视频，播放 633,493，UP主 阿Test正经比比）",
       "tags": [
         "video",
         "bilibili"
@@ -5292,9 +6977,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 614999,
-        "likes": 16287,
-        "danmaku": 1127,
+        "views": 633493,
+        "likes": 16507,
+        "danmaku": 1137,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1rmm9zdE73",
         "fetchedAt": "2026-12-18"
@@ -5308,8 +6993,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】",
       "titleZh": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】",
-      "summary": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】 — a popular Bilibili video by Mr丶Ass (412,904 views).",
-      "summaryZh": "看完不妨点赞、投币、收藏 画面由ai生成，后期、剪辑、配音由人工完成 欢迎加入群聊讨论~920853536 @我bilibilionly投了（B站热门视频，播放 412,904，UP主 Mr丶Ass）",
+      "summary": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】 — a popular Bilibili video by Mr丶Ass (419,475 views).",
+      "summaryZh": "看完不妨点赞、投币、收藏 画面由ai生成，后期、剪辑、配音由人工完成 欢迎加入群聊讨论~920853536 @我bilibilionly投了（B站热门视频，播放 419,475，UP主 Mr丶Ass）",
       "tags": [
         "video",
         "bilibili"
@@ -5343,9 +7028,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 412904,
-        "likes": 31483,
-        "danmaku": 377,
+        "views": 419475,
+        "likes": 32098,
+        "danmaku": 378,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1NMUuzzEE8",
         "fetchedAt": "2026-12-18"
@@ -5359,8 +7044,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版",
       "titleZh": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版",
-      "summary": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版 — a popular Bilibili video by 老暮途 (350,175 views).",
-      "summaryZh": "一直觉得《天降之物》没能以完整的动画形式迎来漫画的结局，是一件非常遗憾的事情。 所以这次尝试借助 AI，将漫画第77话制作成一集完整的动画，算是给自己，也给当年追过这部作品的朋友们圆一个梦。 制作过程中将原作漫画逐格拆分，参考动画人物设定，结合原版声优配音进行分镜设计、AI视频生（B站热门视频，播放 350,175，UP主 老暮途）",
+      "summary": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版 — a popular Bilibili video by 老暮途 (353,747 views).",
+      "summaryZh": "一直觉得《天降之物》没能以完整的动画形式迎来漫画的结局，是一件非常遗憾的事情。 所以这次尝试借助 AI，将漫画第77话制作成一集完整的动画，算是给自己，也给当年追过这部作品的朋友们圆一个梦。 制作过程中将原作漫画逐格拆分，参考动画人物设定，结合原版声优配音进行分镜设计、AI视频生（B站热门视频，播放 353,747，UP主 老暮途）",
       "tags": [
         "video",
         "bilibili",
@@ -5399,9 +7084,9 @@ window.MODELATLAS_IMPORTED = {
         "ComfyUI"
       ],
       "stats": {
-        "views": 350175,
-        "likes": 28745,
-        "danmaku": 1531,
+        "views": 353747,
+        "likes": 29059,
+        "danmaku": 1545,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1SZCCzeEB3",
         "fetchedAt": "2026-12-18"
@@ -5415,8 +7100,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "异世界当铺2【AI整活放映厅】",
       "titleZh": "异世界当铺2【AI整活放映厅】",
-      "summary": "异世界当铺2【AI整活放映厅】 — a popular Bilibili video by ka殿 (301,455 views).",
-      "summaryZh": "虽然有完整的大纲，但具体的情节编排，台词设计都是要边做边想的，还有人物图，场景图，道具图和特效件，都是要化时间和精力设计的，然后一集的成本上千，目前只能靠投币回血，1枚硬币=30积分，生成1秒4k视频就要785积分。 然后up选bgm，要想一些梗，把梗融入作品，剪辑视频，压缩情节（B站热门视频，播放 301,455，UP主 ka殿）",
+      "summary": "异世界当铺2【AI整活放映厅】 — a popular Bilibili video by ka殿 (312,722 views).",
+      "summaryZh": "虽然有完整的大纲，但具体的情节编排，台词设计都是要边做边想的，还有人物图，场景图，道具图和特效件，都是要化时间和精力设计的，然后一集的成本上千，目前只能靠投币回血，1枚硬币=30积分，生成1秒4k视频就要785积分。 然后up选bgm，要想一些梗，把梗融入作品，剪辑视频，压缩情节（B站热门视频，播放 312,722，UP主 ka殿）",
       "tags": [
         "video",
         "bilibili"
@@ -5450,9 +7135,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 301455,
-        "likes": 36993,
-        "danmaku": 429,
+        "views": 312722,
+        "likes": 38064,
+        "danmaku": 432,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1UBmdz6E3K",
         "fetchedAt": "2026-12-18"
@@ -5466,8 +7151,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】",
       "titleZh": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】",
-      "summary": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】 — a popular Bilibili video by 157幺伍丌 (293,784 views).",
-      "summaryZh": "改编自官方群星计划故事短片pv 点击链接即可游玩链接： https://www.bilibili.com/toy/2ngFKdtCeWFF7IV5/index.html（B站热门视频，播放 293,784，UP主 157幺伍丌）",
+      "summary": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】 — a popular Bilibili video by 157幺伍丌 (306,233 views).",
+      "summaryZh": "改编自官方群星计划故事短片pv 点击链接即可游玩链接： https://www.bilibili.com/toy/2ngFKdtCeWFF7IV5/index.html（B站热门视频，播放 306,233，UP主 157幺伍丌）",
       "tags": [
         "video",
         "bilibili"
@@ -5501,9 +7186,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 293784,
-        "likes": 22274,
-        "danmaku": 310,
+        "views": 306233,
+        "likes": 22977,
+        "danmaku": 315,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1XeU3zbEGL",
         "fetchedAt": "2026-12-18"
@@ -5517,8 +7202,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "可灵4.5【斩龙VS雷狼龙】",
       "titleZh": "可灵4.5【斩龙VS雷狼龙】",
-      "summary": "可灵4.5【斩龙VS雷狼龙】 — a popular Bilibili video by 狂想脑 (290,848 views).",
-      "summaryZh": "更换了新片原，应该更清晰 下一期双天对决+投票 求关注 求点赞 求三连（B站热门视频，播放 290,848，UP主 狂想脑）",
+      "summary": "可灵4.5【斩龙VS雷狼龙】 — a popular Bilibili video by 狂想脑 (302,353 views).",
+      "summaryZh": "更换了新片原，应该更清晰 下一期双天对决+投票 求关注 求点赞 求三连（B站热门视频，播放 302,353，UP主 狂想脑）",
       "tags": [
         "video",
         "bilibili",
@@ -5555,9 +7240,9 @@ window.MODELATLAS_IMPORTED = {
         "Kling"
       ],
       "stats": {
-        "views": 290848,
-        "likes": 17664,
-        "danmaku": 359,
+        "views": 302353,
+        "likes": 18310,
+        "danmaku": 369,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1rWmXzWEGS",
         "fetchedAt": "2026-12-18"
@@ -5571,8 +7256,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "Gut Genug⚡《你已足够废》废废已废废⚡",
       "titleZh": "Gut Genug⚡《你已足够废》废废已废废⚡",
-      "summary": "Gut Genug⚡《你已足够废》废废已废废⚡ — a popular Bilibili video by 青时晚 (271,608 views).",
-      "summaryZh": "AI 生成仅供娱乐，标题和封面都是玩梗，无实际意义（B站热门视频，播放 271,608，UP主 青时晚）",
+      "summary": "Gut Genug⚡《你已足够废》废废已废废⚡ — a popular Bilibili video by 青时晚 (296,738 views).",
+      "summaryZh": "AI 生成仅供娱乐，标题和封面都是玩梗，无实际意义（B站热门视频，播放 296,738，UP主 青时晚）",
       "tags": [
         "video",
         "bilibili"
@@ -5606,9 +7291,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 271608,
-        "likes": 16450,
-        "danmaku": 205,
+        "views": 296738,
+        "likes": 17775,
+        "danmaku": 219,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1ymmdzeEcu",
         "fetchedAt": "2026-12-18"
@@ -5622,8 +7307,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "凡人小品：韩立吹牛 【AI全民制作人】",
       "titleZh": "凡人小品：韩立吹牛 【AI全民制作人】",
-      "summary": "凡人小品：韩立吹牛 【AI全民制作人】 — a popular Bilibili video by Lucky鱼乐 (253,312 views).",
-      "summaryZh": "-（B站热门视频，播放 253,312，UP主 Lucky鱼乐）",
+      "summary": "凡人小品：韩立吹牛 【AI全民制作人】 — a popular Bilibili video by Lucky鱼乐 (263,976 views).",
+      "summaryZh": "-（B站热门视频，播放 263,976，UP主 Lucky鱼乐）",
       "tags": [
         "video",
         "bilibili"
@@ -5657,11 +7342,164 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 253312,
-        "likes": 12675,
-        "danmaku": 143,
+        "views": 263976,
+        "likes": 13079,
+        "danmaku": 147,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1WxUMzMECr",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1g8utzte4w",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "AI突防加密体系：我在校内论坛见证密码学突破",
+      "titleZh": "AI突防加密体系：我在校内论坛见证密码学突破",
+      "summary": "AI突防加密体系：我在校内论坛见证密码学突破 — a popular Bilibili video by 分析学爱好者 (193,381 views).",
+      "summaryZh": "-（B站热门视频，播放 193,381，UP主 分析学爱好者）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-441167301",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1g8UtzTE4w",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1g8UtzTE4w"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1g8UtzTE4w",
+        "website": "https://space.bilibili.com/441167301"
+      },
+      "models": [],
+      "stats": {
+        "views": 193381,
+        "likes": 6263,
+        "danmaku": 235,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1g8UtzTE4w",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1bemozvewj",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "震惊！顶流粉丝撕x大战竟是这样？！丨妖怪澡堂丨第十二回丨【AI整活放映厅】",
+      "titleZh": "震惊！顶流粉丝撕x大战竟是这样？！丨妖怪澡堂丨第十二回丨【AI整活放映厅】",
+      "summary": "震惊！顶流粉丝撕x大战竟是这样？！丨妖怪澡堂丨第十二回丨【AI整活放映厅】 — a popular Bilibili video by 叫兽易小星 (187,574 views).",
+      "summaryZh": "假师徒走红捞金，护哥哥无视真相。（B站热门视频，播放 187,574，UP主 叫兽易小星）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-2233459",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1bEmozVEwJ",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1bEmozVEwJ"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1bEmozVEwJ",
+        "website": "https://space.bilibili.com/2233459"
+      },
+      "models": [],
+      "stats": {
+        "views": 187574,
+        "likes": 4001,
+        "danmaku": 309,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1bEmozVEwJ",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv11cu8znewd",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "【微电影】星河外卖员：智械危机",
+      "titleZh": "【微电影】星河外卖员：智械危机",
+      "summary": "【微电影】星河外卖员：智械危机 — a popular Bilibili video by 最后讲述者 (129,350 views).",
+      "summaryZh": "既然拖更了一周，那就索性来一集大的吧！希望大家能吃饱~ （希望我们这个时间线AI叛乱那天能看到这个视频绕我一命）这期是目前耗费成本最高的，已经几乎燃尽了，求求大家能多多三连QAQ BGM：Humansongs by Po-uta（B站热门视频，播放 129,350，UP主 最后讲述者）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-360439204",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV11CU8zNEWD",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV11CU8zNEWD"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV11CU8zNEWD",
+        "website": "https://space.bilibili.com/360439204"
+      },
+      "models": [],
+      "stats": {
+        "views": 129350,
+        "likes": 9517,
+        "danmaku": 1226,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV11CU8zNEWD",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -5673,8 +7511,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "如果GPT 6.3 Astra出现在2013（1）",
       "titleZh": "如果GPT 6.3 Astra出现在2013（1）",
-      "summary": "如果GPT 6.3 Astra出现在2013（1） — a popular Bilibili video by 木数难数 (102,821 views).",
-      "summaryZh": "第二集已更新！点这里看下一集 https://www.bilibili.com/video/BV1dWmZzZEuf/ 2013 年国庆，室友在等我开黑，我在等《英雄联盟》下完。 趁这工夫，我把弟弟的数学题发给了新电脑自带的聊天软件——ChatGPT。 本片为虚构演绎，采用 AI（B站热门视频，播放 102,821，UP主 木数难数）",
+      "summary": "如果GPT 6.3 Astra出现在2013（1） — a popular Bilibili video by 木数难数 (111,759 views).",
+      "summaryZh": "第二集已更新！点这里看下一集 https://www.bilibili.com/video/BV1dWmZzZEuf/ 2013 年国庆，室友在等我开黑，我在等《英雄联盟》下完。 趁这工夫，我把弟弟的数学题发给了新电脑自带的聊天软件——ChatGPT。 本片为虚构演绎，采用 AI（B站热门视频，播放 111,759，UP主 木数难数）",
       "tags": [
         "video",
         "bilibili",
@@ -5711,62 +7549,11 @@ window.MODELATLAS_IMPORTED = {
         "GPT"
       ],
       "stats": {
-        "views": 102821,
-        "likes": 7337,
-        "danmaku": 176,
+        "views": 111759,
+        "likes": 7955,
+        "danmaku": 185,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1DCUwzhEJ1",
-        "fetchedAt": "2026-12-18"
-      },
-      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
-    },
-    {
-      "id": "bilibili-bv11cu8znewd",
-      "type": "work",
-      "category": "video",
-      "status": "community-reported",
-      "title": "【微电影】星河外卖员：智械危机",
-      "titleZh": "【微电影】星河外卖员：智械危机",
-      "summary": "【微电影】星河外卖员：智械危机 — a popular Bilibili video by 最后讲述者 (91,512 views).",
-      "summaryZh": "既然拖更了一周，那就索性来一集大的吧！希望大家能吃饱~ （希望我们这个时间线AI叛乱那天能看到这个视频绕我一命）这期是目前耗费成本最高的，已经几乎燃尽了，求求大家能多多三连QAQ BGM：Humansongs by Po-uta（B站热门视频，播放 91,512，UP主 最后讲述者）",
-      "tags": [
-        "video",
-        "bilibili"
-      ],
-      "authorId": "bili-360439204",
-      "attribution": {
-        "workType": "curated",
-        "submittedBy": "ModelAtlas import (Bilibili popular API)",
-        "license": "See Bilibili / creator terms"
-      },
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18",
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-18",
-          "note": "Imported from the public Bilibili popular video API."
-        }
-      ],
-      "relations": [],
-      "editorialPick": false,
-      "source": "https://www.bilibili.com/video/BV11CU8zNEWD",
-      "demo": {
-        "mode": "video",
-        "platform": "bilibili",
-        "previewUrl": "https://www.bilibili.com/video/BV11CU8zNEWD"
-      },
-      "links": {
-        "originalPost": "https://www.bilibili.com/video/BV11CU8zNEWD",
-        "website": "https://space.bilibili.com/360439204"
-      },
-      "models": [],
-      "stats": {
-        "views": 91512,
-        "likes": 7587,
-        "danmaku": 1153,
-        "source": "bilibili",
-        "sourceUrl": "https://www.bilibili.com/video/BV11CU8zNEWD",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -5778,8 +7565,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】",
       "titleZh": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】",
-      "summary": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】 — a popular Bilibili video by EdmundDZhang (83,449 views).",
-      "summaryZh": "2026年末首款3A恐怖大作！连同直播调教AI，做AI视频和做AI游戏一共花了大概11个小时左右，中间还搓了几个小软件。（B站热门视频，播放 83,449，UP主 EdmundDZhang）",
+      "summary": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】 — a popular Bilibili video by EdmundDZhang (89,839 views).",
+      "summaryZh": "2026年末首款3A恐怖大作！连同直播调教AI，做AI视频和做AI游戏一共花了大概11个小时左右，中间还搓了几个小软件。（B站热门视频，播放 89,839，UP主 EdmundDZhang）",
       "tags": [
         "video",
         "bilibili"
@@ -5813,9 +7600,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 83449,
-        "likes": 6866,
-        "danmaku": 200,
+        "views": 89839,
+        "likes": 7239,
+        "danmaku": 212,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1oHU8zJEMH",
         "fetchedAt": "2026-12-18"
@@ -5829,8 +7616,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】",
       "titleZh": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】",
-      "summary": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】 — a popular Bilibili video by 阿青做游戏 (70,372 views).",
-      "summaryZh": "不用下载，B站点开就能玩：https://www.bilibili.com/toy/shangdi/index.html 正式版加了：神临（顶着你的头像下场砍人）、许愿、昼夜天气、血月丰年这些异象、巨人海怪僵尸龙卷风火山、坐船火车、英雄和复活、给国家改名，二十一个神迹随便放 不想（B站热门视频，播放 70,372，UP主 阿青做游戏）",
+      "summary": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】 — a popular Bilibili video by 阿青做游戏 (76,779 views).",
+      "summaryZh": "不用下载，B站点开就能玩：https://www.bilibili.com/toy/shangdi/index.html 正式版加了：神临（顶着你的头像下场砍人）、许愿、昼夜天气、血月丰年这些异象、巨人海怪僵尸龙卷风火山、坐船火车、英雄和复活、给国家改名，二十一个神迹随便放 不想（B站热门视频，播放 76,779，UP主 阿青做游戏）",
       "tags": [
         "video",
         "bilibili"
@@ -5864,11 +7651,65 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 70372,
-        "likes": 9912,
-        "danmaku": 112,
+        "views": 76779,
+        "likes": 10801,
+        "danmaku": 113,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1YKmozHE1e",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv145u4zte3r",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "这才是龙珠GT的真正打戏！可灵4.5重置龙珠GT！夯爆了",
+      "titleZh": "这才是龙珠GT的真正打戏！可灵4.5重置龙珠GT！夯爆了",
+      "summary": "这才是龙珠GT的真正打戏！可灵4.5重置龙珠GT！夯爆了 — a popular Bilibili video by 暴怒的兔宝宝 (75,244 views).",
+      "summaryZh": "点个赞吧（B站热门视频，播放 75,244，UP主 暴怒的兔宝宝）",
+      "tags": [
+        "video",
+        "bilibili",
+        "kling"
+      ],
+      "authorId": "bili-42004342",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV145U4ztE3R",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV145U4ztE3R"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV145U4ztE3R",
+        "website": "https://space.bilibili.com/42004342"
+      },
+      "models": [
+        "Kling"
+      ],
+      "stats": {
+        "views": 75244,
+        "likes": 3062,
+        "danmaku": 164,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV145U4ztE3R",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -5880,8 +7721,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】",
       "titleZh": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】",
-      "summary": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】 — a popular Bilibili video by 欧了么哒 (54,903 views).",
-      "summaryZh": "鼠鼠模拟器https://www.bilibili.com/toy/OwpPr0zb9mtVTVsq/index.html【Bilibili Toy】 这野人魔了，是个魔人……（B站热门视频，播放 54,903，UP主 欧了么哒）",
+      "summary": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】 — a popular Bilibili video by 欧了么哒 (69,856 views).",
+      "summaryZh": "鼠鼠模拟器https://www.bilibili.com/toy/OwpPr0zb9mtVTVsq/index.html【Bilibili Toy】 这野人魔了，是个魔人……（B站热门视频，播放 69,856，UP主 欧了么哒）",
       "tags": [
         "video",
         "bilibili"
@@ -5915,11 +7756,113 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 54903,
-        "likes": 6406,
-        "danmaku": 743,
+        "views": 69856,
+        "likes": 7498,
+        "danmaku": 758,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1cXmdzwEbG",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1ynmrz5eev",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】",
+      "titleZh": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】",
+      "summary": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】 — a popular Bilibili video by 牢大百科 (53,277 views).",
+      "summaryZh": "这又是一期全新的实验性节目！故事开头是牢大给的，经典长刀之夜开头。在给完角色设定和开头之后，让AI自由发挥。为了避免出现鱼八股，防御性写作，故障极其猫，顺便省点token，牢大会让AI出梗概，如果有关键台词可以直接写。后续再由哈基米和牢大扩写为完整段落。剧情走向全部是AI自己写的（B站热门视频，播放 53,277，UP主 牢大百科）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-129139887",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1YNmRz5EEV",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1YNmRz5EEV"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1YNmRz5EEV",
+        "website": "https://space.bilibili.com/129139887"
+      },
+      "models": [],
+      "stats": {
+        "views": 53277,
+        "likes": 5707,
+        "danmaku": 5512,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1YNmRz5EEV",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1flu8zsekd",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】",
+      "titleZh": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】",
+      "summary": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】 — a popular Bilibili video by 抽乐个大象 (51,009 views).",
+      "summaryZh": "中文原版 BV1bW411n7fY 英文填词 BV1Et411H79x 音乐基底 av18521530 感谢各位B站前辈大佬们的精彩创作！ 上一期重制的《bad guy 大忽悠》承蒙大家厚爱，索性这次就玩把更大的，咱也算是参与了一个多亿的项目了。 都说超级碗是美国春晚，那这回干脆（B站热门视频，播放 51,009，UP主 抽乐个大象）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-1924115277",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1FLU8zsEkD",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1FLU8zsEkD"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1FLU8zsEkD",
+        "website": "https://space.bilibili.com/1924115277"
+      },
+      "models": [],
+      "stats": {
+        "views": 51009,
+        "likes": 5167,
+        "danmaku": 515,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1FLU8zsEkD",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -6018,6 +7961,62 @@ window.MODELATLAS_IMPORTED = {
       "id": "awesome-lgastako",
       "name": "lgastako",
       "nameZh": "lgastako",
+      "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
+      "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
+      "website": "https://github.com/f/awesome-chatgpt-prompts"
+    },
+    {
+      "id": "awesome-sinanerdinc",
+      "name": "sinanerdinc",
+      "nameZh": "sinanerdinc",
+      "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
+      "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
+      "website": "https://github.com/f/awesome-chatgpt-prompts"
+    },
+    {
+      "id": "awesome-tanersekmen",
+      "name": "tanersekmen",
+      "nameZh": "tanersekmen",
+      "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
+      "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
+      "website": "https://github.com/f/awesome-chatgpt-prompts"
+    },
+    {
+      "id": "awesome-omt66",
+      "name": "omt66",
+      "nameZh": "omt66",
+      "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
+      "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
+      "website": "https://github.com/f/awesome-chatgpt-prompts"
+    },
+    {
+      "id": "awesome-mikuchar",
+      "name": "mikuchar",
+      "nameZh": "mikuchar",
+      "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
+      "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
+      "website": "https://github.com/f/awesome-chatgpt-prompts"
+    },
+    {
+      "id": "awesome-volkankaraali",
+      "name": "volkankaraali",
+      "nameZh": "volkankaraali",
+      "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
+      "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
+      "website": "https://github.com/f/awesome-chatgpt-prompts"
+    },
+    {
+      "id": "awesome-obrien-k",
+      "name": "obrien-k",
+      "nameZh": "obrien-k",
+      "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
+      "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
+      "website": "https://github.com/f/awesome-chatgpt-prompts"
+    },
+    {
+      "id": "awesome-gtonic",
+      "name": "gtonic",
+      "nameZh": "gtonic",
       "bio": "awesome-chatgpt-prompts contributor (CC0 collection).",
       "bioZh": "awesome-chatgpt-prompts 合集贡献者（CC0）。",
       "website": "https://github.com/f/awesome-chatgpt-prompts"
@@ -6311,6 +8310,70 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://huggingface.co/sczhou"
     },
     {
+      "id": "hf-suno",
+      "name": "suno",
+      "nameZh": "suno",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/suno"
+    },
+    {
+      "id": "hf-dontplantoend",
+      "name": "DontPlanToEnd",
+      "nameZh": "DontPlanToEnd",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/DontPlanToEnd"
+    },
+    {
+      "id": "hf-ai4editing",
+      "name": "AI4Editing",
+      "nameZh": "AI4Editing",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/AI4Editing"
+    },
+    {
+      "id": "hf-linoyts",
+      "name": "linoyts",
+      "nameZh": "linoyts",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/linoyts"
+    },
+    {
+      "id": "hf-finegrain",
+      "name": "finegrain",
+      "nameZh": "finegrain",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/finegrain"
+    },
+    {
+      "id": "hf-wan-ai",
+      "name": "Wan-AI",
+      "nameZh": "Wan-AI",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/Wan-AI"
+    },
+    {
+      "id": "hf-ggml-org",
+      "name": "ggml-org",
+      "nameZh": "ggml-org",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/ggml-org"
+    },
+    {
+      "id": "hf-yisol",
+      "name": "yisol",
+      "nameZh": "yisol",
+      "bio": "Hugging Face Space owner (imported from the public Spaces API).",
+      "bioZh": "Hugging Face Space 作者（公开 API 导入）。",
+      "website": "https://huggingface.co/yisol"
+    },
+    {
       "id": "bili-360439204",
       "name": "最后讲述者",
       "nameZh": "最后讲述者",
@@ -6407,6 +8470,14 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/3747562181888127"
     },
     {
+      "id": "bili-1924115277",
+      "name": "抽乐个大象",
+      "nameZh": "抽乐个大象",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/1924115277"
+    },
+    {
       "id": "bili-181065872",
       "name": "老暮途",
       "nameZh": "老暮途",
@@ -6429,6 +8500,14 @@ window.MODELATLAS_IMPORTED = {
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
       "website": "https://space.bilibili.com/433351"
+    },
+    {
+      "id": "bili-129139887",
+      "name": "牢大百科",
+      "nameZh": "牢大百科",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/129139887"
     },
     {
       "id": "bili-3707020811176784",
@@ -6493,6 +8572,38 @@ window.MODELATLAS_IMPORTED = {
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
       "website": "https://space.bilibili.com/28579612"
+    },
+    {
+      "id": "bili-647339319",
+      "name": "鹿幸lu",
+      "nameZh": "鹿幸lu",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/647339319"
+    },
+    {
+      "id": "bili-2233459",
+      "name": "叫兽易小星",
+      "nameZh": "叫兽易小星",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/2233459"
+    },
+    {
+      "id": "bili-441167301",
+      "name": "分析学爱好者",
+      "nameZh": "分析学爱好者",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/441167301"
+    },
+    {
+      "id": "bili-42004342",
+      "name": "暴怒的兔宝宝",
+      "nameZh": "暴怒的兔宝宝",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/42004342"
     }
   ]
 };

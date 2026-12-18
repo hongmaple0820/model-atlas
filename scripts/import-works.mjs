@@ -8,9 +8,9 @@ const num = (name, dflt) => Number(argv[name] || dflt);
 
 console.log('Importing real works…');
 const [pr, spaces, bili] = await Promise.all([
-  prompts({ target: num('prompts', 60) }),
-  hf({ target: num('hf', 40) }),
-  bilibili({ target: num('bilibili', 24), pages: num('pages', 8) })
+  prompts({ target: num('prompts', 80) }),
+  hf({ target: num('hf', 50) }),
+  bilibili({ target: num('bilibili', 30), pages: num('pages', 10) })
 ]);
 
 const works = [...pr.works, ...spaces.works, ...bili.works];

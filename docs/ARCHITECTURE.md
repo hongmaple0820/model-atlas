@@ -15,7 +15,7 @@ Static-first, zero-dependency, native ES modules. No framework, no bundler, no b
 ## Data flow
 ```text
 docs/data/catalog.js (window.MODELATLAS_CATALOG / AUTHORS)
-  -> data/catalog.js (normalize, attach authors)
+  -> data/catalog.js + data/works-imported.js (normalize, attach authors)
   -> search.js (filter/sort/search)
   -> components/cards.js + pages/*.js (DOM)
   -> localStorage: favorites, recent, theme, lang, recentSearches, sessionStorage: bootShown, scrollY

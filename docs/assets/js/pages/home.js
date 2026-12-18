@@ -99,6 +99,16 @@ async function main() {
   nodes.push(railSection({ eyebrow: t('videosEyebrow'), title: t('videosTitle'), copy: t('videosCopy'), works: videos, action: h('a', { class: 'text-link', href: url('works.html?mode=video') }, t('viewAll'), icon('arrow-right', 15)) }));
   nodes.push(railSection({ eyebrow: t('promptsEyebrow'), title: t('promptsTitle'), copy: t('promptsCopy'), works: promptWorks, action: h('a', { class: 'text-link', href: url('prompts.html') }, t('viewAll'), icon('arrow-right', 15)) }));
 
+  const modelCounts = new Map();
+  for (const w of works) for (const m of w.models || []) modelCounts.set(m, (modelCounts.get(m) || 0) + 1);
+  const topModels = Array.from(modelCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14);
+  if (topModels.length) {
+    nodes.push(h('section', { class: 'home-section container' }, 
+      sectionHead({ eyebrow: t('modelsRailEyebrow'), title: t('modelsRailTitle'), copy: t('modelsRailCopy') }),
+      h('div', { class: 'model-rail', 'data-reveal': '' }, topModels.map(([name, count]) => h('a', { class: 'model-pill', href: url('works.html?model=' + encodeURIComponent(name)) }, icon('sparkles', 14), h('span', {}, name), h('b', {}, String(count))))),
+    ));
+  }
+
   if (recent.length) {
     const recentWorks = recent.map(r => works.find(w => w.id === r.id)).filter(Boolean).slice(0, 6);
     if (recentWorks.length) nodes.push(railSection({ eyebrow: t('box'), title: t('boxRecent'), works: recentWorks }));

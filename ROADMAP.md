@@ -18,7 +18,9 @@ ModelAtlas is an **AI work box**: discover AI works, play hosted demos or launch
 - [DONE] Loading & motion: first-visit boot overlay (skippable, ≤900ms, reduced-motion aware), skeleton shells, iframe loader with slow/failure fallback, reveal motion.
 - [DONE] Zero-dependency static generator: per-work shells with OG/JSON-LD/canonical, sitemap, robots, JSON Feed, RSS, llms.txt, manifest, versioned service worker.
 - [DONE] Tests + CI: node:test unit tests, validators, build and dist link checker; Pages workflow builds and uploads `dist/`.
-- [DONE] Seed catalog: 32 works across official showcases, original CC0 prompts, adapted prompt templates and one clearly labelled illustrative hosted demo.
+- [DONE] Seed catalog: 192 works across official showcases, 80 verbatim CC0 prompts, 50 Hugging Face Spaces, 30 Bilibili popular AI videos, curated prompt templates and one clearly labelled illustrative hosted demo.
+- [DONE] Import pipeline (`scripts/import-works.mjs`) with source attribution, dated stats (Bilibili views/likes, HF likes), models metadata and bilingual fields.
+- [DONE] Iteration 2: card share, model filter across works/prompts, model rail on home, stats panel, rail arrows, back-to-top, cover fade-in, cross-document view transitions.
 
 ## Next
 - [PLAN] Grow real hosted-static demos (with permission or open licences) and real verbatim original prompts from creators.

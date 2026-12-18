@@ -88,6 +88,7 @@ for (const work of works) {
     '<head>',
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    '  <meta name="view-transition" content="same-origin">',
     '  <meta name="theme-color" content="#0b0d12">',
     '  <meta name="description" content="' + desc + '">',
     '  <title>' + title + '</title>',

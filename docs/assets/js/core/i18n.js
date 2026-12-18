@@ -81,6 +81,7 @@ const zh = {
   githubLink: '在 GitHub 上查看', submitRulesTitle: '投稿前请确认', submitRules: '① 来源公开可访问；② 原版提示词逐字摘录并标注出处；③ 不提交私密数据、密钥或未授权素材；④ 站内 Demo 必须是纯静态文件。',
   creatorsWorks: '作品', authorsCount: '{n} 位创作者',
   toTop: '回到顶部', railPrev: '上一屏', railNext: '下一屏',
+  modelsRailEyebrow: '按模型找作品', modelsRailTitle: '你正在用哪个模型？', modelsRailCopy: '从模型出发，直接看它被用来做过什么。',
   statsTitle: '热度数据', statsNote: '数字来自公开接口的抓取时点，并非实时数据。', statsViews: '播放', statsLikes: '点赞', statsComments: '评论', statsDanmaku: '弹幕', statsSource: '数据来源', statsFetchedAt: '抓取日期'
 };
 
@@ -164,6 +165,7 @@ const en = {
   githubLink: 'View on GitHub', submitRulesTitle: 'Before submitting', submitRules: '① Sources must be public; ② quote original prompts verbatim with attribution; ③ no private data, keys or unlicensed assets; ④ hosted demos must be static files only.',
   creatorsWorks: 'works', authorsCount: '{n} creators',
   toTop: 'Back to top', railPrev: 'Previous', railNext: 'Next',
+  modelsRailEyebrow: 'BY MODEL', modelsRailTitle: 'Which model do you use?', modelsRailCopy: 'Start from a model and see what people build with it.',
   statsTitle: 'Popularity (dated source)', statsNote: 'Counts are a snapshot from public APIs at fetch time, not live data.', statsViews: 'Views', statsLikes: 'Likes', statsComments: 'Comments', statsDanmaku: 'Danmaku', statsSource: 'Source', statsFetchedAt: 'Fetched'
 };
 
