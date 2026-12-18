@@ -7,7 +7,7 @@ const rootDir = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const argDir = process.argv[2];
 const target = argDir ? path.resolve(rootDir, argDir) : path.join(rootDir, 'docs');
 const port = Number(process.env.PORT || 4173);
-const SITE_URL = process.env.SITE_URL || 'https://hongmaple.top/';
+const SITE_URL = process.env.SITE_URL || 'https://atlas.hongmaple.top/';
 const siteBase = new URL(SITE_URL).pathname.replace(/\/*$/, '/');
 const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.mjs':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.webmanifest':'application/manifest+json', '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.avif':'image/avif', '.gif':'image/gif', '.ico':'image/x-icon', '.txt':'text/plain; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.woff2':'font/woff2', '.mp4':'video/mp4', '.webm':'video/webm' };
 

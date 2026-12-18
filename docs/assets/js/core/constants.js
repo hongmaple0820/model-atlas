@@ -62,7 +62,7 @@ export const SORTS = {
 export const SITE = {
   name: 'ModelAtlas',
   repo: 'https://github.com/hongmaple0820/model-atlas',
-  pages: 'https://hongmaple.top/',
+  pages: 'https://atlas.hongmaple.top/',
   issues: 'https://github.com/hongmaple0820/model-atlas/issues/new/choose',
   issueTemplate: 'submit-showcase.yml'
 };

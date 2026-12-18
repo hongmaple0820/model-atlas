@@ -16,7 +16,7 @@ async function walk(dir, base = dir) {
   return out;
 }
 
-const SITE_URL = (process.env.SITE_URL || 'https://hongmaple.top/').replace(/\/*$/, '/');
+const SITE_URL = (process.env.SITE_URL || 'https://atlas.hongmaple.top/').replace(/\/*$/, '/');
 const siteBase = new URL(SITE_URL).pathname.replace(/\/*$/, '/');
 const failures = [];
 const mustExist = ['index.html', 'works.html', 'prompts.html', 'creators.html', 'box.html', 'item.html', 'play.html', 'author.html', 'submit.html', '404.html', 'model-database.html', 'model.html', 'models.html', 'manifest.webmanifest', 'sw.js', 'sitemap.xml', 'robots.txt', 'feed.json', 'feed.xml', 'llms.txt'];

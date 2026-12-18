@@ -4,4 +4,4 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  SITE_URL = "https://hongmaple.top/"
+  SITE_URL = "https://atlas.hongmaple.top/"
