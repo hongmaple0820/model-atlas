@@ -3,7 +3,7 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "scripts/**", "package.json", ".github/workflows/deploy-cloudflare.yml"]
+    paths: ["docs/**", "scripts/**", "package.json", "wrangler.toml", ".github/workflows/deploy-cloudflare.yml"]
   workflow_dispatch:
 
 permissions:
@@ -29,11 +29,11 @@ jobs:
       - name: Build static site
         run: node scripts/build-site.mjs
         env:
-          SITE_URL: https://atlas.hongmaple.top/
+          SITE_URL: ${{ vars.SITE_URL || 'https://atlas.hongmaple.top/' }}
       - name: Check dist outputs and local links
         run: node scripts/check-dist.mjs
         env:
-          SITE_URL: https://atlas.hongmaple.top/
+          SITE_URL: ${{ vars.SITE_URL || 'https://atlas.hongmaple.top/' }}
       - name: Explain missing Cloudflare secrets
         if: ${{ env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == '' }}
         run: echo '::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secrets are not set yet — skipping Cloudflare Pages deploy. Add them in Settings → Secrets and variables → Actions.'

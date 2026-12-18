@@ -10,6 +10,7 @@
     "dev": "node scripts/dev.mjs",
     "validate": "node scripts/validate-catalog.mjs && node scripts/validate-showcases.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
-    "check": "node scripts/validate-catalog.mjs && node scripts/validate-showcases.mjs && node --test \"tests/*.test.mjs\" && node scripts/build-site.mjs && node scripts/check-dist.mjs"
+    "check": "node scripts/validate-catalog.mjs && node scripts/validate-showcases.mjs && node --test \"tests/*.test.mjs\" && node scripts/build-site.mjs && node scripts/check-dist.mjs",
+    "deploy:cf": "node scripts/deploy-cloudflare.mjs"
   }
 }

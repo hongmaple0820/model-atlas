@@ -11,7 +11,18 @@ npm run dev                     # build + serve dist at http://127.0.0.1:4174/, 
 npm run check                   # validate + unit tests + build + dist checks
 ```
 
-## Hosting targets
+## Hosting targets (dual hosting)
+
+Every push to `main` can publish to **both** targets at once:
+
+| Target | Trigger | Result |
+| --- | --- | --- |
+| Cloudflare Pages (`model-atlas`) | `.github/workflows/deploy-cloudflare.yml` (needs secrets) or Git integration / `npm run deploy:cf` | primary — custom domain `https://atlas.hongmaple.top/` |
+| GitHub Pages | `.github/workflows/pages.yml` (no secrets needed) | mirror — `https://hongmaple0820.github.io/model-atlas/` |
+
+Canonical / OG / sitemap / feed URLs always use `SITE_URL` (default `https://atlas.hongmaple.top/`), so the GitHub Pages copy is treated as a mirror for search engines. Override without editing code via repository variable `SITE_URL` (Settings → Secrets and variables → Actions → Variables) or the `SITE_URL` env at build time.
+
+`wrangler.toml` pins the Pages project (`name = "model-atlas"`, `pages_build_output_dir = "dist"`) so `npx wrangler pages deploy` and Cloudflare Git integration pick up the right settings.
 
 ### 1. Cloudflare Pages (primary)
 Two equivalent ways:
@@ -23,6 +34,10 @@ Two equivalent ways:
 
 **B. Cloudflare Git integration (no token)**
 - Connect the repo; Framework preset `None`; Build command `node scripts/build-site.mjs`; Build output directory `dist`; env `NODE_VERSION=22`, `SITE_URL=https://atlas.hongmaple.top/`.
+
+**C. One-command direct deploy (local machine or CI)**
+- `npm run deploy:cf` runs validators, builds, checks `dist/`, then executes `npx --yes wrangler@3 pages deploy dist --project-name=model-atlas --branch=main`.
+- Requires `npx` + Cloudflare auth (`npx wrangler login`, or `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` env). First time: `npx wrangler pages project create model-atlas --production-branch=main`.
 
 ### 2. Netlify (optional mirror)
 - `netlify.toml` is included: build `node scripts/build-site.mjs`, publish `dist`, Node 22, `SITE_URL=https://atlas.hongmaple.top/`.
@@ -57,6 +72,7 @@ The apex `hongmaple.top` already serves the existing 鸿枫官网 (VitePress) on
 - Confirm `sitemap.xml`/`feed.json` use `https://atlas.hongmaple.top/` and that no secrets or private data are in `docs/`.
 
 ## Notes
+- Dual hosting is supported out of the box: Cloudflare Pages primary + GitHub Pages mirror, both built from the same `docs/` source and `dist/` output.
 - `docs/` remains directly viewable without building; the generated `dist/` is git-ignored.
 - Service worker registers only in built output; local source preview stays uncached.
 - Changing the primary domain only requires updating `SITE_URL` (build default in `scripts/build-site.mjs` and `scripts/check-dist.mjs`) and rebuilding.
