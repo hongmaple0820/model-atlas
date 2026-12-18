@@ -12,6 +12,7 @@
     "test": "node --test \"tests/*.test.mjs\"",
     "check": "node scripts/validate-catalog.mjs && node scripts/validate-showcases.mjs && node --test \"tests/*.test.mjs\" && node scripts/build-site.mjs && node scripts/check-dist.mjs",
     "deploy:cf": "node scripts/release.mjs --target=cloudflare",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "check:links": "node scripts/check-links.mjs"
   }
 }

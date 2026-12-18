@@ -23,6 +23,7 @@ These `.cmd` wrappers embed the absolute repo path and pass through extra argume
 | `F:\maple\model-atlas\scripts\release-dry-run.cmd` | all local checks, prints the would-be deploy commands, no network/install |
 | `F:\maple\model-atlas\scripts\check.cmd` | validate + unit tests + build + dist check only |
 | `F:\maple\model-atlas\scripts\preview.cmd` | local source preview at http://127.0.0.1:4173/ |
+| `F:\maple\model-atlas\scripts\check-links.cmd` | audit every external source/demo/link in the catalog (4xx fails, bot-block/timeouts warn) |
 
 Terminal examples:
 ```bat
@@ -41,6 +42,8 @@ npm run release -- --target=github      # validate + tests + build + check + git
 npm run release -- --target=both        # Cloudflare Pages deploy + push to GitHub Pages
 npm run release -- --dry-run            # run all local checks, print what would be deployed, touch nothing remote
 npm run release -- --skip-tests         # skip unit tests (not recommended)
+npm run release -- --check-links       # also audit external catalog URLs (failures are reported, release continues)
+npm run check:links                     # standalone external link audit (add -- --soft for report-only)
 npm run release -- --site-url=https://atlas.hongmaple.top/
 ```
 

@@ -9,6 +9,7 @@ const flags = new Set(argv.filter(a => !a.includes('=')));
 const opts = Object.fromEntries(argv.filter(a => a.includes('=')).map(a => { const i = a.indexOf('='); return [a.slice(0, i).replace(/^--/, ''), a.slice(i + 1)]; }));
 const dryRun = flags.has('--dry-run') || flags.has('--dry');
 const skipTests = flags.has('--skip-tests');
+const checkLinks = flags.has('--check-links');
 const target = opts.target || (flags.has('--target=github') ? 'github' : 'cloudflare');
 const SITE_URL = opts['site-url'] || process.env.SITE_URL || 'https://atlas.hongmaple.top/';
 const PROJECT = process.env.CLOUDFLARE_PAGES_PROJECT || 'model-atlas';
@@ -74,6 +75,13 @@ if (r.status !== 0) fail('build failed');
 log('\n▶ check dist outputs and local links');
 r = runNode('scripts/check-dist.mjs', { SITE_URL });
 if (r.status !== 0) fail('dist check failed');
+
+if (checkLinks) {
+  log('\n▶ check external links (optional)');
+  r = runNode('scripts/check-links.mjs', { }, true);
+  if (r.stdout) process.stdout.write(r.stdout);
+  if (r.status !== 0) log(c.dim('  some external links failed — see above (continuing release)'));
+}
 
 // 3. Cloudflare Pages
 if (target === 'cloudflare' || target === 'both') {

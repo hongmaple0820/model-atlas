@@ -197,9 +197,9 @@ window.MODELATLAS_CATALOG = [
     attribution: { workType: 'curated', submittedBy: 'ModelAtlas Editorial Team', license: 'See upstream terms' },
     version: '1.0.0', updatedAt: '2026-12-18', changelog: CHANGELOG_INITIAL('2026-12-18', 'Initial curated entry with official source.'), relations: [],
     editorialPick: true,
-    source: 'https://www.anthropic.com/news/artifacts',
+    source: 'https://claude.com/features/artifacts',
     demo: { mode: 'external-site', platform: 'custom', previewUrl: 'https://claude.ai/new', coverAlt: 'Claude Artifacts' },
-    links: { originalPost: 'https://www.anthropic.com/news/artifacts', website: 'https://claude.ai', documentation: 'https://docs.anthropic.com/en/docs/build-with-claude' },
+    links: { originalPost: 'https://claude.com/features/artifacts', website: 'https://claude.ai', documentation: 'https://docs.anthropic.com/en/docs/build-with-claude' },
     evidence: 'Community reported: official Anthropic product announcement and public product. ModelAtlas has not independently reproduced a specific artifact here.'
   },
   {
@@ -214,9 +214,9 @@ window.MODELATLAS_CATALOG = [
     attribution: { workType: 'curated', submittedBy: 'ModelAtlas Editorial Team', license: 'See upstream terms' },
     version: '1.0.0', updatedAt: '2026-12-18', changelog: CHANGELOG_INITIAL('2026-12-18', 'Initial curated entry.'), relations: [],
     editorialPick: false,
-    source: 'https://blog.google/products/gemini/gemini-canvas/',
-    demo: { mode: 'external-site', platform: 'custom', previewUrl: 'https://gemini.google.com', coverAlt: 'Gemini Canvas' },
-    links: { originalPost: 'https://blog.google/products/gemini/gemini-canvas/', website: 'https://gemini.google.com' },
+    source: 'https://blog.google/products-and-platforms/products/gemini/gemini-collaboration-features/',
+    demo: { mode: 'external-site', platform: 'custom', previewUrl: 'https://gemini.google.com/', coverAlt: 'Gemini Canvas' },
+    links: { originalPost: 'https://blog.google/products-and-platforms/products/gemini/gemini-collaboration-features/', website: 'https://gemini.google.com/', documentation: 'https://blog.google/innovation-and-ai/products/gemini-app/gemini-canvas-tasks/' },
     evidence: 'Community reported: official Google announcement.'
   },
   // ---------- Official model galleries / sites ----------
@@ -317,9 +317,9 @@ window.MODELATLAS_CATALOG = [
     attribution: { workType: 'curated', submittedBy: 'ModelAtlas Editorial Team', license: 'See upstream terms' },
     version: '1.0.0', updatedAt: '2026-12-18', changelog: CHANGELOG_INITIAL('2026-12-18', 'Initial curated entry.'), relations: [],
     editorialPick: false,
-    source: 'https://blog.google/technology/google-labs/nano-banana/',
-    demo: { mode: 'external-site', platform: 'custom', previewUrl: 'https://gemini.google.com', coverAlt: 'Nano Banana' },
-    links: { originalPost: 'https://blog.google/technology/google-labs/nano-banana/' },
+    source: 'https://deepmind.google/models/gemini-image/',
+    demo: { mode: 'external-site', platform: 'custom', previewUrl: 'https://gemini.google.com/', coverAlt: 'Nano Banana' },
+    links: { originalPost: 'https://deepmind.google/models/gemini-image/', documentation: 'https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/' },
     evidence: 'Community reported: official Google announcement.'
   },
   {
@@ -469,7 +469,7 @@ window.MODELATLAS_CATALOG = [
     attribution: { workType: 'original', submittedBy: 'ModelAtlas Editorial Team', license: 'CC BY 4.0' },
     version: '1.0.0', updatedAt: '2026-12-18', changelog: CHANGELOG_INITIAL('2026-12-18', 'Editorial prompt template.'), relations: [],
     editorialPick: false,
-    source: 'https://github.com/hongmaple0820/model-atlas/tree/main/catalog/prompts/video',
+    source: 'https://github.com/hongmaple0820/model-atlas/blob/main/catalog/prompts/video/sora-scene-prompt/PROMPT.md',
     prompt: 'Shot on {{film_stock}}, a {{shot_size}} of {{scene}} in {{time_of_day}}. {{camera_movement}}. {{lighting}}. Mood: {{mood}}. Duration: {{duration}} seconds.',
     variables: [
       { name: 'film_stock', label: 'Film / 胶片感', placeholder: '35mm Kodak Portra' },
@@ -495,7 +495,7 @@ window.MODELATLAS_CATALOG = [
     attribution: { workType: 'original', submittedBy: 'ModelAtlas Editorial Team', license: 'CC BY 4.0' },
     version: '1.0.0', updatedAt: '2026-12-18', changelog: CHANGELOG_INITIAL('2026-12-18', 'Editorial prompt template.'), relations: [],
     editorialPick: false,
-    source: 'https://github.com/hongmaple0820/model-atlas/tree/main/catalog/prompts/image',
+    source: 'https://github.com/hongmaple0820/model-atlas/blob/main/catalog/prompts/image/midjourney-prompt-formula/PROMPT.md',
     prompt: '{{subject}}, {{medium}}, {{environment}}, {{lighting}}, {{color_palette}}, {{mood}} --ar {{aspect_ratio}} --style raw',
     variables: [
       { name: 'subject', label: '主体', placeholder: 'a lighthouse on a basalt cliff' },
