@@ -11,6 +11,26 @@ npm run dev                     # build + serve dist at http://127.0.0.1:4174/, 
 npm run check                   # validate + unit tests + build + dist checks
 ```
 
+## Windows one-click launchers (absolute paths)
+
+These `.cmd` wrappers embed the absolute repo path and pass through extra arguments (`%*`); double-click works (they pause at the end when no arguments are given).
+
+| Launcher (absolute path) | What it does |
+| --- | --- |
+| `F:\maple\model-atlas\scripts\release.cmd` | checks + build + deploy to Cloudflare Pages (auto `wrangler login` if needed) |
+| `F:\maple\model-atlas\scripts\release-both.cmd` | same + `git push` to trigger GitHub Pages |
+| `F:\maple\model-atlas\scripts\release-github.cmd` | checks + build + push (GitHub Pages only) |
+| `F:\maple\model-atlas\scripts\release-dry-run.cmd` | all local checks, prints the would-be deploy commands, no network/install |
+| `F:\maple\model-atlas\scripts\check.cmd` | validate + unit tests + build + dist check only |
+| `F:\maple\model-atlas\scripts\preview.cmd` | local source preview at http://127.0.0.1:4173/ |
+
+Terminal examples:
+```bat
+F:\maple\model-atlas\scripts\release.cmd
+F:\maple\model-atlas\scripts\release-both.cmd --skip-tests
+F:\maple\model-atlas\scripts\release-dry-run.cmd
+```
+
 ## One-command release (`npm run release`)
 
 The release script does everything except the one-time browser login/authorization:
