@@ -158,6 +158,18 @@ for (const w of works) {
     for (const m of w.prompt.matchAll(/\{\{\s*([a-zA-Z0-9_]+)\s*\}\}/g)) assert.ok(declared.has(m[1]), where + ': undeclared prompt variable ' + m[1]);
   }
 
+  if (w.models !== undefined) {
+    assert.ok(Array.isArray(w.models), where + ': models must be an array');
+    for (const model of w.models) assert.ok(typeof model === 'string' && model.trim(), where + ': each model must be a non-empty string');
+  }
+  if (w.stats !== undefined) {
+    const s = w.stats;
+    assert.ok(s && typeof s === 'object' && !Array.isArray(s), where + ': stats must be an object');
+    assert.ok(typeof s.source === 'string' && s.source.trim(), where + ': stats.source required');
+    assert.match(s.fetchedAt || '', DATE, where + ': stats.fetchedAt must be YYYY-MM-DD');
+    if (s.sourceUrl !== undefined) assert.ok(isHttps(s.sourceUrl), where + ': stats.sourceUrl must be HTTPS');
+    for (const [k, val] of Object.entries(s)) if (!['source', 'fetchedAt', 'sourceUrl'].includes(k)) assert.ok(Number.isFinite(val) && val >= 0, where + ': stats.' + k + ' must be a non-negative number');
+  }
   if (w.status === 'verified') assert.ok(typeof w.reproduction === 'string' && w.reproduction.trim(), where + ': verified works require a reproduction note');
   if (w.evidence !== undefined) assert.ok(typeof w.evidence === 'string' && w.evidence.trim(), where + ': evidence must be a non-empty string');
 }

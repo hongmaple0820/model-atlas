@@ -10,6 +10,7 @@ export function buildHaystack(work, author) {
     work.demo && work.demo.platform, work.demo && work.demo.mode,
     author && author.name, author && author.nameZh,
     ...Object.values(links),
+    ...(work.models || []),
     work.originalPrompt && work.originalPrompt.text,
     work.prompt
   ];
@@ -68,7 +69,7 @@ export function hasAnyPrompt(work) { return !!(work.originalPrompt && work.origi
 export function hasOriginalPrompt(work) { return !!(work.originalPrompt && work.originalPrompt.text); }
 export function hasSource(work) { return !!(work.links && work.links.sourceCode); }
 
-export const FILTER_KEYS = ['mode', 'platform', 'category', 'prompt', 'source'];
+export const FILTER_KEYS = ['mode', 'platform', 'category', 'model', 'prompt', 'source'];
 
 export function facetValue(work, key) {
   if (key === 'mode') return (work.demo && work.demo.mode) || '';
@@ -82,6 +83,7 @@ export function facetValue(work, key) {
 export function facetCounts(works, key) {
   const counts = {};
   for (const work of works) {
+    if (key === 'model') { for (const model of work.models || []) counts[model] = (counts[model] || 0) + 1; continue; }
     const value = facetValue(work, key);
     if (!value) continue;
     if (key === 'prompt') {
@@ -101,6 +103,7 @@ export function matchesFilter(work, key, value) {
     if (value === 'any') return hasAnyPrompt(work);
     return true;
   }
+  if (key === 'model') return (work.models || []).includes(value);
   if (key === 'source') return value === 'yes' ? hasSource(work) : true;
   return facetValue(work, key) === value;
 }
@@ -136,6 +139,7 @@ export function availableFacetValues(works, key) {
   for (const work of works) {
     if (key === 'prompt') { if (hasAnyPrompt(work)) set.add('any'); if (hasOriginalPrompt(work)) set.add('original'); }
     else if (key === 'source') { if (hasSource(work)) set.add('yes'); }
+    else if (key === 'model') { for (const model of work.models || []) set.add(model); }
     else { const v = facetValue(work, key); if (v) set.add(v); }
   }
   return Array.from(set);

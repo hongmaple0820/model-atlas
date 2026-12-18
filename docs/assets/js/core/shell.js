@@ -71,6 +71,13 @@ export function mountShell({ page = 'home' } = {}) {
   main.parentNode.insertBefore(footer, main.nextSibling);
   document.body.appendChild(dock);
 
+  const toTop = h('button', { class: 'to-top', type: 'button', 'aria-label': t('toTop'), title: t('toTop') }, icon('arrow-up', 18));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  document.body.appendChild(toTop);
+  const onScrollTop = () => toTop.classList.toggle('is-visible', window.scrollY > 700);
+  window.addEventListener('scroll', onScrollTop, { passive: true });
+  onScrollTop();
+
   const onFav = ids => { const el = document.querySelector('[data-fav-count]'); if (el) el.textContent = String(ids.length); };
   onFavoritesChange(onFav);
   themeBtn.addEventListener('click', cycleTheme);

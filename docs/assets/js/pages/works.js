@@ -10,8 +10,8 @@ import { revealAll } from '../core/motion.js';
 import { getFilterState, setParams, onParamsChange } from '../core/router.js';
 
 const PAGE_SIZE = 12;
-const FACETS = ['mode', 'platform', 'category', 'prompt', 'source'];
-const DEFAULTS = { q: '', mode: 'all', platform: 'all', category: 'all', prompt: 'all', source: 'all', sort: 'editorial' };
+const FACETS = ['mode', 'platform', 'category', 'model', 'prompt', 'source'];
+const DEFAULTS = { q: '', mode: 'all', platform: 'all', category: 'all', model: 'all', prompt: 'all', source: 'all', sort: 'editorial' };
 
 export async function mountWorks(view = 'all') {
   mountShell({ page: view === 'prompts' ? 'prompts' : 'works' });
@@ -44,6 +44,7 @@ export async function mountWorks(view = 'all') {
       return opts;
     }
     if (key === 'source') { opts.push({ value: 'yes', label: t('hasSource') + ' (' + (counts.yes || 0) + ')' }); return opts; }
+    if (key === 'model') { for (const model of availableFacetValues(baseWorks, 'model')) opts.push({ value: model, label: model + ' (' + (counts[model] || 0) + ')' }); return opts; }
     const group = key === 'mode' ? MODES : key === 'platform' ? PLATFORMS : CATEGORIES;
     const groupName = key === 'mode' ? 'MODES' : key === 'platform' ? 'PLATFORMS' : 'CATEGORIES';
     for (const value of availableFacetValues(baseWorks, key)) {
@@ -54,7 +55,7 @@ export async function mountWorks(view = 'all') {
   }
 
   function makeSelect(key) {
-    const labelKey = key === 'mode' ? 'filterMode' : key === 'platform' ? 'filterPlatform' : key === 'category' ? 'filterCategory' : key === 'prompt' ? 'filterPrompt' : key === 'source' ? 'filterSource' : 'filterSort';
+    const labelKey = key === 'mode' ? 'filterMode' : key === 'platform' ? 'filterPlatform' : key === 'category' ? 'filterCategory' : key === 'model' ? 'models' : key === 'prompt' ? 'filterPrompt' : key === 'source' ? 'filterSource' : 'filterSort';
     const sel = h('select', { class: 'select', 'data-filter-key': key, 'aria-label': t(labelKey) });
     const options = key === 'sort' ? Object.entries(SORTS).map(([value, label]) => ({ value, label: label[getLang()] || label.en })) : optionList(key);
     for (const opt of options) { const o = h('option', { value: opt.value }, opt.label); sel.appendChild(o); }

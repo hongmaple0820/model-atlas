@@ -1,7 +1,7 @@
 export function getParams() { return new URLSearchParams(location.search); }
 export function getParam(name, fallback = '') { const v = getParams().get(name); return v == null ? fallback : v; }
 
-const DEFAULTS = { q: '', mode: 'all', platform: 'all', category: 'all', prompt: 'all', source: 'all', sort: 'editorial' };
+const DEFAULTS = { q: '', mode: 'all', platform: 'all', category: 'all', model: 'all', prompt: 'all', source: 'all', sort: 'editorial' };
 
 export function getFilterState() {
   const p = getParams();

@@ -29,6 +29,8 @@ All catalog data lives in `docs/data/catalog.js` as `window.MODELATLAS_CATALOG` 
   changelog: [{ version: '1.0.0', date: '2026-12-18', note: 'Initial entry.' }],
   relations: [],                  // [{ type: 'related', targetId: 'other-work-id' }]
   editorialPick: false,           // optional; editorial selection only, never popularity
+  models: ['Midjourney'],         // optional: model/tool names used by the work (drives the model filter)
+  stats: { views: 3023685, likes: 12000, source: 'bilibili', sourceUrl: 'https://…', fetchedAt: '2026-12-18' }, // optional dated counts
   source: 'https://…',            // required canonical source (https)
   evidence: 'Community reported: …',  // optional plain-language evidence note
   demo: { … },                    // optional experience surface
@@ -72,6 +74,15 @@ originalPrompt: {
 ### prompt + variables (editorial/adapted)
 
 `prompt` is a non-empty string using `{{variable_name}}` placeholders. Every placeholder must be declared in `variables: [{ name, label, placeholder?, required? }]`. The UI renders these separately from the original prompt, labelled as editorial/adapted.
+
+## Imported works
+
+Bulk-imported works live in the generated file `docs/data/works-imported.js` (`window.MODELATLAS_IMPORTED = { works, authors }`) and are merged with `docs/data/catalog.js` at load time. Regenerate them with `npm run import` (`scripts/import-works.mjs`):
+- **awesome-chatgpt-prompts** (CC0) — verbatim original prompts with contributor attribution.
+- **Hugging Face Spaces API** — popular runnable Spaces with author, likes and source link (`stats.source = 'huggingface'`).
+- **Bilibili popular-video API** — real videos with UP主, view/like/danmaku counts and playable facade (`demo.mode = 'video'`, `platform = 'bilibili'`).
+
+Imported works still follow every field rule below (bilingual text, https links, attribution, dated changelog). `models` and `stats` are optional on any work; `stats` counts are snapshots captured at `fetchedAt` and must not be presented as live numbers.
 
 ## Authors
 

@@ -109,6 +109,7 @@ for (const work of works) {
     '  <script type="application/ld+json">' + jsonLd(work) + '</script>',
     '  <script defer src="../../data/catalog.js"></script>',
     '  <script defer src="../../data/collections.js"></script>',
+    '  <script defer src="../../data/works-imported.js"></script>',
     '  <script type="module" src="../../assets/js/pages/item.js"></script>',
     '</head>',
     '<body data-page="works">',
@@ -171,7 +172,7 @@ const precache = [
   'index.html', 'works.html', 'prompts.html', 'creators.html', 'box.html', 'item.html', 'play.html', 'author.html', 'submit.html', '404.html',
   'model-database.html', 'model.html', 'models.html', 'manifest.webmanifest', 'assets/model-atlas-mark.svg',
   'assets/css/tokens.css', 'assets/css/atlas.css',
-  'data/catalog.js', 'data/collections.js', 'data/models.js', 'data/providers.js',
+  'data/catalog.js', 'data/collections.js', 'data/works-imported.js', 'data/models.js', 'data/providers.js',
   ...(await walk(path.join(distDir, 'assets', 'js'))).map(p => 'assets/js/' + p),
   ...works.map(w => 'work/' + w.id + '/index.html')
 ];

@@ -195,6 +195,21 @@ function evidencePanel(work) {
   return h('section', { class: 'panel side-panel', 'data-reveal': '' }, h('p', { class: 'eyebrow' }, 'EVIDENCE'), h('h2', { class: 'panel-title' }, t('evidenceTitle')), h('div', { class: 'evidence-row' }, statusBadge(work)), h('p', { class: 'panel-copy' }, t('evidenceCopy')), work.evidence ? h('p', { class: 'panel-copy' }, String(work.evidence)) : null);
 }
 
+function statsPanel(work) {
+  const s = work.stats; if (!s) return null;
+  const labels = { views: t('statsViews'), likes: t('statsLikes'), comments: t('statsComments'), danmaku: t('statsDanmaku') };
+  const rows = Object.entries(s).filter(([k, v]) => typeof v === 'number' && labels[k]).map(([k, v]) => h('div', null, h('dt', {}, labels[k]), h('dd', {}, Number(v).toLocaleString())));
+  if (!rows.length) return null;
+  return h('section', { class: 'panel side-panel', 'data-reveal': '' },
+    h('p', { class: 'eyebrow' }, 'STATS'),
+    h('h2', { class: 'panel-title' }, t('statsTitle')),
+    h('dl', { class: 'fact-list' }, rows,
+      h('div', null, h('dt', {}, t('statsSource')), h('dd', null, s.sourceUrl ? h('a', { href: s.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, s.source + ' ↗') : s.source)),
+      h('div', null, h('dt', {}, t('statsFetchedAt')), h('dd', {}, s.fetchedAt))),
+    h('p', { class: 'panel-copy', style: 'margin-top:10px;font-size:11.5px' }, t('statsNote'))
+  );
+}
+
 function versionPanel(work) {
   const history = Array.isArray(work.changelog) ? work.changelog.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))) : [];
   return h('section', { class: 'panel side-panel', 'data-reveal': '' }, h('p', { class: 'eyebrow' }, 'VERSION'), h('h2', { class: 'panel-title' }, t('versionHistory')), h('p', { class: 'panel-copy' }, t('lastUpdated') + ': ' + (work.updatedAt || '—') + ' · v' + (work.version || '—')), history.length ? h('ol', { class: 'version-list' }, history.map(r => h('li', null, h('div', { class: 'version-row' }, h('strong', {}, 'v' + r.version), h('time', {}, r.date || '')), h('p', {}, r.note || '')))) : null);
@@ -224,6 +239,7 @@ async function main() {
       author ? h('a', { class: 'meta-author', href: url('author.html?id=' + encodeURIComponent(author.id)) }, h('span', { class: 'creator-avatar creator-avatar-sm', 'aria-hidden': 'true' }, Array.from(author.name || 'A')[0]), L(author, 'name')) : null,
       h('span', { class: 'meta-item' }, icon('clock', 14), t('lastUpdated') + ' ' + (work.updatedAt || '—')),
       h('span', { class: 'meta-item' }, icon('grid', 14), labelOf('CATEGORIES', work.category)),
+      ...(work.models || []).map(model => h('a', { class: 'tag tag-model', href: url('works.html?model=' + encodeURIComponent(model)) }, icon('sparkles', 11), model)),
       ...(work.tags || []).slice(0, 5).map(tag => h('span', { class: 'tag' }, tag))
     ),
     h('div', { class: 'work-hero-actions' }, cta, favoriteButton(work, { large: true }), shareButton(work), work.hasOriginalPrompt ? (() => { const b = h('button', { class: 'btn btn-ghost btn-lg', type: 'button' }, icon('quote', 16), t('copyOriginal')); b.addEventListener('click', async () => { const ok = await copyText(work.originalPrompt.text); toast(ok ? t('copied') : t('copyFailed')); }); return b; })() : null)
@@ -241,7 +257,7 @@ async function main() {
     linksPanel(work),
     relatedPanel
   );
-  const aside = h('aside', { class: 'work-aside' }, creatorPanel(work, author), evidencePanel(work), versionPanel(work));
+  const aside = h('aside', { class: 'work-aside' }, creatorPanel(work, author), evidencePanel(work), statsPanel(work), versionPanel(work));
   main.replaceChildren(header, h('div', { class: 'container work-layout' }, mainCol, aside));
   revealAll(main);
 }

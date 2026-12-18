@@ -477,3 +477,23 @@ body.theater-page { overflow: hidden; background-image: none; }
   .boot { display: none; }
   .live-dot, .boot-rail span, .boot-mark, .spinner svg, .sk { animation: none !important; }
 }
+
+/* ============ Iteration: share, rails, stats ============ */
+.work-cover-img { opacity: 0; }
+.work-cover-img.is-loaded { opacity: 1; }
+.share-btn { position: absolute; top: 11px; right: 53px; z-index: 3; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(10, 11, 15, .56); color: #fff; border: 1px solid rgba(255, 255, 255, .18); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform var(--dur-2) var(--ease-bounce), background var(--dur-1); }
+.share-btn:hover { transform: scale(1.08); background: rgba(10, 11, 15, .8); }
+.chip-model { background: var(--warm-soft); color: var(--warm); max-width: 150px; overflow: hidden; text-overflow: ellipsis; display: inline-block; }
+.work-card-meta .badge-status { background: var(--surface-2); color: var(--text-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.work-card-meta .badge-status[data-status='verified'] { background: var(--ok-soft); color: var(--ok); }
+.work-card-meta .badge-status[data-status='illustrative'] { background: var(--warn-soft); color: var(--warn); }
+.tag-model { display: inline-flex; align-items: center; gap: 4px; color: var(--warm); border-color: transparent; background: var(--warm-soft); }
+.rail-wrap { position: relative; }
+.rail-arrow { position: absolute; top: calc(50% - 34px); z-index: 4; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--bg-elev); border: 1px solid var(--line-strong); color: var(--text); box-shadow: var(--shadow-md); opacity: .92; transition: opacity var(--dur-1), transform var(--dur-1); }
+.rail-arrow:hover { opacity: 1; transform: scale(1.06); }
+.rail-prev { left: -14px; }
+.rail-next { right: -14px; }
+.to-top { position: fixed; right: 22px; bottom: 26px; z-index: 62; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--bg-elev); border: 1px solid var(--line-strong); color: var(--text-2); box-shadow: var(--shadow-md); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity var(--dur-2), transform var(--dur-2), visibility var(--dur-2); }
+.to-top.is-visible { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 900px) { .rail-arrow { display: none; } }
+@media (max-width: 720px) { .to-top { bottom: calc(var(--dock-h) + 16px + env(safe-area-inset-bottom)); right: 14px; width: 40px; height: 40px; } }

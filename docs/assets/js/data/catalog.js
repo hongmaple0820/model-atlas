@@ -12,8 +12,9 @@ export async function waitForData() {
 
 export function getCatalog() {
   if (cached) return cached;
-  const works = window.MODELATLAS_CATALOG || [];
-  const authors = window.MODELATLAS_AUTHORS || [];
+  const imported = window.MODELATLAS_IMPORTED || {};
+  const works = [...(Array.isArray(window.MODELATLAS_CATALOG) ? window.MODELATLAS_CATALOG : []), ...(Array.isArray(imported.works) ? imported.works : [])];
+  const authors = [...(Array.isArray(window.MODELATLAS_AUTHORS) ? window.MODELATLAS_AUTHORS : []), ...(Array.isArray(imported.authors) ? imported.authors : [])];
   const collections = window.MODELATLAS_COLLECTIONS || [];
   cached = normalizeCatalog(works, authors, collections);
   return cached;

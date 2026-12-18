@@ -24,6 +24,7 @@ These `.cmd` wrappers embed the absolute repo path and pass through extra argume
 | `F:\maple\model-atlas\scripts\check.cmd` | validate + unit tests + build + dist check only |
 | `F:\maple\model-atlas\scripts\preview.cmd` | local source preview at http://127.0.0.1:4173/ |
 | `F:\maple\model-atlas\scripts\check-links.cmd` | audit every external source/demo/link in the catalog (4xx fails, bot-block/timeouts warn) |
+| `F:\maple\model-atlas\scripts\import-works.cmd` | regenerate imported works (awesome prompts / HF Spaces / Bilibili popular videos) |
 
 Terminal examples:
 ```bat

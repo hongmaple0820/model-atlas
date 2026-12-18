@@ -22,6 +22,7 @@ docs/                              source site (also the dev preview target)
   assets/og-default.png            share image (build adds og:image when present)
   data/catalog.js                  single source of truth: MODELATLAS_AUTHORS + MODELATLAS_CATALOG
   data/collections.js              MODELATLAS_COLLECTIONS (curated work id lists)
+  data/works-imported.js           GENERATED bulk imports (prompts / Hugging Face Spaces / Bilibili)
   data/models.js providers.js      supporting model/provider registry
   demos/<category>/<slug>/         hosted static demos (self-contained)
   templates/ guides/               contribution templates and guides
@@ -32,6 +33,9 @@ scripts/
   build-site.mjs                   zero-dependency generator -> dist/
   check-dist.mjs                   generated outputs, local link checker, feeds/manifest/sw
   serve.mjs dev.mjs new-work.mjs   local preview, watch mode, scaffold
+  import-works.mjs                 regenerate docs/data/works-imported.js (prompts / HF Spaces / Bilibili)
+  import/*.mjs                     source importers (prompts, hf, bilibili)
+  release.mjs check-links.mjs      release pipeline + external link audit
 tests/                             node:test unit tests (media, search, catalog-core, i18n, content)
 catalog/                           legacy content folders (prompts/workflows notes)
 skills/                            portable agent skills

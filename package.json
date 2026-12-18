@@ -14,6 +14,7 @@
     "deploy:cf": "node scripts/release.mjs --target=cloudflare",
     "release": "node scripts/release.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "setup:secrets": "node scripts/setup-secrets.mjs"
+    "setup:secrets": "node scripts/setup-secrets.mjs",
+    "import": "node scripts/import-works.mjs"
   }
 }
