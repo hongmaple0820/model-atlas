@@ -73,19 +73,14 @@ export function icon(name, size = 18, cls = '') {
 }
 
 export function brandMark(size = 28) {
-  const NSsvg = NS;
-  const svg = document.createElementNS(NSsvg, 'svg');
+  const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 32 32');
   svg.setAttribute('width', String(size)); svg.setAttribute('height', String(size));
   svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('class', 'brand-mark');
-  const defs = document.createElementNS(NSsvg, 'defs');
-  const grad = document.createElementNS(NSsvg, 'linearGradient');
-  grad.setAttribute('id', 'amg'); grad.setAttribute('x1', '0'); grad.setAttribute('y1', '0'); grad.setAttribute('x2', '1'); grad.setAttribute('y2', '1');
-  for (const [off, col] of [['0', '#6d7cff'], ['1', '#ff8a5b']]) { const s = document.createElementNS(NSsvg, 'stop'); s.setAttribute('offset', off); s.setAttribute('stop-color', col); grad.appendChild(s); }
-  defs.appendChild(grad); svg.appendChild(defs);
-  const bg = document.createElementNS(NSsvg, 'rect'); bg.setAttribute('width', '32'); bg.setAttribute('height', '32'); bg.setAttribute('rx', '9'); bg.setAttribute('fill', 'url(#amg)'); svg.appendChild(bg);
-  const mk = (d, extra) => { const p = document.createElementNS(NSsvg, 'path'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#0b0d12'); p.setAttribute('stroke-width', '2.3'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); if (extra) for (const [k,v] of Object.entries(extra)) p.setAttribute(k, v); svg.appendChild(p); };
-  mk('M7 22L13 8l3.2 6.6L19 9l6 13');
-  mk('M11 22h10', { 'stroke-opacity': '0.55' });
+  const rect = document.createElementNS(NS, 'rect'); rect.setAttribute('class', 'bm-bg'); rect.setAttribute('width', '32'); rect.setAttribute('height', '32'); rect.setAttribute('rx', '6'); svg.appendChild(rect);
+  const stroke = (d, opacity) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'bm-stroke'); p.setAttribute('d', d); p.setAttribute('fill', 'none'); p.setAttribute('stroke-width', '2.2'); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('stroke-linejoin', 'round'); if (opacity) p.setAttribute('stroke-opacity', opacity); svg.appendChild(p); };
+  stroke('M7 22L13 8l3.2 6.6L19 9l6 13');
+  stroke('M11 22h10', '0.5');
+  const dot = document.createElementNS(NS, 'circle'); dot.setAttribute('class', 'bm-dot'); dot.setAttribute('cx', '25.6'); dot.setAttribute('cy', '6.4'); dot.setAttribute('r', '2.1'); svg.appendChild(dot);
   return svg;
 }

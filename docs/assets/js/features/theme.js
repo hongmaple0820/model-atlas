@@ -19,7 +19,7 @@ export function applyTheme(setting = getThemeSetting()) {
   document.documentElement.dataset.theme = resolved;
   document.documentElement.dataset.themeSetting = setting;
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0b0d12' : '#f7f5ef');
+  if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0d0d0f' : '#f3efe5');
   for (const btn of document.querySelectorAll('[data-theme-toggle]')) btn.setAttribute('aria-label', t('theme') + ': ' + t(setting === 'light' ? 'themeLight' : setting === 'dark' ? 'themeDark' : 'themeSystem'));
   return resolved;
 }

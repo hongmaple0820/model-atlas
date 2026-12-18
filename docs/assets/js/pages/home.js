@@ -17,7 +17,6 @@ function heroSection(catalog) {
     h('button', { class: 'btn btn-primary', type: 'submit' }, t('searchButton'))
   );
   form.addEventListener('submit', e => { e.preventDefault(); const q = searchInput.value.trim(); location.href = url('works.html' + (q ? '?q=' + encodeURIComponent(q) : '')); });
-
   const quick = h('div', { class: 'hero-quick', 'aria-label': t('quickLabel') },
     h('span', { class: 'hero-quick-label' }, t('quickLabel')),
     h('a', { class: 'pill', href: url('works.html?mode=hosted-static') }, icon('play', 14), t('quickPlayable')),
@@ -26,19 +25,22 @@ function heroSection(catalog) {
     h('a', { class: 'pill', href: url('works.html?source=yes') }, icon('code', 14), t('quickSources')),
     h('button', { class: 'pill pill-action', type: 'button', onclick: goRandom }, icon('shuffle', 14), t('quickRandom'))
   );
-
-  const statItems = [
-    [stats.works, t('statsWorks')], [stats.playable, t('statsPlayable')], [stats.originalPrompts, t('statsPrompts')], [stats.creators, t('statsCreators')]
-  ];
-  const statRow = h('div', { class: 'hero-stats' }, statItems.map(([n, label]) => h('div', { class: 'hero-stat' }, h('strong', {}, String(n)), h('span', {}, label))));
-
+  const statItems = [ [stats.works, t('statsWorks')], [stats.playable, t('statsPlayable')], [stats.originalPrompts, t('statsPrompts')], [stats.creators, t('statsCreators')] ];
+  const ledger = h('aside', { class: 'hero-ledger', 'aria-label': t('statsWorks') },
+    h('div', { class: 'ledger-head' }, h('span', { class: 'ledger-mark' }, 'MODELATLAS / INDEX'), h('span', {}, 'VOL. 2026')),
+    h('dl', { class: 'ledger-stats' }, statItems.map(([n, label]) => h('div', { class: 'ledger-row' }, h('dt', {}, label), h('dd', {}, String(n).padStart(2, '0'))))),
+    h('p', { class: 'ledger-foot' }, t('heroKicker'))
+  );
   return h('section', { class: 'home-hero' },
-    h('div', { class: 'hero-glow', 'aria-hidden': 'true' }),
     h('div', { class: 'container hero-inner' },
-      h('p', { class: 'eyebrow hero-eyebrow' }, h('span', { class: 'live-dot' }), t('heroKicker')),
-      h('h1', { class: 'hero-title' }, h('span', {}, t('heroTitle1')), h('em', {}, t('heroTitle2'))),
-      h('p', { class: 'hero-lede' }, t('heroLede')),
-      form, quick, statRow
+      h('div', { class: 'hero-grid' },
+        h('div', { class: 'hero-main' },
+          h('h1', { class: 'hero-title' }, h('span', { class: 'hero-title-line' }, t('heroTitle1')), h('em', {}, t('heroTitle2'))),
+          h('p', { class: 'hero-lede' }, t('heroLede')),
+          form, quick
+        ),
+        ledger
+      )
     )
   );
 }

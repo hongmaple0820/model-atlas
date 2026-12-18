@@ -1,42 +1,47 @@
-# Design system / 设计系统
+# Design system / 设计系统 — Edition 3 “Editorial Archive”
 
-Visual language: **gallery × theater (画廊 × 放映厅)** — content-first, dark cinematic surface for experiencing works, warm paper surface for reading and curating. No external fonts, no icon fonts, no heavy gradients except media scrims and the hero accent.
+ModelAtlas is an editorial archive of AI works, not a SaaS dashboard. The visual world is a printed catalogue / screening programme: warm paper (light) or charcoal (dark), ink-first typography, hairline rules, one vermillion accent, archival duotone plates instead of rainbow gradients.
 
-## Themes & tokens
-- Source of truth: `docs/assets/css/tokens.css` (`:root` = light gallery, `:root[data-theme='dark']` = dark theater).
-- Light: paper `#f7f5ef`, surface `#ffffff`, ink `#15171d`, cobalt accent `#2f49e0`, warm highlight `#d9480f`.
-- Dark: base `#0a0b0f`, surface `#14171f`, raised `#1a1e28`, text `#f3f1ea`, periwinkle accent `#aab4ff` (solid `#8b98ff`), warm `#ff8a5b`.
-- Default is `system`; `theme-init.js` (classic script in `<head>`) sets `data-theme` before first paint to avoid flash. Toggle cycles system → light → dark; persisted in `modelatlas.v2.theme`.
-- Tokens: spacing (4→96), radii (6/10/16/24/pill), shadows, font stacks, durations (120/220/380/600ms), easing `cubic-bezier(.2,.8,.2,1)` and bounce `cubic-bezier(.34,1.4,.64,1)`.
+## Direction (decided with `impeccable` + `ui-ux-pro-max` guidance)
+- Swiss/editorial grid, high contrast, generous whitespace; content leads, chrome recedes.
+- No kicker/eyebrow labels above headings (hidden globally), no gradient text, no decorative glass blur, no heavy drop shadows, no emoji icons.
+- Type-as-hero: Playfair Display (serif, Latin display) + system CJK serif fallback (Songti/Noto Serif SC) for headlines; Inter for UI/body; JetBrains Mono for metadata, counters and labels.
+
+## Tokens (`docs/assets/css/tokens.css`)
+| Role | Light (“Reading room”) | Dark (“Night screening”) |
+| --- | --- | --- |
+| background | `#f3efe5` paper (subtle 32px ruled lines) | `#0d0d0f` charcoal |
+| surface | `#fbf8f1` | `#151518` |
+| text / muted | `#141310` / `#6e675a` | `#efeae0` / `#989083` |
+| lines | `#d8d1c1` / `#b9af9b` | `rgba(239,234,224,.12/.26)` |
+| accent (vermillion) | `#b8321c` on-accent `#fff7ee` | `#ff6b4a` / `#ff5b39` on-accent `#1a0b07` |
+| status | ok `#2c6642`, warn `#8a5a00` | ok `#77d09b`, warn `#e7b264` |
+- Radius scale: 2 / 4 / 6 / 10 px (sharp, print-like); pills reserved for tags only via 2px rectangles.
+- Shadows: offset + soft blur only for floating elements (dialogs, hover cards).
 
 ## Typography
-- Sans: system UI stack with PingFang SC / HarmonyOS Sans / Noto Sans CJK / Microsoft YaHei fallbacks. Serif accents (cover glyphs, editorial quotes) use system serif. Mono for IDs, metadata, code.
-- Fluid display sizes via `clamp()`; Chinese line-height ~1.7; headings tight tracking (-.02 to -.055em).
+- Self-hosted Latin subsets in `docs/assets/fonts/` (OFL 1.1, licences in `licenses/`): Inter 400–800, Playfair Display 500–800 + italic, JetBrains Mono 400–600 (total ~153 KB woff2, loaded via `fonts.css`, zero third-party requests).
+- CJK falls back to system serif (Songti/Noto Serif SC/SimSun) for display and PingFang/YaHei for body.
+- Display sizes: hero `clamp(44px, 6.6vw, 92px)` Playfair with tight tracking; page titles `clamp(42px, 5.6vw, 72px)`; section titles 28–44px; work-title 40–78px.
+- Metadata is mono uppercase with wide tracking (`0.08–0.16em`), 8.5–10px.
 
 ## Components
-- **Work card**: 16:10 cover (real image or deterministic gradient placeholder with mode icon + initial), mode/platform chips, evidence badge, author, prompt/source signals, favorite button.
-- **Cover placeholder**: `hsl(var(--h1) 64% 58%) → hsl(var(--h2) 70% 42%)` derived from a hash of the work id; grid texture, large serif initial, mode glyph. Clearly not a screenshot.
-- **Buttons**: primary (solid accent), ghost (outlined surface), sizes sm/md/lg; icon buttons 36px.
-- **Panels**: surface cards with 24px radius (18 on mobile), eyebrow + title + copy.
-- **Command palette**: `<dialog>` with input, grouped results, keyboard navigation, quick links and recent searches.
-- **Theater**: chrome-light full-viewport player with back link, title, open-in-new-tab, fullscreen (hosted/embedded only), sandbox note footer.
-- **Boot overlay**: home first visit only — brand mark pop, wordmark, indeterminate rail, three phase dots driven by real phases (`catalog → index → render`). Dismisses on `atlas:boot-complete` or after 900ms hard cap; click/key skips; `?noboot=1`, `sessionStorage` repeat visits and `prefers-reduced-motion` skip it.
-- **Skeleton screens**: static HTML skeleton shells matching final geometry (zero CLS); replaced when the page module renders. No artificial minimum display time.
-- **Iframe loader**: spinner + title + hint + open-in-new-tab; 12s slow note; iframe `load` fades it out.
-- **Empty / error states**: consistent icon tile + title + copy + action.
+- **Masthead**: solid paper/charcoal header with hairline rule; serif wordmark + mono tagline; mono uppercase nav with 2px vermillion underline for active; search trigger is a bordered mono chip (⌘K).
+- **Brand mark**: ink tile, cream chevron-M, vermillion dot (favicon + runtime SVG share the same geometry).
+- **Hero**: two-column editorial spread — headline (ink + vermillion), lede, search, quick links on the left; an “INDEX / VOL. 2026” ledger with ruled rows and Playfair numerals on the right (`hero-ledger`).
+- **Work card**: flat paper card, 4px radius, no shadow at rest; cover = **archival duotone plate** (10 curated muted pairs) with grid, italic Playfair initial and “No. xxx” catalogue number; small square mode chip; square share/favorite buttons; mono chips; serif title; ruled footer.
+- **Rails**: horizontal tracks with square ink outline arrow buttons; model rail on home uses outlined 2px pills with mono counts.
+- **Works toolbar**: full-width search line + second row of mono-labelled selects; active filters are outlined vermillion chips; no rounded pill filters.
+- **Work detail**: magazine article layout — breadcrumb, badges, huge serif title, ruled meta band, action buttons, experience panel with duotone cover, manuscript-style prompt block on tinted paper, link cards, ruled side ledger panels (creator, evidence, stats, version).
+- **CTA banner**: solid ink block with paper text and inverted buttons.
+- **Footer colophon**: ink top rule, serif wordmark, mono column headings and legal line.
+- **Overlays**: command palette (serif search input), mobile filter sheet, lightbox, toast (mono, 3px radius), theater chrome (square buttons, mono labels).
+- **Mobile dock**: paper surface, mono 8.5px labels, active top rule in vermillion, safe-area padding.
 
-## Motion
-- Reveal: `[data-reveal]` fades/rises 10px when intersecting (IntersectionObserver, staggered 36ms). Only enabled when JS adds `.js-reveal` to `<html>`.
-- Hover lift on cards (`translateY(-4px)` + shadow), cover image scale 1.04, button press scale .98, favorite bounce.
-- Theme switch uses View Transitions API when available.
-- All animations are disabled or neutralised under `prefers-reduced-motion: reduce`; the boot overlay is hidden entirely.
-
-## Responsive
-- Breakpoints: 1080 (compact nav), 900 (single-column detail), 720 (mobile shell), 420 (small phones).
-- ≤720px: bottom dock (发现 / 作品 / 提示词 / 我的盒子 / 搜索), search palette replaces header search, filter selects move into a bottom sheet, detail page shows a fixed bottom action bar (primary experience + favorite) above the dock, inputs use 16px to prevent iOS zoom.
-- Safe-area insets respected for dock and theater footer; `100dvh` for theater; horizontal rails use scroll-snap.
+## Motion & loading
+- Boot overlay: theme-coloured, new monogram, serif wordmark, 1px vermillion rail, phase squares; skippable, ≤900ms, skipped for reduced-motion/return visits/`?noboot=1`.
+- Skeleton shells match final geometry; cover images fade in on load; reveal rises 10px with stagger.
+- Cross-document View Transitions (`@view-transition`) fade between pages; reduced-motion disables all of it.
 
 ## Accessibility
-- Skip link, semantic landmarks/headings, visible `:focus-visible` ring, native `<dialog>` focus handling, `aria-live` for counts/toasts, `aria-pressed` on favorites, iframe `title`, labelled form controls.
-- Contrast: text/accent pairs chosen for AA; placeholder covers use white on saturated gradients.
-- Keyboard: ⌘K / Ctrl+K / `/` open search; arrows + Enter + Esc in palette; native selects and dialogs.
+Contrast AA on paper/charcoal pairs; visible focus rings; native dialog focus handling; aria-live for counts/toasts; iframe titles; keyboard palette; reduced-motion respected everywhere.

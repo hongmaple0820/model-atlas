@@ -26,17 +26,19 @@ export function coverNode(work, opts = {}) {
 }
 
 function coverPlaceholder(work, label) {
-  const hue = hashHue(work.id);
-  const hue2 = (hue + 58) % 360;
+  const PLATES = [ ['#1f2a24', '#3e5c48'], ['#2b211c', '#6b4a36'], ['#241f2e', '#4c3f63'], ['#2a2320', '#8a5a3b'], ['#1d2733', '#37546e'], ['#30201f', '#7a3b33'], ['#232a26', '#556b5e'], ['#2b2620', '#7c6a4c'], ['#1e2436', '#3e4e7a'], ['#33201c', '#7c4a33'] ];
+  const n = hashHue(work.id);
+  const plate = PLATES[n % PLATES.length];
+  const indexNo = String((n % 900) + 100);
   const title = L(work, 'title');
   const glyph = Array.from(title.trim())[0] || 'A';
   const modeIcon = (work.demo && { 'hosted-static': 'play', 'video': 'video', 'external-site': 'arrow-up-right', 'image-gallery': 'image', 'interactive-embed': 'layers' }[work.demo.mode]) || 'sparkles';
-  return h('div', { class: 'work-cover work-cover-ph', style: { '--h1': String(hue), '--h2': String(hue2) }, 'aria-hidden': 'true' },
+  return h('div', { class: 'work-cover work-cover-ph', style: { '--plate-a': plate[0], '--plate-b': plate[1] }, 'aria-hidden': 'true' },
     h('div', { class: 'ph-grid' }),
     h('span', { class: 'ph-glyph' }, glyph),
     h('span', { class: 'ph-mode-icon' }, icon(modeIcon, 86)),
     h('span', { class: 'work-cover-mode' }, icon(modeIcon, 13), label),
-    h('span', { class: 'ph-tag' }, labelOf('CATEGORIES', work.category) || work.category || 'work')
+    h('span', { class: 'ph-index' }, 'No. ' + indexNo)
   );
 }
 

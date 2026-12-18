@@ -89,7 +89,7 @@ for (const work of works) {
     '  <meta charset="utf-8">',
     '  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     '  <meta name="view-transition" content="same-origin">',
-    '  <meta name="theme-color" content="#0b0d12">',
+    '  <meta name="theme-color" content="#0d0d0f">',
     '  <meta name="description" content="' + desc + '">',
     '  <title>' + title + '</title>',
     '  <link rel="canonical" href="' + escAttr(canonical) + '">',
@@ -105,6 +105,7 @@ for (const work of works) {
     '  <link rel="icon" href="../../assets/model-atlas-mark.svg" type="image/svg+xml">',
     '  <link rel="manifest" href="../../manifest.webmanifest">',
     '  <script src="../../assets/js/theme-init.js"></script>',
+    '  <link rel="stylesheet" href="../../assets/fonts/fonts.css">',
     '  <link rel="stylesheet" href="../../assets/css/tokens.css">',
     '  <link rel="stylesheet" href="../../assets/css/atlas.css">',
     '  <script type="application/ld+json">' + jsonLd(work) + '</script>',
@@ -163,7 +164,7 @@ await writeFile(path.join(distDir, 'llms.txt'), llmsLines.join('\n'));
 // ---- manifest ----
 const manifest = {
   name: 'ModelAtlas — AI 作品盒子', short_name: 'ModelAtlas', description: '发现 AI 作品，直接体验，带走原版提示词与来源。',
-  start_url: './', scope: './', display: 'standalone', background_color: '#0a0b0f', theme_color: '#0b0d12', lang: 'zh-CN',
+  start_url: './', scope: './', display: 'standalone', background_color: '#0d0d0f', theme_color: '#0d0d0f', lang: 'zh-CN',
   icons: [{ src: 'assets/model-atlas-mark.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
 };
 await writeFile(path.join(distDir, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
