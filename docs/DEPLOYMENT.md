@@ -78,6 +78,20 @@ Two equivalent ways:
 2. Add repository secrets: `CLOUDFLARE_API_TOKEN` (token with *Cloudflare Pages: Edit* permission) and `CLOUDFLARE_ACCOUNT_ID`.
 3. Push to `main` (or run the workflow manually). It runs validation + unit tests, builds with `SITE_URL=https://atlas.hongmaple.top/`, checks `dist/`, then `wrangler pages deploy dist --project-name=model-atlas --branch=main`. Without the two secrets the deploy step is skipped with a notice (the rest of the checks still run).
 
+**Configure the GitHub Actions secrets automatically (one command)**
+
+1. Create a Cloudflare API token: Cloudflare dashboard → **My Profile → API Tokens → Create Token → Create Custom Token**. Permissions:
+   - `Account` · `Cloudflare Pages` · **Edit**
+   - `Account` · `Account Settings` · **Read**
+   - optional (only if you want the release script to attach the custom domain / DNS automatically): `Zone` · `DNS` · **Edit** and `Zone` · `Zone` · **Read**, Zone resources: `hongmaple.top`
+   Account resources: include your account. Continue → Create token → copy it.
+2. Run `F:\maple\model-atlas\scripts\setup-secrets.cmd` (or `npm run setup:secrets`) and paste the token when prompted (hidden input).
+   - Gets GitHub auth from Git Credential Manager (or `GITHUB_TOKEN` env); requires repo admin.
+   - Verifies the Cloudflare token, detects the account id, seals both values with PyNaCl (GitHub public key) and stores `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` in **Settings → Secrets and variables → Actions**.
+   - Triggers the **Deploy to Cloudflare Pages** workflow.
+   - `node scripts/setup-secrets.mjs --dry-run` checks GitHub API + encryption without uploading anything.
+   Requires Node 22+ and Python with PyNaCl (already present on this machine). Alternatively add the two secrets manually in the GitHub UI.
+
 **B. Cloudflare Git integration (no token)**
 - Connect the repo; Framework preset `None`; Build command `node scripts/build-site.mjs`; Build output directory `dist`; env `NODE_VERSION=22`, `SITE_URL=https://atlas.hongmaple.top/`.
 
