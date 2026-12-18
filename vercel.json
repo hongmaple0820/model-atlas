@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node scripts/build-site.mjs",
+  "outputDirectory": "dist",
+  "framework": null,
+  "cleanUrls": false,
+  "trailingSlash": false
+}

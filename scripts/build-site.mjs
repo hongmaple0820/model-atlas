@@ -7,7 +7,7 @@ import { loadData } from './lib/load-data.mjs';
 const rootDir = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
 const docsDir = path.join(rootDir, 'docs');
 const distDir = path.join(rootDir, 'dist');
-const SITE_URL = (process.env.SITE_URL || 'https://hongmaple0820.github.io/model-atlas/').replace(/\/*$/, '/');
+const SITE_URL = (process.env.SITE_URL || 'https://hongmaple.top/').replace(/\/*$/, '/');
 const siteBase = new URL(SITE_URL).pathname.replace(/\/*$/, '/');
 
 async function walk(dir, base = dir) {
