@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="在隔离沙箱中体验站内静态 AI 作品 Demo，或点击载入视频演示。">
+  <title>放映厅 — ModelAtlas</title>
+  <link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/model-atlas-mark.svg">
+  <!-- atlas:manifest -->
+  <style>html[data-theme='dark']{background:#0a0b0f}html[data-theme='light']{background:#f7f5ef}</style>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <script defer src="data/catalog.js"></script>
+  <script defer src="data/collections.js"></script>
+  <script type="module" src="assets/js/pages/play.js"></script>
+</head>
+<body data-page="play" class="theater-page">
+  <main id="main">
+    <div class="theater-loader" style="position:fixed;inset:0;z-index:1"><span class="spinner" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></span><strong>正在载入作品…</strong></div>
+  </main>
+</body>
+</html>

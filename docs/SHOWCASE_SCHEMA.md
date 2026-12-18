@@ -1,80 +1,115 @@
-# Showcase item schema / 作品条目规范
+# Showcase item schema v2 / 作品数据规范
 
-ModelAtlas is organized around the **work** (作品), not around a model record. A showcase item may have one or more delivery surfaces and multiple provenance links. Model, prompt, workflow and skill records enrich the work; they do not replace it.
+ModelAtlas is organized around the **work (作品)**. A work is one catalog entry that may carry several surfaces: an experience (`demo`), a verbatim original prompt (`originalPrompt`), an editorial/adapted prompt (`prompt` + `variables`), links and source code. Models, workflows and skills support works; they do not replace them.
 
-## Demo delivery modes
+All catalog data lives in `docs/data/catalog.js` as `window.MODELATLAS_CATALOG` (works) and `window.MODELATLAS_AUTHORS` (public profiles). Curated collections live in `docs/data/collections.js` as `window.MODELATLAS_COLLECTIONS`. The website reads these globals; the build and validators load the same files.
 
-Use `entry.demo.mode` to declare how a visitor can experience a work:
-
-- `hosted-static`: a static HTML/CSS/JS demo stored under `docs/demos/<category>/<slug>/`, published with GitHub Pages. Set `hostedPath` and the relative `entryFile` (normally `index.html`).
-- `external-site`: an author-hosted website or independently deployed application. Set `previewUrl` or `externalUrl`.
-- `video`: a video demonstration. Set the canonical video URL and its platform; do not represent it as an interactive demo.
-- `image-gallery`: still images or output galleries; add a cover and asset references in the item folder.
-- `interactive-embed`: an embeddable experience. Only set `embedAllowed: true` after confirming that the destination supports embedding and that the embedding is appropriate. Set `embedUrl`; otherwise show a launch link instead.
-
-Supported platform labels: `custom`, `bilibili`, `douyin`, `x`, `youtube`, `vimeo`, `github`, `other`.
-
-All external URLs must use HTTPS. A link that cannot be embedded must still be useful through a direct external launch. Never proxy, scrape, or bypass platform restrictions.
-
-## Recommended record shape
+## Work record
 
 ```js
 {
-  id: "interactive-city-atlas",
-  type: "demo",
-  category: "3d",
-  title: "Interactive city atlas",
-  titleZh: "交互式城市图鉴",
-  summary: "A concise description of the work.",
-  summaryZh: "作品简介。",
-  status: "community-reported",
-  authorId: "creator-handle",
+  id: 'kebab-case-id',            // stable, immutable once published
+  type: 'work',                   // legacy demo/prompt/workflow types are retired
+  category: 'image',              // image|video|audio|text|code|design|3d|automation|research|multimodal
+  status: 'community-reported',   // verified|community-reported|illustrative|needs-review
+  title: 'English title',
+  titleZh: '中文标题',             // bilingual title + summary are required
+  summary: 'One or two sentences.',
+  summaryZh: '一两句话说明。',
+  tags: ['image', 'prompt'],
+  authorId: 'author-id',          // must exist in MODELATLAS_AUTHORS
   attribution: {
-    workType: "curated",
-    submittedBy: "ModelAtlas contributor",
-    license: "See upstream terms"
+    workType: 'curated',          // original|adapted|curated
+    submittedBy: 'ModelAtlas Editorial Team',
+    license: 'See upstream terms',
+    upstreamSource: 'https://…'   // optional
   },
-  demo: {
-    mode: "external-site",
-    platform: "custom",
-    previewUrl: "https://example.org/demo",
-    coverImage: "https://example.org/cover.webp"
-  },
-  links: {
-    creatorProfile: "https://example.org/creator",
-    creatorWebsite: "https://example.org",
-    website: "https://example.org/project",
-    sourceCode: "https://github.com/example/project",
-    originalPost: "https://example.org/original-post",
-    documentation: "https://example.org/docs",
-    externalDemo: "https://example.org/demo",
-    video: "https://www.youtube.com/watch?v=example"
-  },
-  originalPrompt: {
-    text: "Exact creator-provided prompt, preserved verbatim.",
-    language: "en",
-    attribution: "creator-supplied",
-    sourceUrl: "https://example.org/original-post"
-  }
+  version: '1.0.0',
+  updatedAt: '2026-12-18',
+  changelog: [{ version: '1.0.0', date: '2026-12-18', note: 'Initial entry.' }],
+  relations: [],                  // [{ type: 'related', targetId: 'other-work-id' }]
+  editorialPick: false,           // optional; editorial selection only, never popularity
+  source: 'https://…',            // required canonical source (https)
+  evidence: 'Community reported: …',  // optional plain-language evidence note
+  demo: { … },                    // optional experience surface
+  links: { … },                   // optional provenance links
+  originalPrompt: { … },          // optional verbatim creator prompt
+  prompt: '…', variables: [ … ]   // optional editorial/adapted prompt
 }
 ```
 
-The URLs above are placeholders for schema illustration, not real submissions.
+### demo (experience surface)
 
-## Original prompt policy
+`mode` is one of:
+- `hosted-static` — static files under `docs/demos/<category>/<slug>/`. Requires `hostedPath` (`demos/<category>/<slug>/`) and `entryFile` (default `index.html`). Validator checks the entry file exists and that hosted demos contain no external scripts or insecure `http://` scripts.
+- `external-site` — a creator-hosted site. Requires `previewUrl` or `externalUrl` (https). Always opens in a new tab; never embedded automatically.
+- `video` — a video showcase. Requires a public HTTPS URL (`previewUrl`/`externalUrl`/`videoUrl`/`links.video`). For YouTube / Bilibili / Vimeo the theater shows a click-to-load facade; Douyin and X are external launch cards.
+- `image-gallery` — still images; optional `gallery: [{ src, alt, caption? }]`. Local `src` must live under `assets/` and exist; every image needs `alt`.
+- `interactive-embed` — only when `embedUrl` is on the allowlist (`youtube-nocookie.com`, `player.bilibili.com`, `player.vimeo.com`) and `embedAllowed: true`.
 
-- `originalPrompt.text` must be supplied by the creator or faithfully transcribed from a cited public source.
-- Preserve original language, line breaks, placeholders and wording. Do not silently rewrite, translate or optimize it.
-- `attribution` must be `creator-supplied`, `source-quoted` or `community-submitted`.
-- If only a derivative prompt is available, label it as an adaptation and keep it separate from the original prompt field.
-- If the original prompt is unavailable, omit the field and show that it was not published; never invent one.
+`platform` is one of `custom | bilibili | douyin | x | youtube | vimeo | github | other`. When a platform has known domains, the validator enforces that the experience URL matches the platform domain.
 
-## Attribution and evidence
+`coverImage` is optional: a local file under `assets/covers/` or an https URL. Works without covers get a deterministic typographic gradient placeholder — it is clearly not a screenshot.
 
-Keep creator, submitter, upstream publisher and verifier as distinct roles. A public profile or contact link must be shared with consent. Use `verified` only when reproduction details are present and independently checkable; an external link or creator claim alone is not independent verification.
+### links
+
+Allowed keys: `creatorProfile`, `creatorWebsite`, `website`, `sourceCode`, `originalPost`, `documentation`, `externalDemo`, `video`. All must be https.
+
+### originalPrompt
+
+```js
+originalPrompt: {
+  text: 'Exact creator wording, preserved verbatim.',
+  language: 'en',
+  attribution: 'source-quoted',   // creator-supplied|source-quoted|community-submitted
+  sourceUrl: 'https://…'
+}
+```
+- Preserve language, line breaks, placeholders and wording. Do not translate, rewrite or optimise.
+- If no original prompt is available, omit the field; the UI says it is not recorded and never invents one.
+- Derivative/adapted prompts belong in `prompt` (with `variables`), never in `originalPrompt`.
+
+### prompt + variables (editorial/adapted)
+
+`prompt` is a non-empty string using `{{variable_name}}` placeholders. Every placeholder must be declared in `variables: [{ name, label, placeholder?, required? }]`. The UI renders these separately from the original prompt, labelled as editorial/adapted.
+
+## Authors
+
+`window.MODELATLAS_AUTHORS`: `{ id, name, nameZh?, bio?, bioZh?, website?, github?, contact?, profileUrl? }`. Public contact/profile links are optional and only published with the named person's consent. For curated external works, attribution belongs to the upstream creator; the submitter stays in `attribution.submittedBy`.
+
+## Collections
+
+`window.MODELATLAS_COLLECTIONS`: `{ id, title, titleZh, description, workIds: ['work-id', …] }`. Collection IDs must be unique, `titleZh` is required, and every `workId` must exist. Collections are editorial lists, not popularity rankings.
+
+## Evidence status
+
+- `verified` — reproducible details are present (validator requires a `reproduction` note).
+- `community-reported` — public source, not independently reproduced.
+- `illustrative` — format example / fixture only.
+- `needs-review` — awaiting check.
 
 ## Security and deployment
+- Static demos are untrusted code: keep them in their own directory, run them in a sandboxed iframe, never inject their HTML into the main DOM, and never include secrets or API keys.
+- The GitHub Pages deployment is static hosting: no server execution, uploads, auth or runtime isolation service. A submission form must not claim to publish files until a backend or repository automation exists.
+- Hosted demos should be self-contained (no external scripts), work without same-origin storage, and remain usable on mobile.
 
-Static demos are untrusted third-party code. Host them in their own directory and origin/path boundary, never inject their HTML into the main platform DOM. Prefer opening hosted demos in a separate tab or isolated iframe. For iframe embedding, use a restrictive sandbox and only enable the permissions the demo needs. Do not place secrets or API keys in committed demos. Check relative asset paths, entry-file existence, mobile layout and outbound network dependencies before publishing.
+## Example (placeholder URLs)
 
-The current GitHub Pages deployment is static hosting: no server-side execution, uploads, authentication or runtime isolation service is implied. A submission form or upload workflow must not claim to publish files until a real backend or repository automation is implemented.
+```js
+{
+  id: 'interactive-city-atlas',
+  type: 'work', category: '3d', status: 'community-reported',
+  title: 'Interactive city atlas', titleZh: '交互式城市图鉴',
+  summary: 'A concise description.', summaryZh: '作品简介。',
+  tags: ['3d', 'map'], authorId: 'creator-handle',
+  attribution: { workType: 'curated', submittedBy: 'ModelAtlas contributor', license: 'See upstream terms' },
+  version: '1.0.0', updatedAt: '2026-12-18',
+  changelog: [{ version: '1.0.0', date: '2026-12-18', note: 'Initial entry.' }], relations: [],
+  source: 'https://example.org/project',
+  demo: { mode: 'external-site', platform: 'custom', previewUrl: 'https://example.org/demo' },
+  links: { creatorProfile: 'https://example.org/creator', website: 'https://example.org', sourceCode: 'https://github.com/example/project', originalPost: 'https://example.org/post' },
+  originalPrompt: { text: 'Exact creator prompt.', language: 'en', attribution: 'source-quoted', sourceUrl: 'https://example.org/post' }
+}
+```
+
+Run `npm run validate` after any catalog change.

@@ -1,38 +1,40 @@
 # ModelAtlas Roadmap / 产品路线图
 
-ModelAtlas is a product platform for discovering, evaluating and applying AI models—not a project landing page. This roadmap distinguishes shipped platform surfaces from planned capabilities.
+ModelAtlas is an **AI work box**: discover AI works, play hosted demos or launch the original, take the verbatim original prompt and follow creator/source links. Models, workflows and skills are supporting context. This roadmap replaces the earlier model-first plan.
 
 ## Product principles
-- Goal-first discovery: users start from what they want to do, then explore models, examples, prompts and workflows.
-- Evidence before claims: vendor statements, community reports and independently reproduced tests are separate evidence classes.
-- Provenance by default: every changing fact carries a source and review date; unknown values remain unknown.
-- Human + agent access: the same curated knowledge should become usable through the website, structured exports and eventually MCP/API.
-- Platform over brochure: prioritize search, detail pages, comparison, saved work and contribution loops over project-story sections.
+- Work-first: every surface starts from discover → experience → reuse.
+- Provenance by default: creator, submitter, upstream source and verifier stay distinct; evidence labels are honest.
+- Original prompts verbatim; adaptations labelled separately.
+- Static-first and zero-dependency: no backend, no API keys, no framework build chain.
+- Honest metrics only: no fabricated plays, ratings, counters or benchmarks.
 
 ## Shipped
-- [DONE] Bilingual discovery homepage with goal-oriented entry points, global catalog search, demos, prompt remix, workflow and agent entry surfaces.
-- [DONE] Provider directory with official model-catalog/documentation links and dated source review metadata.
-- [DONE] Catalog creator attribution, version changelogs and typed provenance relations.
-- [DONE] Automated JavaScript syntax and catalog metadata validation.
-- [DONE] GitHub Pages deployment.
-
-## In progress
-- [WIP] Reposition the product UI from open-source project website to a daily-use discovery platform.
-- [WIP] Expand the provider index into a normalized model registry with exact model IDs, versions, modalities, access conditions, licenses and official sources.
+- [DONE] Work-first repositioning: README, docs, navigation and home page; model index demoted to supporting pages.
+- [DONE] Unified `type: 'work'` catalog schema v2 with validation (https-only, platform/domain match, embed allowlist, hosted entry existence, bilingual fields, prompt variables).
+- [DONE] Design system: light gallery / dark theater themes, tokens, system typography, inline SVG icons.
+- [DONE] Pages: home, works library (facets + URL state), prompts library, creators, author, work detail, theater player, my box, submission wizard, 404, model index (list/detail/providers).
+- [DONE] Interactions: command palette (⌘K), favorites + recent + shareable list + export, copy original prompt / citation, local adapted-prompt remix, gallery lightbox, theme cycle, language switch.
+- [DONE] Loading & motion: first-visit boot overlay (skippable, ≤900ms, reduced-motion aware), skeleton shells, iframe loader with slow/failure fallback, reveal motion.
+- [DONE] Zero-dependency static generator: per-work shells with OG/JSON-LD/canonical, sitemap, robots, JSON Feed, RSS, llms.txt, manifest, versioned service worker.
+- [DONE] Tests + CI: node:test unit tests, validators, build and dist link checker; Pages workflow builds and uploads `dist/`.
+- [DONE] Seed catalog: 32 works across official showcases, original CC0 prompts, adapted prompt templates and one clearly labelled illustrative hosted demo.
 
 ## Next
-- [PLAN] Model detail pages with provider, exact model/version, modalities, access route, license, official claims, review dates and evidence records.
-- [PLAN] Faceted discovery by modality, capability, access type, provider, license and evidence quality.
-- [PLAN] Compare up to three models with explicit source coverage and no unsupported composite scores.
-- [PLAN] Link models to reproducible demos, prompts, workflows and creator profiles.
-- [PLAN] Submission/review pipeline with source validation, duplicate detection and moderation states.
-- [PLAN] Machine-readable JSON export and generated llms.txt.
-- [PLAN] MCP tools for search_models, get_model, compare_models, search_examples and get_workflow; do not advertise MCP as available until implemented and tested.
+- [PLAN] Grow real hosted-static demos (with permission or open licences) and real verbatim original prompts from creators.
+- [PLAN] Per-work OG images for works with local cover art.
+- [PLAN] PNG app icons (192/512) alongside the SVG manifest icon.
+- [PLAN] Search index optimisation if the catalog grows beyond ~2000 works (worker / precomputed index).
+- [PLAN] Richer collections curation (editorial pages for themed trails).
 
-## Later
-- [PLAN] User accounts, favorites, collections and personal workspaces (requires backend/auth design).
-- [PLAN] Community notes and ratings with spam controls, provenance and moderation.
-- [PLAN] Version-aware evaluation runs with reproducible environments and comparable test protocols.
-- [PLAN] API keys, usage limits and service operations only after a sustainable hosting and abuse-prevention design.
+## Later (only with real demand)
+- [PLAN] Accounts and cross-device sync for favorites (requires backend/auth design).
+- [PLAN] Community notes/moderation with provenance and spam controls.
+- [PLAN] Optional MCP/API layer over the same static data; advertise only after it is implemented and tested.
 
-Last updated: 2026-12-17.
+## Non-goals
+- No invented popularity metrics, ratings, benchmarks or AI outputs.
+- No scraping or re-hosting of platform videos without rights.
+- No accounts, comments or API keys in the current static product.
+
+Last updated: 2026-12-18.

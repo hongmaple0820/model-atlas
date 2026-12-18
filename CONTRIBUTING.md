@@ -1,64 +1,46 @@
 # Contributing to ModelAtlas / 贡献指南
 
-[简体中文](#简体中文) · [English](#english)
+Thanks for helping the AI work box grow. Contributions are **works** (with optional hosted demo, external links, original prompt, creator links) plus fixes to the site, docs and tests.
 
-## 简体中文
+## Ground rules
+- Share reproducible, honestly labelled material; never fabricate outputs, counters, ratings or benchmarks.
+- Credit creators; keep creator, submitter, upstream source and verifier distinct. Public contact links only with consent.
+- Only submit content you have the right to share. No API keys, private data, private prompts or unlicensed assets.
+- Everything must be static: no backend, no build dependencies, no framework.
 
-欢迎贡献模型案例、提示词、工作流、Agent Skills、修复和网站改进。
+## Add a work
+1. Fork and branch from `main`.
+2. For a hosted static demo, scaffold it:
+   ```bash
+   node scripts/new-work.mjs --id=my-work --category=image --title="My work"
+   ```
+   This creates `docs/demos/<category>/<slug>/index.html` and prints a catalog draft. Keep the demo self-contained (no external scripts, no storage assumptions, sandbox-safe) — see [docs/demos/README.md](docs/demos/README.md).
+3. Add the work record to `window.MODELATLAS_CATALOG` in `docs/data/catalog.js` (and the author to `MODELATLAS_AUTHORS` if new). The full field reference is [docs/SHOWCASE_SCHEMA.md](docs/SHOWCASE_SCHEMA.md).
+   - Required: `id`, `type: 'work'`, `category`, `status`, bilingual `title`/`titleZh`/`summary`/`summaryZh`, `tags`, `authorId`, `attribution`, `version`, `updatedAt`, `changelog`, `relations`, `source`.
+   - Experience: `demo.mode` (`hosted-static` / `external-site` / `video` / `image-gallery` / `interactive-embed`) + matching URLs. https only; platform must match the URL domain.
+   - Prompt: put verbatim creator wording in `originalPrompt` (never rewrite or translate); put editorial/adapted prompts in `prompt` + `variables`.
+4. Optional: add the work id to a curated list in `docs/data/collections.js`.
+5. Run `npm run check` (validators + unit tests + build + dist link check).
+6. Open a PR describing sources, licence, what you verified and any limitations.
 
-### 贡献原则
-- 分享可复现经验，不夸大效果，不伪造测试。
-- 标注模型、版本、参数、日期、输入、输出来源和限制。
-- 确认你有权分享所提交的文本、图片、数据和结果。
-- 不提交 API Key、账号信息、私人对话或未经授权的素材。
-- 新内容优先使用仓库模板，并通过内容校验。
+## Evidence labels
+- `verified` — reproducible details present (validator requires a `reproduction` note).
+- `community-reported` — public source, not independently reproduced.
+- `illustrative` — format example/fixture only.
+- `needs-review` — awaiting check.
 
-### 内容入口
-- 模型案例：`catalog/demos/<category>/<slug>/`
-- 提示词：`catalog/prompts/<category>/<slug>/`
-- 工作流：`catalog/workflows/<category>/<slug>/`
-- Agent Skill：`skills/<skill-name>/SKILL.md`
+## Website changes
+- Keep catalog data in `docs/data/catalog.js`; do not duplicate item metadata in HTML.
+- Build DOM with `h()` / text nodes; never inject untrusted content via `innerHTML`.
+- Search, filters, favorites and copy actions must work locally with no credentials and be keyboard accessible.
+- Keep Chinese and English copy aligned (`docs/assets/js/core/i18n.js`; the i18n test enforces key parity).
+- Run `npm run check`. For visual changes, include before/after screenshots at desktop and mobile widths.
 
-### 作者署名与内容来源
-- 原作者与提交者必须分开记录；共同作者、整理者、验证者和上游来源按实际角色标注。
-- 作者主页、GitHub、公开联系入口均为选填；仅在本人明确同意公开时展示，禁止推断或公开私人邮箱、电话及账号信息。
-- 明确标注原创、改编或整理，并填写内容许可证；改编内容同时保留原作者署名。
+## 简体中文要点
+- 数据唯一事实源是 `docs/data/catalog.js`；条目类型统一为 `type: 'work'`，字段规范见 `docs/SHOWCASE_SCHEMA.md`。
+- 站内 Demo 放在 `docs/demos/<分类>/<slug>/`，可用 `node scripts/new-work.mjs` 生成脚手架；必须自包含、无外部脚本、可在沙箱中运行。
+- 原版提示词逐字保留；改编提示词放 `prompt` + `variables`，单独标注。
+- 提交前运行 `npm run check`（校验、测试、构建、链接检查）；不要提交密钥或未授权素材。
 
-### 提交流程
-1. Fork 仓库并创建分支。
-2. 复制对应模板，填写完整元数据。
-3. 将预览图放入该条目的 `assets/`，注明来源和授权。
-4. 本地检查链接、文件名、元数据与内容。
-5. 提交 PR，说明验证环境、复现步骤和已知限制。
-
-### 证据状态
-- `verified`：维护者或贡献者按文档步骤实际运行并记录环境。
-- `community-reported`：来自社区反馈，尚未由维护者独立复核。
-- `illustrative`：示意内容，不代表真实模型运行结果。
-- `needs-review`：信息不完整或等待复核。
-
-### 命名规范
-使用小写 kebab-case；目录名应短、稳定、可读。不要用模型临时版本号作为唯一目录标识。
-
-## English
-
-Contributions of reproducible demos, prompts, workflows, agent skills, fixes, and website improvements are welcome.
-
-### Principles
-- Share reproducible work; do not exaggerate or fabricate results.
-- Record model/provider/version, settings, date, inputs, output provenance, and limitations.
-- Only submit content and assets you have the right to share.
-- Never commit API keys, account data, private conversations, or unauthorized assets.
-- Use the templates and pass the content checks.
-
-### Locations
-- Demos: `catalog/demos/<category>/<slug>/`
-- Prompts: `catalog/prompts/<category>/<slug>/`
-- Workflows: `catalog/workflows/<category>/<slug>/`
-- Agent skills: `skills/<skill-name>/SKILL.md`
-
-### Creator attribution
-Credit original creators separately from submitters. Identify co-authors, curators, verifiers, and upstream sources by role. Public profile/contact links are optional and require explicit consent. Never infer or expose private contact details. Declare original/adapted/curated status and the content license.
-
-### Pull request checklist
-Describe what is added, how it was tested, exact reproduction steps, asset attribution/license, and known limitations. Use lowercase kebab-case names and keep metadata complete.
+## Commit style
+Use Conventional Commits, e.g. `feat(works): add gradient lab demo`, `fix(site): correct mobile dock spacing`, `docs: update work schema`.

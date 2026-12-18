@@ -12,7 +12,7 @@ Use this skill when creating, reviewing, improving, or submitting an AI model de
 Do not use this skill to publish private data, unlicensed assets, secrets, fabricated model results, or claims that cannot be verified.
 
 ## Required inputs
-- Content type: demo, prompt, workflow, or skill
+- Content type: work (a single work may carry a demo, original prompt, adapted prompt, workflow notes or links)
 - Title and intended audience
 - Source material and ownership/license
 - Model/provider/version and test date, if a real run exists

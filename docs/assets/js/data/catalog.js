@@ -1,0 +1,33 @@
+import { normalizeCatalog } from './catalog-core.js';
+
+let cached = null;
+
+export async function waitForData() {
+  if (Array.isArray(window.MODELATLAS_CATALOG)) return;
+  await new Promise(resolve => {
+    if (document.readyState !== 'loading') { setTimeout(resolve, 0); return; }
+    document.addEventListener('DOMContentLoaded', resolve, { once: true });
+  });
+}
+
+export function getCatalog() {
+  if (cached) return cached;
+  const works = window.MODELATLAS_CATALOG || [];
+  const authors = window.MODELATLAS_AUTHORS || [];
+  const collections = window.MODELATLAS_COLLECTIONS || [];
+  cached = normalizeCatalog(works, authors, collections);
+  return cached;
+}
+
+export function getWork(id) {
+  if (!id) return null;
+  return getCatalog().works.find(w => w.id === id) || null;
+}
+
+export function getAuthor(id) {
+  if (!id) return null;
+  return getCatalog().authors.find(a => a.id === id) || null;
+}
+
+export function getModels() { return Array.isArray(window.MODELATLAS_MODELS) ? window.MODELATLAS_MODELS : []; }
+export function getProviders() { return Array.isArray(window.MODELATLAS_PROVIDERS) ? window.MODELATLAS_PROVIDERS : []; }

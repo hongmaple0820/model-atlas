@@ -2,82 +2,45 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101916">
-  <meta name="description" content="ModelAtlas — AI 模型、实测案例、提示词与工作流的发现和使用平台。">
-  <title>ModelAtlas — Discover, Compare & Create with AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="ModelAtlas 是一个 AI 作品盒子：站内可玩的静态 Demo、作者部署的网站、B站 / 抖音 / X / YouTube 演示案例，以及作者、源码与原版提示词。">
+  <title>ModelAtlas — AI 作品盒子 · 发现 AI 作品，直接体验，带走原版提示词</title>
   <link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
+  <link rel="apple-touch-icon" href="assets/model-atlas-mark.svg">
+  <!-- atlas:manifest -->
+  <style>html[data-theme='dark']{background:#0a0b0f}html[data-theme='light']{background:#f7f5ef}</style>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/atlas.css">
   <script defer src="data/catalog.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="data/collections.js"></script>
+  <script type="module" src="assets/js/pages/home.js"></script>
 </head>
-<body class="platform-home">
-  <header class="platform-topbar">
-    <a class="brand" href="index.html" aria-label="ModelAtlas 首页"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a>
-    <nav aria-label="主导航">
-      <a class="nav-active" href="#discover" data-i18n="navDiscover">发现</a>
-      <a href="#demos" data-i18n="navDemos">作品</a>
-      <a href="#prompts" data-i18n="navPrompts">提示词</a>
-      <a href="#workflows" data-i18n="navWorkflows">工作流</a>
-      <a href="model-database.html" data-i18n="navModels">模型</a>
-      <a href="#agents" data-i18n="navAgents">Agent</a>
-    </nav>
-    <div class="topbar-actions">
-      <a class="submit-link" href="https://github.com/hongmaple0820/model-atlas/issues/new/choose" target="_blank" rel="noreferrer" data-i18n="submit">提交内容 ↗</a>
-      <button id="langToggle" class="lang" type="button" aria-label="Switch language">EN</button>
+<body data-page="home">
+  <div id="atlasBoot" class="boot" role="status" aria-label="正在打开作品盒子">
+    <div class="boot-inner">
+      <svg class="boot-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="bootGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d7cff"/><stop offset="1" stop-color="#ff8a5b"/></linearGradient></defs>
+        <rect width="32" height="32" rx="9" fill="url(#bootGrad)"/>
+        <path d="M7 22L13 8l3.2 6.6L19 9l6 13" fill="none" stroke="#0b0d12" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M11 22h10" fill="none" stroke="#0b0d12" stroke-width="2.3" stroke-linecap="round" stroke-opacity="0.55"/>
+      </svg>
+      <p class="boot-title">ModelAtlas</p>
+      <p class="boot-sub">作品盒子 · AI WORK BOX</p>
+      <div class="boot-rail"><span></span></div>
+      <div class="boot-steps" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
-  </header>
-  <main id="discover">
-    <section class="platform-hero">
-      <div class="platform-hero-inner">
-        <div class="platform-eyebrow"><span class="live-dot"></span><span data-i18n="eyebrow">AI SHOWCASE & REUSE PLATFORM</span><span class="eyebrow-divider">/</span><span data-i18n="eyebrowSub">发现 · 验证 · 创造</span></div>
-        <h1 data-i18n="heroTitle">发现值得体验的 AI 作品。<br><em>看见灵感，也带走方法。</em></h1>
-        <p class="platform-lede" data-i18n="heroCopy">直接体验 AI Demo，观看创作案例，查看作者原版提示词、项目官网与源码。</p>
-        <form class="platform-search" id="globalSearchForm" role="search">
-          <span class="search-symbol">⌕</span>
-          <input id="searchInput" type="search" placeholder="搜索作品、Demo、作者、提示词、项目…" aria-label="搜索 ModelAtlas">
-          <button type="submit" data-i18n="searchButton">搜索</button>
-        </form>
-        <div class="search-hints"><span data-i18n="popularSearches">热门方向</span><button type="button" data-query="image">图像生成</button><button type="button" data-query="video">视频生成</button><button type="button" data-query="coding">代码与 Agent</button><button type="button" data-query="reasoning">推理</button></div>
+  </div>
+  <main id="main">
+    <div class="container skeleton-page" aria-hidden="true">
+      <div class="skeleton-hero"><div class="sk sk-line sk-w30"></div><div class="sk sk-title"></div><div class="sk sk-line sk-w60"></div></div>
+      <div class="work-grid">
+        <div class="work-card sk-card"><div class="sk sk-cover"></div><div class="work-card-body"><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-w80"></div><div class="sk sk-line sk-w60"></div></div></div>
+        <div class="work-card sk-card"><div class="sk sk-cover"></div><div class="work-card-body"><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-w80"></div><div class="sk sk-line sk-w60"></div></div></div>
+        <div class="work-card sk-card"><div class="sk sk-cover"></div><div class="work-card-body"><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-w80"></div><div class="sk sk-line sk-w60"></div></div></div>
       </div>
-      <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-      <div class="hero-side-note"><span>01</span><span>MODEL<br>INTELLIGENCE</span></div>
-    </section>
-
-    <section class="intent-section platform-container">
-      <div class="platform-section-heading"><div><span class="section-index">01 / START HERE</span><h2 data-i18n="intentTitle">从作品开始，找到你想创造的东西。</h2></div><p data-i18n="intentCopy">先看真实作品，再决定使用什么模型和工具。</p></div>
-      <div class="intent-grid">
-        <a class="intent-card intent-image" href="model-database.html?modality=image"><span class="intent-icon">✳</span><strong data-i18n="intentImage">图像与视觉作品</strong><span data-i18n="intentImageSub">作品 · 原版提示词 · 作者</span><b>↗</b></a>
-        <a class="intent-card intent-video" href="model-database.html?modality=video"><span class="intent-icon">▣</span><strong data-i18n="intentVideo">视频与动态创作</strong><span data-i18n="intentVideoSub">演示 · 原始发布 · 创作者</span><b>↗</b></a>
-        <a class="intent-card intent-code" href="#agents"><span class="intent-icon">⌘</span><strong data-i18n="intentCode">网页与交互 Demo</strong><span data-i18n="intentCodeSub">在线体验 · 源码 · 部署</span><b>↗</b></a>
-        <a class="intent-card intent-research" href="model-database.html?capability=advanced-reasoning"><span class="intent-icon">◈</span><strong data-i18n="intentResearch">Agent 与自动化应用</strong><span data-i18n="intentResearchSub">真实案例 · 工作流 · 工具</span><b>↗</b></a>
-      </div>
-    </section>
-
-    <section class="platform-container catalog-section platform-catalog" id="demos">
-      <div class="platform-section-heading"><div><span class="section-index">03 / REAL-WORLD EXAMPLES</span><h2 data-i18n="demosTitle">发现 AI 作品与 Demo</h2><p data-i18n="demosCopy">站内运行、外部网站、B站、抖音、X、YouTube 等演示入口，以及作者、原版提示词和源码。</p></div><span class="platform-count" id="demoCount">0</span></div>
-      <div class="toolbar platform-toolbar"><div class="filters" id="typeFilters"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="image">图像</button><button class="filter" data-filter="video">视频</button><button class="filter" data-filter="text">文本</button><button class="filter" data-filter="code">代码</button></div></div>
-      <div class="cards" id="demoGrid"></div>
-    </section>
-
-    <section class="platform-container catalog-section" id="prompts">
-      <div class="platform-section-heading"><div><span class="section-index">04 / PROMPT LIBRARY</span><h2 data-i18n="promptsTitle">原版提示词与 Remix</h2><p data-i18n="promptsCopy">优先保留作者原文与出处；在明确标注的基础上复制、填写变量和二次改编。</p></div><span class="platform-count" id="promptCount">0</span></div>
-      <div class="cards" id="promptGrid"></div>
-    </section>
-
-    <section class="platform-container model-entry">
-      <div class="platform-section-heading"><div><span class="section-index">02 / MODEL LANDSCAPE</span><h2 data-i18n="modelTitle">模型图鉴</h2></div><a class="platform-text-link" href="model-database.html" data-i18n="allModels">探索模型与厂商目录 ↗</a></div>
-      <div class="model-entry-panel"><div><span class="panel-label">MODEL INDEX</span><h3 data-i18n="modelPanelTitle">不只知道模型名字，<br>还要知道它适合什么。</h3><p data-i18n="modelPanelCopy">按提供方、模态、访问方式和证据状态探索模型。模型详情将标明官方来源与最近复核时间。</p><a href="model-database.html" class="panel-cta" data-i18n="exploreDirectory">进入模型目录 <span>→</span></a></div><div class="model-constellation" aria-hidden="true"><span class="constellation-core">MA</span><i class="node node-a">LLM</i><i class="node node-b">IMG</i><i class="node node-c">VID</i><i class="node node-d">AUDIO</i><i class="node node-e">CODE</i><div class="constellation-ring ring-a"></div><div class="constellation-ring ring-b"></div></div></div>
-    </section>
-
-    <section class="workflow-feature" id="workflows"><div class="platform-container workflow-inner"><div><span class="section-index">05 / WORKFLOW STUDIO</span><h2 data-i18n="workflowTitle">把一次成功，<br><em>变成可复用的流程。</em></h2><p data-i18n="workflowCopy">从模型选择、提示词、工具调用到质量检查，沉淀真正可执行的 AI 工作流。</p><a href="https://github.com/hongmaple0820/model-atlas/tree/main/catalog/workflows" class="panel-cta" data-i18n="browseWorkflows">浏览工作流 <span>→</span></a></div><div class="workflow-steps"><div><i>01</i><span>INPUT</span><b data-i18n="stepInput">明确目标与约束</b></div><div><i>02</i><span>MODEL</span><b data-i18n="stepModel">选择模型与工具</b></div><div><i>03</i><span>EXECUTE</span><b data-i18n="stepExecute">执行与迭代</b></div><div><i>04</i><span>VERIFY</span><b data-i18n="stepVerify">验证并沉淀结果</b></div></div></div></section>
-
-    <section class="platform-container agent-section" id="agents"><div class="platform-section-heading"><div><span class="section-index">06 / AGENT CONNECT</span><h2 data-i18n="agentTitle">让 Agent 也能使用 ModelAtlas</h2><p data-i18n="agentCopy">面向 Claude Code、Codex、Cursor 等工具，逐步开放结构化数据与可调用接口。</p></div><span class="agent-badge">HUMAN + AGENT</span></div><div class="agent-connect-grid"><article><span class="connect-icon">MCP</span><h3 data-i18n="mcpTitle">MCP 服务</h3><p data-i18n="mcpCopy">让 Agent 搜索模型、查询案例、获取提示词与工作流。</p><span class="connect-state" data-i18n="planned">规划中 · 未开放</span></article><article><span class="connect-icon">{ }</span><h3 data-i18n="apiTitle">开放数据与 API</h3><p data-i18n="apiCopy">稳定的数据结构、来源字段与机器可读导出。</p><span class="connect-state" data-i18n="available">静态目录可浏览</span></article><article><span class="connect-icon">↗</span><h3 data-i18n="skillTitle">Agent Skills</h3><p data-i18n="skillCopy">把 ModelAtlas 的策展规范和工作流带入你的 Agent。</p><a href="https://github.com/hongmaple0820/model-atlas/tree/main/skills" data-i18n="viewSkills">查看 Skills ↗</a></article></div></section>
-
-    <section class="platform-container community-strip"><div><span class="section-index">07 / COMMUNITY</span><h2 data-i18n="communityTitle">把你的 AI 作品带到 ModelAtlas。</h2><p data-i18n="communityCopy">提交可体验 Demo、外部演示、原版提示词、作者主页、官网与源码。我们保留原始出处和内容归属。</p></div><a class="button primary" href="https://github.com/hongmaple0820/model-atlas/issues/new/choose" target="_blank" rel="noreferrer" data-i18n="submitDiscovery">提交你的发现 ↗</a></section>
+    </div>
   </main>
-  <footer class="platform-footer"><div class="platform-container footer-inner"><a class="brand" href="index.html"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a><p data-i18n="footerLine">发现 AI 作品、体验 Demo、复用提示词并追溯创作来源。</p><div><a href="model-database.html">Models</a><a href="https://github.com/hongmaple0820/model-atlas">GitHub ↗</a></div><small>© 2026 ModelAtlas · Evidence first. No invented benchmarks.</small></div></footer>
-
-  <dialog id="remixDialog" class="remix"><form method="dialog"><button class="close" aria-label="Close">×</button></form><p class="kicker">PROMPT REMIX</p><h2 id="remixTitle">Customize prompt</h2><div id="variableFields"></div><label class="field-label" for="promptOutput">Prompt preview</label><textarea id="promptOutput" rows="10"></textarea><div class="dialog-actions"><button class="button secondary" id="copyPrompt" type="button">Copy prompt</button><button class="button primary" id="openRawPrompt" type="button">Open source ↗</button></div><p class="fineprint" data-i18n="remixNote">提示词改写在本地完成。实际生成由你选择的模型完成，本网站不要求 API Key。</p></dialog>
 </body>
 </html>

@@ -1,0 +1,127 @@
+import { h, icon, $ } from '../core/dom.js';
+import { t, L, tx } from '../core/i18n.js';
+import { url, workUrl } from '../core/base.js';
+import { mountShell } from '../core/shell.js';
+import { getCatalog, waitForData } from '../data/catalog.js';
+import { workStats } from '../data/catalog-core.js';
+import { workCard, workGrid, sectionHead, rail, creatorChip, emptyState } from '../components/cards.js';
+import { revealAll, animateCount } from '../core/motion.js';
+import { initBoot, bootPhase } from '../features/boot.js';
+import { getRecent } from '../features/favorites.js';
+
+function heroSection(catalog) {
+  const stats = workStats(catalog.works);
+  const searchInput = h('input', { id: 'homeSearch', type: 'search', placeholder: t('searchPlaceholder'), 'aria-label': t('search'), autocomplete: 'off' });
+  const form = h('form', { class: 'hero-search', role: 'search' },
+    icon('search', 20), searchInput,
+    h('button', { class: 'btn btn-primary', type: 'submit' }, t('searchButton'))
+  );
+  form.addEventListener('submit', e => { e.preventDefault(); const q = searchInput.value.trim(); location.href = url('works.html' + (q ? '?q=' + encodeURIComponent(q) : '')); });
+
+  const quick = h('div', { class: 'hero-quick', 'aria-label': t('quickLabel') },
+    h('span', { class: 'hero-quick-label' }, t('quickLabel')),
+    h('a', { class: 'pill', href: url('works.html?mode=hosted-static') }, icon('play', 14), t('quickPlayable')),
+    h('a', { class: 'pill', href: url('works.html?mode=video') }, icon('video', 14), t('quickVideos')),
+    h('a', { class: 'pill', href: url('works.html?prompt=original') }, icon('quote', 14), t('quickPrompts')),
+    h('a', { class: 'pill', href: url('works.html?source=yes') }, icon('code', 14), t('quickSources')),
+    h('button', { class: 'pill pill-action', type: 'button', onclick: goRandom }, icon('shuffle', 14), t('quickRandom'))
+  );
+
+  const statItems = [
+    [stats.works, t('statsWorks')], [stats.playable, t('statsPlayable')], [stats.originalPrompts, t('statsPrompts')], [stats.creators, t('statsCreators')]
+  ];
+  const statRow = h('div', { class: 'hero-stats' }, statItems.map(([n, label]) => h('div', { class: 'hero-stat' }, h('strong', {}, String(n)), h('span', {}, label))));
+
+  return h('section', { class: 'home-hero' },
+    h('div', { class: 'hero-glow', 'aria-hidden': 'true' }),
+    h('div', { class: 'container hero-inner' },
+      h('p', { class: 'eyebrow hero-eyebrow' }, h('span', { class: 'live-dot' }), t('heroKicker')),
+      h('h1', { class: 'hero-title' }, h('span', {}, t('heroTitle1')), h('em', {}, t('heroTitle2'))),
+      h('p', { class: 'hero-lede' }, t('heroLede')),
+      form, quick, statRow
+    )
+  );
+}
+
+function goRandom() {
+  const catalog = getCatalog();
+  if (!catalog.works.length) return;
+  const pick = catalog.works[Math.floor(Math.random() * catalog.works.length)];
+  location.href = workUrl(pick.id);
+}
+
+function railSection({ eyebrow, title, copy, works, action }) {
+  if (!works || !works.length) return null;
+  return h('section', { class: 'home-section container' },
+    sectionHead({ eyebrow, title, copy, action }),
+    rail(works)
+  );
+}
+
+async function main() {
+  mountShell({ page: 'home' });
+  const boot = initBoot();
+  bootPhase(1);
+  await waitForData();
+  bootPhase(2);
+  const catalog = getCatalog();
+  const main = document.getElementById('main');
+  const works = catalog.works;
+  const recent = getRecent();
+
+  const editorial = works.filter(w => w.editorialPick).slice(0, 6);
+  const fallbackPicks = editorial.length ? editorial : works.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 6);
+  const playable = works.filter(w => w.demo && w.demo.mode === 'hosted-static');
+  const videos = works.filter(w => w.demo && (w.demo.mode === 'video' || w.demo.mode === 'image-gallery'));
+  const promptWorks = works.filter(w => w.hasAnyPrompt).slice(0, 8);
+  const authorsWithWorks = catalog.authors.map(a => ({ author: a, count: works.filter(w => w.authorId === a.id).length })).filter(x => x.count > 0);
+
+  const nodes = [];
+  nodes.push(heroSection(catalog));
+
+  if (!works.length) {
+    nodes.push(h('section', { class: 'container home-section' }, emptyState({ title: t('emptyTitle'), body: t('emptyBody'), action: h('a', { class: 'btn btn-primary', href: url('submit.html') }, t('emptyAction')) })));
+  }
+
+  if (fallbackPicks.length) {
+    nodes.push(h('section', { class: 'home-section container' },
+      sectionHead({ eyebrow: t('editorialEyebrow'), title: t('editorialTitle'), copy: t('editorialCopy'), action: h('a', { class: 'text-link', href: url('works.html') }, t('viewAll'), icon('arrow-right', 15)) }),
+      workGrid(fallbackPicks, { eager: true })
+    ));
+  }
+
+  for (const collection of catalog.collections) {
+    const colWorks = collection.workIds.map(id => works.find(w => w.id === id)).filter(Boolean);
+    nodes.push(railSection({ eyebrow: tx('编辑合集', 'CURATED COLLECTION'), title: L(collection, 'title'), copy: L(collection, 'description'), works: colWorks }));
+  }
+
+  nodes.push(railSection({ eyebrow: t('playableEyebrow'), title: t('playableTitle'), copy: t('playableCopy'), works: playable, action: h('a', { class: 'text-link', href: url('works.html?mode=hosted-static') }, t('viewAll'), icon('arrow-right', 15)) }));
+  nodes.push(railSection({ eyebrow: t('videosEyebrow'), title: t('videosTitle'), copy: t('videosCopy'), works: videos, action: h('a', { class: 'text-link', href: url('works.html?mode=video') }, t('viewAll'), icon('arrow-right', 15)) }));
+  nodes.push(railSection({ eyebrow: t('promptsEyebrow'), title: t('promptsTitle'), copy: t('promptsCopy'), works: promptWorks, action: h('a', { class: 'text-link', href: url('prompts.html') }, t('viewAll'), icon('arrow-right', 15)) }));
+
+  if (recent.length) {
+    const recentWorks = recent.map(r => works.find(w => w.id === r.id)).filter(Boolean).slice(0, 6);
+    if (recentWorks.length) nodes.push(railSection({ eyebrow: t('box'), title: t('boxRecent'), works: recentWorks }));
+  }
+
+  if (authorsWithWorks.length) {
+    nodes.push(h('section', { class: 'home-section container' },
+      sectionHead({ eyebrow: t('creatorsEyebrow'), title: t('creatorsTitle'), action: h('a', { class: 'text-link', href: url('creators.html') }, t('viewAll'), icon('arrow-right', 15)) }),
+      h('div', { class: 'creator-rail' }, authorsWithWorks.slice(0, 8).map(x => creatorChip(x.author, x.count)))
+    ));
+  }
+
+  nodes.push(h('section', { class: 'container home-section' },
+    h('div', { class: 'cta-banner', 'data-reveal': '' },
+      h('div', null, h('p', { class: 'eyebrow' }, t('submitEyebrow')), h('h2', {}, t('submitTitle')), h('p', {}, t('submitCopy'))),
+      h('div', { class: 'cta-actions' }, h('a', { class: 'btn btn-primary btn-lg', href: url('submit.html') }, t('submitCta'), icon('arrow-right', 17)), h('a', { class: 'btn btn-ghost btn-lg', href: 'https://github.com/hongmaple0820/model-atlas', target: '_blank', rel: 'noopener noreferrer' }, icon('github', 17), t('github')))
+    )
+  ));
+
+  main.replaceChildren(...nodes);
+  revealAll(main);
+  bootPhase(3);
+  requestAnimationFrame(() => boot.finish());
+}
+
+main().catch(error => { console.error(error); const main = document.getElementById('main'); if (main) main.replaceChildren(h('div', { class: 'container page-error' }, h('h1', {}, t('errorTitle')), h('p', {}, t('errorBody')), h('button', { class: 'btn btn-primary', onclick: () => location.reload() }, t('retry')))); });

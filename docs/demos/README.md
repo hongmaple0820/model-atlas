@@ -1,47 +1,36 @@
-# Hosted demos / 内部托管 Demo
+# Hosted demos / 站内托管 Demo
 
-This directory is reserved for static, browser-runnable showcase projects.
-
-## Directory convention
-
-Place each demo in its own category and slug directory:
+This directory holds self-contained static demos served with the site. Each demo lives in its own directory:
 
 ```text
-docs/demos/
-  image/
-    my-image-tool/
-      index.html
-      styles.css
-      app.js
-      assets/
-  3d/
-    my-3d-scene/
-      index.html
-      assets/
+docs/demos/<category>/<slug>/
+  index.html      required entry
+  styles.css / app.js / assets/   optional, relative paths only
 ```
 
-In the matching `docs/data/catalog.js` work record, set:
-
+Register the work in `docs/data/catalog.js` (see [SHOWCASE_SCHEMA.md](../SHOWCASE_SCHEMA.md)):
 ```js
 demo: {
-  mode: "hosted-static",
-  platform: "custom",
-  hostedPath: "demos/image/my-image-tool/",
-  entryFile: "index.html"
+  mode: 'hosted-static',
+  platform: 'custom',
+  hostedPath: 'demos/<category>/<slug>/',
+  entryFile: 'index.html'
 }
 ```
 
-The showcase detail page resolves this to a launch link. Keep each demo self-contained and use relative asset paths. GitHub Pages serves these files as static assets; it does not run Node, Python, databases, server routes or secret-bearing backend code.
+## Scaffold
+```bash
+node scripts/new-work.mjs --id=my-demo --category=image --title="My demo"
+```
+Creates the demo directory with a starter `index.html` and prints a catalog draft.
 
-## Publishing checklist
+## Rules
+- **Self-contained**: no external `<script src="https://…">` or CDN dependencies (validator fails them); no `http://` resources.
+- **Sandbox-safe**: demos run in an iframe sandbox with scripts/forms/pointer-lock/modals/popups but **without `allow-same-origin`**. Do not assume `localStorage`, cookies or parent-page access. Use in-memory state; clipboard may be blocked (show a selectable fallback).
+- **No secrets / tracking / API keys**; no network calls required for the core experience.
+- **Mobile + keyboard usable**; respect `prefers-reduced-motion`; no horizontal overflow.
+- **Honest**: a demo that is a pipeline fixture or deterministic tool must be labelled `illustrative` and must not claim AI-generated output. Real demos document model/provider/settings/reproduction and asset rights.
+- **Attribution**: creator, source and licence live on the work record; the demo page itself carries a small title/label.
 
-- [ ] The entry file exists and loads from a GitHub Pages path.
-- [ ] CSS, JS, fonts and images use correct relative paths.
-- [ ] No API keys, tokens, private data or credentials are committed.
-- [ ] No hidden tracking or unexpected outbound requests.
-- [ ] Third-party assets and fonts have documented reuse rights.
-- [ ] Mobile layout and keyboard interaction are usable.
-- [ ] The work record includes creator, original source, license and evidence status.
-- [ ] The demo is tested separately; do not mark it verified from a successful page load alone.
-
-Static demos are untrusted content. Do not inject their source into the main ModelAtlas page. Prefer a separate tab or a separately isolated origin for execution. See [Showcase schema](../SHOWCASE_SCHEMA.md).
+## Verification
+`node scripts/validate-showcases.mjs` checks that every hosted entry exists and contains no external/insecure scripts; `npm run check` runs it together with the full catalog validation and build.

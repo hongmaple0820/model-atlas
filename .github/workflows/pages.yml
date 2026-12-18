@@ -2,7 +2,7 @@ name: Deploy ModelAtlas website
 on:
   push:
     branches: [main]
-    paths: ["docs/**", "assets/**", ".github/workflows/pages.yml"]
+    paths: ["docs/**", "scripts/**", "package.json", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,12 +20,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate catalog
+        run: node scripts/validate-catalog.mjs && node scripts/validate-showcases.mjs
+      - name: Build static site
+        run: node scripts/build-site.mjs
+      - name: Check dist outputs and local links
+        run: node scripts/check-dist.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: dist
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4

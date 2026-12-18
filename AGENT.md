@@ -31,7 +31,7 @@ Build a trustworthy, browsable, reproducible atlas of AI model demonstrations, p
 - Skill: clear trigger conditions, bounded permissions, inputs/outputs, safe defaults, and a vendor-neutral core.
 
 ## Website rules
-- Keep catalog data in `docs/data/catalog.js`; do not duplicate item metadata in HTML.
+- Keep catalog data in `docs/data/catalog.js` (schema v2, `type: 'work'` — see `docs/SHOWCASE_SCHEMA.md`); do not duplicate item metadata in HTML.
 - Escape user/content strings before rendering HTML. Never use `innerHTML` with untrusted content.
 - Search and filters must work locally without credentials.
 - Every interactive control needs keyboard support, visible focus, labels, and useful empty/error states.
@@ -39,7 +39,7 @@ Build a trustworthy, browsable, reproducible atlas of AI model demonstrations, p
 - No fake counters, fake ratings, fake testimonials, fake "live" model output, or fabricated benchmark charts.
 
 ## Validation
-Run the checks available in the repository and report exactly what ran and what did not:
+Run `npm run check` (validators, unit tests, static build, dist link check) after any change, and report exactly what ran and what did not:
 - JSON/YAML/Markdown structure checks where applicable.
 - Link/path checks for referenced local assets.
 - Website smoke test at desktop and mobile widths when browser tooling is available.

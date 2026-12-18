@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101916">
-<meta name="description" content="Search and explore versioned AI model records with official sources and evidence labels.">
-<title>模型数据库 — ModelAtlas</title><link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
-<script defer src="data/providers.js"></script><script defer src="data/models.js"></script><script defer src="models.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="作品背后的制作工具：带官方来源与复核日期的模型索引。">
+  <title>模型索引 — ModelAtlas</title>
+  <link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml">
+  <!-- atlas:manifest -->
+  <style>html[data-theme='dark']{background:#0a0b0f}html[data-theme='light']{background:#f7f5ef}</style>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <script defer src="data/catalog.js"></script>
+  <script defer src="data/collections.js"></script>
+  <script defer src="data/providers.js"></script>
+  <script defer src="data/models.js"></script>
+  <script type="module" src="assets/js/pages/model-database.js"></script>
 </head>
-<body class="platform-home model-registry-page">
-<header class="platform-topbar"><a class="brand" href="index.html"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a><nav aria-label="主导航"><a href="index.html#demos">作品</a><a href="index.html#prompts">提示词</a><a href="index.html#workflows">工作流</a><a class="nav-active" href="model-database.html">模型</a><a href="index.html#agents">Agent</a></nav><div class="topbar-actions"><a class="submit-link" href="https://github.com/hongmaple0820/model-atlas/issues/new/choose">提交模型 ↗</a></div></header>
-<main class="platform-container model-registry-main">
-<section class="model-registry-hero"><span class="section-index">MODEL DATABASE / 模型数据库</span><h1>了解作品背后的模型，<em>理解能力差异。</em></h1><p>模型目录是作品发现的辅助索引。以精确模型 ID 为单位建立记录，标明官方来源与证据类型；厂商声明不是独立测试，未核实的字段不会推测补齐。</p><div class="registry-stats"><div><strong id="modelCount">0</strong><span>已建立模型记录</span></div><div><strong id="providerCount">0</strong><span>覆盖厂商</span></div><div><strong>VENDOR</strong><span>当前证据类型</span></div></div></section>
-<section class="model-explorer">
-<div class="model-explorer-head"><div><span class="section-index">01 / EXPLORE</span><h2>探索模型</h2></div><a href="models.html" class="platform-text-link">厂商入口目录 ↗</a></div>
-<div class="model-task-shortcuts" aria-label="按任务快速筛选"><span>按任务找模型</span><a href="model-database.html?capability=agentic-work">编程与 Agent</a><a href="model-database.html?capability=vision">图像理解</a><a href="model-database.html?capability=advanced-reasoning">复杂推理</a><a href="model-database.html?capability=low-latency">低延迟任务</a></div><div class="model-controls"><input id="modelSearch" type="search" placeholder="搜索模型名称、API ID、能力…"><select id="providerFilter" aria-label="按厂商筛选"><option value="all">所有厂商</option></select><select id="modalityFilter" aria-label="按输入模态筛选"><option value="all">所有模态</option><option value="text">文本</option><option value="image">图像输入</option><option value="audio">音频</option><option value="video">视频</option></select><select id="capabilityFilter" aria-label="按能力筛选"><option value="all">所有能力</option><option value="vision">视觉理解</option><option value="tool-use">工具调用</option><option value="agentic-work">Agent 工作</option><option value="advanced-reasoning">高级推理</option><option value="low-latency">低延迟</option></select><select id="accessFilter" aria-label="按访问方式筛选"><option value="all">所有访问方式</option><option value="proprietary-api">闭源 API</option><option value="open-weights">开放权重</option><option value="local">本地部署</option></select></div>
-<div id="modelGrid" class="model-grid" aria-live="polite"></div><p class="compare-help">选择最多 4 个模型，可在列表下方进行规格对比。部分字段仅在官方资料明确时展示。</p>
-</section>
-<section class="registry-method"><div><span class="section-index">DATA QUALITY / 数据质量</span><h2>每条记录都有出处。</h2></div><div class="quality-grid"><article><b>01 · 精确 ID</b><p>区分产品名称、API 调用 ID 与版本，不把模型家族当成单一模型。</p></article><article><b>02 · 来源分级</b><p>厂商声明、社区报告、独立复现分别标注，不混成一个“评分”。</p></article><article><b>03 · 时间复核</b><p>动态字段保留复核日期。价格、上下文和生命周期以最新官方来源为准。</p></article></div></section>
-</main>
-<footer class="platform-footer"><div class="platform-container footer-inner"><a class="brand" href="index.html"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a><p>Evidence first. No invented benchmarks.</p><div><a href="providers.html">厂商目录</a><a href="https://github.com/hongmaple0820/model-atlas">GitHub ↗</a></div><small>© 2026 ModelAtlas</small></div></footer>
-</body></html>
+<body data-page="models">
+  <main id="main"><div class="container skeleton-page" aria-hidden="true"><div class="skeleton-hero"><div class="sk sk-line sk-w30"></div><div class="sk sk-title"></div><div class="sk sk-line sk-w60"></div></div><div class="work-grid"><div class="work-card sk-card"><div class="sk sk-cover"></div><div class="work-card-body"><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-w80"></div></div></div><div class="work-card sk-card"><div class="sk sk-cover"></div><div class="work-card-body"><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-w80"></div></div></div></div></div></main>
+</body>
+</html>

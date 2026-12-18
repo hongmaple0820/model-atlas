@@ -1,30 +1,32 @@
-import { readFile, stat } from "node:fs/promises";
-import path from "node:path";
-import vm from "node:vm";
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadData } from './lib/load-data.mjs';
 
-const source = await readFile(new URL("../docs/data/catalog.js", import.meta.url), "utf8");
-const sandbox = { window: {} };
-vm.runInNewContext(source, sandbox, { timeout: 1000 });
-const entries = sandbox.window.MODELATLAS_CATALOG;
-if (!Array.isArray(entries)) throw new Error("catalog.js must define MODELLATLAS_CATALOG");
-
-let hostedCount = 0;
-for (const entry of entries) {
-  if (entry.type !== "demo" || entry.demo?.mode !== "hosted-static" || !entry.demo.hostedPath) continue;
-  hostedCount++;
-  const relativeDir = entry.demo.hostedPath.replace(/^demos\//, "");
-  const demoDir = path.resolve(new URL("../docs/demos/", import.meta.url).pathname, relativeDir);
-  const demoRoot = path.resolve(new URL("../docs/demos/", import.meta.url).pathname);
-  if (!demoDir.startsWith(demoRoot + path.sep)) throw new Error(`${entry.id}: hostedPath escapes docs/demos`);
-  const entryFile = entry.demo.entryFile || "index.html";
-  if (path.isAbsolute(entryFile) || entryFile.split(/[\\/]/).includes("..")) throw new Error(`${entry.id}: unsafe entryFile`);
-  const filePath = path.resolve(demoDir, entryFile);
-  if (!filePath.startsWith(demoDir + path.sep)) throw new Error(`${entry.id}: entryFile escapes its demo directory`);
-  try {
-    const info = await stat(filePath);
-    if (!info.isFile()) throw new Error("not a file");
-  } catch {
-    throw new Error(`${entry.id}: hosted demo entry does not exist: docs/demos/${relativeDir}/${entryFile}`);
+const docsDir = path.resolve(fileURLToPath(new URL('../docs/', import.meta.url)));
+const { works } = await loadData();
+let hosted = 0; let galleries = 0;
+for (const work of works) {
+  const demo = work.demo;
+  if (!demo) continue;
+  if (demo.mode === 'hosted-static') {
+    hosted++;
+    const rel = demo.hostedPath + (demo.entryFile || 'index.html');
+    if (!rel.startsWith('demos/') || rel.split('/').includes('..')) throw new Error(work.id + ': hosted entry escapes docs/demos');
+    const file = path.join(docsDir, rel);
+    const info = await stat(file).catch(() => null);
+    if (!info || !info.isFile()) throw new Error(work.id + ': hosted demo entry does not exist: docs/' + rel);
+    const html = await readFile(file, 'utf8');
+    if (/<script[^>]+src=["']http:\/\//i.test(html)) throw new Error(work.id + ': insecure http script in hosted demo');
+    if (/<script[^>]+src=["']https?:\/\//i.test(html)) throw new Error(work.id + ': hosted demo must be self-contained (external script found)');
+  }
+  if (Array.isArray(demo.gallery)) {
+    galleries++;
+    for (const g of demo.gallery) {
+      if (/^https:\/\//i.test(g.src)) continue;
+      const info = await stat(path.join(docsDir, g.src)).catch(() => null);
+      if (!info || !info.isFile()) throw new Error(work.id + ': gallery asset missing: ' + g.src);
+    }
   }
 }
-console.log(`Hosted demo validation passed: ${hostedCount} hosted-static entries checked.`);
+console.log('Hosted demo validation passed: ' + hosted + ' hosted-static entries, ' + galleries + ' galleries checked.');

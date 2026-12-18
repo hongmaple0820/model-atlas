@@ -1,22 +1,24 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101916">
-  <meta name="description" content="ModelAtlas model and provider discovery — official model catalogs, documentation and dated source reviews.">
-  <title>模型图鉴与厂商目录 — ModelAtlas</title>
-  <link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="site.css">
-  <script defer src="data/providers.js"></script><script defer src="providers.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="模型提供方官方目录与文档入口。">
+  <title>厂商入口目录 — ModelAtlas</title>
+  <link rel="icon" href="assets/model-atlas-mark.svg" type="image/svg+xml">
+  <!-- atlas:manifest -->
+  <style>html[data-theme='dark']{background:#0a0b0f}html[data-theme='light']{background:#f7f5ef}</style>
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <script defer src="data/catalog.js"></script>
+  <script defer src="data/collections.js"></script>
+  <script defer src="data/providers.js"></script>
+  <script defer src="data/models.js"></script>
+  <script type="module" src="assets/js/pages/providers.js"></script>
 </head>
-<body class="platform-home platform-directory-page">
-  <header class="platform-topbar">
-    <a class="brand" href="index.html"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a>
-    <nav aria-label="主导航"><a href="index.html">发现</a><a class="nav-active" href="models.html">模型</a><a href="index.html#demos">案例</a><a href="index.html#prompts">提示词</a><a href="index.html#workflows">工作流</a><a href="index.html#agents">Agent</a></nav>
-    <div class="topbar-actions"><a class="submit-link" href="https://github.com/hongmaple0820/model-atlas/issues/new/choose">提交内容 ↗</a><a class="lang" href="index.html">首页</a></div>
-  </header>
-  <main class="platform-container provider-directory-main">
-    <section class="provider-directory-hero"><span class="section-index">MODEL LANDSCAPE / 模型生态</span><h1>模型发现，<em>从可靠来源开始。</em></h1><p>按厂商探索官方模型目录与文档。精确模型版本、模态、访问条件和能力证据将逐条建立记录；未核实的数据不会用猜测填充。</p><div class="directory-metrics"><div><strong id="providerCount">00</strong><span>已收录厂商入口</span></div><div><strong>PRIMARY</strong><span>官方来源优先</span></div><div><strong>DATED</strong><span>记录复核日期</span></div></div></section>
-    <section class="provider-directory-content"><div class="platform-section-heading"><div><span class="section-index">01 / PROVIDER INDEX</span><h2>模型提供方</h2></div><a class="platform-text-link" href="model-database.html">进入精确模型数据库 ↗</a></div><p class="provider-directory-intro">这不是模型排行榜，也不代表厂商背书。点击官方目录核对最新模型与可用性。</p><input id="providerSearch" class="provider-search-input" type="search" placeholder="搜索厂商、模型生态或能力方向…"><div id="providerGrid" class="provider-grid"></div><div class="registry-note"><strong>数据边界</strong><p>当前页面提供的是厂商入口索引，不把厂商目录等同于 ModelAtlas 已独立核验的模型记录。后续每个模型实体都会有稳定 ID、精确版本、模态、访问方式、许可、官方来源和复核时间；厂商自述与独立测试将分开展示。</p></div></section>
-  </main>
-  <footer class="platform-footer"><div class="platform-container footer-inner"><a class="brand" href="index.html"><img src="assets/model-atlas-mark.svg" alt=""><span>Model<span>Atlas</span></span></a><p>Evidence first. No invented benchmarks.</p><div><a href="index.html">发现</a><a href="https://github.com/hongmaple0820/model-atlas">GitHub ↗</a></div><small>© 2026 ModelAtlas</small></div></footer>
-</body></html>
+<body data-page="models">
+  <main id="main"><div class="container skeleton-page" aria-hidden="true"><div class="skeleton-hero"><div class="sk sk-line sk-w30"></div><div class="sk sk-title"></div><div class="sk sk-line sk-w60"></div></div><div class="work-grid"><div class="work-card sk-card"><div class="sk sk-cover"></div><div class="work-card-body"><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-w80"></div></div></div><div class="work-card sk-card"><div class="sk sk-cover"></div><div class="work-card-body"><div class="sk sk-line sk-w40"></div><div class="sk sk-line sk-w80"></div></div></div></div></div></main>
+</body>
+</html>

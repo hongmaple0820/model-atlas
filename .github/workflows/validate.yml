@@ -4,24 +4,28 @@ on:
   push:
     branches: [main]
     paths:
-      - "docs/data/catalog.js"
-      - "docs/data/models.js"
-      - "docs/**/*.js"
-      - "docs/demos/**"
+      - "docs/**"
       - "scripts/**"
-      - ".github/ISSUE_TEMPLATE/**"
+      - "tests/**"
+      - "package.json"
       - ".github/workflows/validate.yml"
 jobs:
-  validate-catalog:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check website JavaScript syntax
-        run: node --check docs/site.js && node --check docs/item.js && node --check docs/providers.js && node --check docs/models.js && node --check docs/model-detail.js
+      - name: Check JavaScript syntax
+        run: find docs/assets/js scripts -name '*.js' -o -name '*.mjs' | xargs -n1 node --check
+      - name: Unit tests
+        run: node --test "tests/*.test.mjs"
       - name: Validate catalog metadata and prompt variables
         run: node scripts/validate-catalog.mjs
       - name: Validate hosted demo files
         run: node scripts/validate-showcases.mjs
+      - name: Build static site
+        run: node scripts/build-site.mjs
+      - name: Check dist outputs and local links
+        run: node scripts/check-dist.mjs

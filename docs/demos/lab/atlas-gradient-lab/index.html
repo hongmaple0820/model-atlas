@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient Lab — ModelAtlas 示例 Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; font-family: ui-sans-serif, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #0a0b0f; color: #f3f1ea; overflow: hidden; }
+  .lab { height: 100%; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); }
+  .stage { position: relative; display: grid; place-items: center; padding: clamp(18px, 4vw, 48px); overflow: hidden; background: radial-gradient(800px 500px at 30% 20%, rgba(109,124,255,.16), transparent 60%); }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; pointer-events: none; transition: background .4s; }
+  .orb-a { width: 320px; height: 320px; left: -80px; top: -60px; }
+  .orb-b { width: 280px; height: 280px; right: -60px; bottom: -80px; }
+  .preview { position: relative; width: min(100%, 720px); aspect-ratio: 4 / 3; border-radius: 28px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 120px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18); overflow: hidden; transition: border-radius .3s; }
+  .preview::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 36px 36px; }
+  .preview-label { position: absolute; left: 20px; bottom: 18px; z-index: 1; padding: 7px 12px; border-radius: 99px; background: rgba(8,9,12,.5); backdrop-filter: blur(8px); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  .badge { position: absolute; left: 18px; top: 16px; z-index: 2; display: inline-flex; gap: 7px; align-items: center; padding: 6px 11px; border-radius: 99px; background: rgba(8,9,12,.55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); font-size: 11px; color: #d9dbe6; }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; background: #58d68d; }
+  .panel { padding: clamp(18px, 3vw, 34px); display: flex; flex-direction: column; gap: 16px; overflow-y: auto; border-left: 1px solid rgba(255,255,255,.08); background: #101218; }
+  h1 { margin: 0; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -.04em; line-height: 1.1; }
+  .lede { margin: 0; font-size: 12.5px; line-height: 1.7; color: #8f95a3; }
+  .control { display: grid; gap: 6px; }
+  .control label { display: flex; justify-content: space-between; font-size: 12px; color: #c9ccd6; }
+  .control output { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; color: #aab4ff; }
+  input[type=range] { width: 100%; accent-color: #8b98ff; height: 24px; }
+  .swatches { display: flex; gap: 8px; }
+  .swatches button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); cursor: pointer; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button.action { flex: 1; min-height: 42px; padding: 0 14px; border-radius: 11px; border: 1px solid rgba(255,255,255,.16); background: #1a1e28; color: #f3f1ea; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform .15s, border-color .15s, background .15s; }
+  button.action:hover { border-color: #8b98ff; background: #232835; }
+  button.action:active { transform: scale(.98); }
+  button.action.primary { background: #8b98ff; border-color: transparent; color: #0b0d12; }
+  pre { margin: 0; padding: 12px 14px; border-radius: 12px; background: #05060a; border: 1px solid rgba(255,255,255,.08); color: #d7d9e4; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 10.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 150px; overflow: auto; }
+  .note { font-size: 10.5px; color: #6f7585; line-height: 1.6; }
+  @media (max-width: 760px) {
+    body { overflow: auto; }
+    .lab { height: auto; min-height: 100%; grid-template-columns: 1fr; }
+    .stage { min-height: 46vh; }
+    .panel { border-left: 0; border-top: 1px solid rgba(255,255,255,.08); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<main class="lab">
+  <section class="stage" aria-label="渐变预览">
+    <div class="orb orb-a" id="orbA" aria-hidden="true"></div>
+    <div class="orb orb-b" id="orbB" aria-hidden="true"></div>
+    <div class="badge"><i></i>示例 Demo · 非 AI 生成结果 · 管线验证用</div>
+    <div class="preview" id="preview"><span class="preview-label" id="previewLabel">Gradient Lab</span></div>
+  </section>
+  <section class="panel">
+    <div>
+      <h1>Gradient Lab</h1>
+      <p class="lede">一个完全静态、离线可运行的交互示例，用来验证 ModelAtlas 的站内 Demo 托管、沙箱运行与移动端适配。它不调用任何模型，也不代表 AI 生成结果。</p>
+    </div>
+    <div class="control"><label for="hue">主色相 <output id="hueOut">248°</output></label><input id="hue" type="range" min="0" max="360" value="248"></div>
+    <div class="control"><label for="hue2">副色相 <output id="hue2Out">22°</output></label><input id="hue2" type="range" min="0" max="360" value="22"></div>
+    <div class="control"><label for="angle">角度 <output id="angleOut">135°</output></label><input id="angle" type="range" min="0" max="360" value="135"></div>
+    <div class="control"><label for="radius">圆角 <output id="radiusOut">28px</output></label><input id="radius" type="range" min="0" max="60" value="28"></div>
+    <div class="swatches" aria-label="预设">
+      <button type="button" data-preset="248,22,135" style="background:linear-gradient(135deg,#6d7cff,#ff8a5b)" aria-label="预设：钴蓝与暖橙"></button>
+      <button type="button" data-preset="162,192,120" style="background:linear-gradient(135deg,#2ad6a0,#3f7cff)" aria-label="预设：薄荷与海蓝"></button>
+      <button type="button" data-preset="318,48,100" style="background:linear-gradient(135deg,#ff4fa3,#ffb84d)" aria-label="预设：玫红与琥珀"></button>
+      <button type="button" data-preset="36,270,160" style="background:linear-gradient(135deg,#ff9f43,#7b61ff)" aria-label="预设：橙色与紫色"></button>
+    </div>
+    <div class="row">
+      <button class="action primary" id="randomize" type="button">随机一组</button>
+      <button class="action" id="copy" type="button">复制 CSS</button>
+    </div>
+    <pre id="code" tabindex="0"></pre>
+    <p class="note" id="copyNote">在沙箱中运行时，复制可能被浏览器拦截；也可以直接选中上面的代码手动复制。</p>
+    <p class="note">ModelAtlas 示例 Demo · 单文件静态页面 · 无网络请求 · 无本地存储。</p>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const preview = $('preview'), orbA = $('orbA'), orbB = $('orbB');
+  const inputs = { hue: $('hue'), hue2: $('hue2'), angle: $('angle'), radius: $('radius') };
+  function render() {
+    const h1 = Number(inputs.hue.value), h2 = Number(inputs.hue2.value), angle = Number(inputs.angle.value), radius = Number(inputs.radius.value);
+    const c1 = 'hsl(' + h1 + ' 86% 66%)', c2 = 'hsl(' + h2 + ' 88% 58%)';
+    const css = 'background: linear-gradient(' + angle + 'deg, ' + c1 + ' 0%, ' + c2 + ' 100%);\nborder-radius: ' + radius + 'px;';
+    preview.style.background = 'linear-gradient(' + angle + 'deg, ' + c1 + ' 0%, ' + c2 + ' 100%)';
+    preview.style.borderRadius = radius + 'px';
+    orbA.style.background = c1; orbB.style.background = c2;
+    $('hueOut').textContent = h1 + '°'; $('hue2Out').textContent = h2 + '°'; $('angleOut').textContent = angle + '°'; $('radiusOut').textContent = radius + 'px';
+    $('code').textContent = css;
+    $('previewLabel').textContent = 'Gradient Lab · ' + angle + '°';
+  }
+  Object.values(inputs).forEach(input => input.addEventListener('input', render));
+  $('randomize').addEventListener('click', () => {
+    inputs.hue.value = Math.floor(Math.random() * 360); inputs.hue2.value = Math.floor(Math.random() * 360); inputs.angle.value = Math.floor(Math.random() * 360); inputs.radius.value = 8 + Math.floor(Math.random() * 44); render();
+  });
+  $('copy').addEventListener('click', async () => {
+    const text = $('code').textContent;
+    try { await navigator.clipboard.writeText(text); $('copyNote').textContent = '已复制 CSS。'; }
+    catch (e) { $('copyNote').textContent = '复制被浏览器拦截，请直接选中代码手动复制。'; }
+  });
+  document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+    const [h1, h2, angle] = btn.dataset.preset.split(','); inputs.hue.value = h1; inputs.hue2.value = h2; inputs.angle.value = angle; render();
+  }));
+  render();
+})();
+</script>
+</body>
+</html>
