@@ -81,6 +81,7 @@ Bulk-imported works live in the generated file `docs/data/works-imported.js` (`w
 - **awesome-chatgpt-prompts** (CC0) — verbatim original prompts with contributor attribution.
 - **Hugging Face Spaces API** — popular runnable Spaces with author, likes and source link (`stats.source = 'huggingface'`).
 - **Bilibili popular-video API** — real videos with UP主, view/like/danmaku counts and playable facade (`demo.mode = 'video'`, `platform = 'bilibili'`).
+- **YouTube public metadata** — a curated seed list in `scripts/import/youtube-seeds.mjs`; title, channel and view count are fetched from oEmbed + the watch page at import time (`platform = 'youtube'`, click-to-load nocookie facade).
 
 Imported works still follow every field rule below (bilingual text, https links, attribution, dated changelog). `models` and `stats` are optional on any work; `stats` counts are snapshots captured at `fetchedAt` and must not be presented as live numbers.
 

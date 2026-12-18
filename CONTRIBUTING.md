@@ -30,7 +30,7 @@ Thanks for helping the AI work box grow. Contributions are **works** (with optio
 - `needs-review` — awaiting check.
 
 ## Bulk imports
-- `npm run import` regenerates `docs/data/works-imported.js` from public APIs (awesome-chatgpt-prompts CC0, Hugging Face Spaces, Bilibili popular videos). Imported records keep their source URLs, authors, dated stats and verbatim prompts where available.
+- `npm run import` regenerates `docs/data/works-imported.js` from public APIs (awesome-chatgpt-prompts CC0, Hugging Face Spaces, Bilibili popular videos, curated YouTube seeds). Imported records keep their source URLs, authors, dated stats and verbatim prompts where available.
 - Do not hand-edit `docs/data/works-imported.js`.
 
 ## Website changes

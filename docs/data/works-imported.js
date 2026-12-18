@@ -1,5 +1,5 @@
 // GENERATED FILE — regenerate with: node scripts/import-works.mjs
-// Sources: awesome-chatgpt-prompts (CC0 verbatim prompts), Hugging Face Spaces API (popular demos), Bilibili popular-video API (video works with view counts).
+// Sources: awesome-chatgpt-prompts (CC0 verbatim prompts), Hugging Face Spaces API (popular demos), Bilibili popular-video API, YouTube public metadata (video works with view counts).
 // Do not edit by hand; curated works live in docs/data/catalog.js.
 window.MODELATLAS_IMPORTED = {
   "works": [
@@ -3746,8 +3746,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "Open LLM Leaderboard",
       "titleZh": "Open LLM Leaderboard",
-      "summary": "open-llm-leaderboard/open_llm_leaderboard — Track, rank and evaluate open LLMs and chatbots (14179 likes on Hugging Face). The Space repository is the source code.",
-      "summaryZh": "Hugging Face 热门 Space（docker，点赞 14179）：Track, rank and evaluate open LLMs and chatbots。可在线体验，仓库即源码。",
+      "summary": "open-llm-leaderboard/open_llm_leaderboard — Track, rank and evaluate open LLMs and chatbots (14178 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 14178）：Track, rank and evaluate open LLMs and chatbots。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -3782,7 +3782,7 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "likes": 14179,
+        "likes": 14178,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
@@ -4744,8 +4744,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "The Smol Training Playbook",
       "titleZh": "The Smol Training Playbook",
-      "summary": "HuggingFaceTB/smol-training-playbook — The secrets to building world-class LLMs (3470 likes on Hugging Face). The Space repository is the source code.",
-      "summaryZh": "Hugging Face 热门 Space（docker，点赞 3470）：The secrets to building world-class LLMs。可在线体验，仓库即源码。",
+      "summary": "HuggingFaceTB/smol-training-playbook — The secrets to building world-class LLMs (3472 likes on Hugging Face). The Space repository is the source code.",
+      "summaryZh": "Hugging Face 热门 Space（docker，点赞 3472）：The secrets to building world-class LLMs。可在线体验，仓库即源码。",
       "tags": [
         "huggingface",
         "space",
@@ -4780,7 +4780,7 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "likes": 3470,
+        "likes": 3472,
         "source": "huggingface",
         "fetchedAt": "2026-12-18"
       },
@@ -6321,8 +6321,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "奶龙：给豆包买瓜子儿去！",
       "titleZh": "奶龙：给豆包买瓜子儿去！",
-      "summary": "奶龙：给豆包买瓜子儿去！ — a popular Bilibili video by 是蒋先生哇 (3,039,240 views).",
-      "summaryZh": "这个简介写得真不错。（B站热门视频，播放 3,039,240，UP主 是蒋先生哇）",
+      "summary": "奶龙：给豆包买瓜子儿去！ — a popular Bilibili video by 是蒋先生哇 (3,061,585 views).",
+      "summaryZh": "这个简介写得真不错。（B站热门视频，播放 3,061,585，UP主 是蒋先生哇）",
       "tags": [
         "video",
         "bilibili",
@@ -6359,9 +6359,9 @@ window.MODELATLAS_IMPORTED = {
         "豆包"
       ],
       "stats": {
-        "views": 3039240,
-        "likes": 133849,
-        "danmaku": 2665,
+        "views": 3061585,
+        "likes": 134663,
+        "danmaku": 2687,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV19RC1z5EYf",
         "fetchedAt": "2026-12-18"
@@ -6375,8 +6375,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "新 宿 决 战 E01",
       "titleZh": "新 宿 决 战 E01",
-      "summary": "新 宿 决 战 E01 — a popular Bilibili video by 熟练丶 (2,256,670 views).",
-      "summaryZh": "AI制作（B站热门视频，播放 2,256,670，UP主 熟练丶）",
+      "summary": "新 宿 决 战 E01 — a popular Bilibili video by 熟练丶 (2,285,814 views).",
+      "summaryZh": "AI制作（B站热门视频，播放 2,285,814，UP主 熟练丶）",
       "tags": [
         "video",
         "bilibili"
@@ -6410,9 +6410,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 2256670,
-        "likes": 144254,
-        "danmaku": 739,
+        "views": 2285814,
+        "likes": 147032,
+        "danmaku": 743,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1zPUczuEFq",
         "fetchedAt": "2026-12-18"
@@ -6426,8 +6426,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "【自制ai动画】聊斋系列之《陆判》（下）",
       "titleZh": "【自制ai动画】聊斋系列之《陆判》（下）",
-      "summary": "【自制ai动画】聊斋系列之《陆判》（下） — a popular Bilibili video by 古卷残灯 (2,224,492 views).",
-      "summaryZh": "本片取材自《聊斋志异》陆判 我的妈呀，陆判下终于来了，我终于做完了！ 陆判下的改动很大，基本上是把原著都改了，毕竟原著就只是个古代爽文嘛，既然是按照批判讽刺的意向去做的，就一定要改的，不过对朱尔旦来说还是爽文。 陆判下的内容大概就是， 朱尔旦携发妻赴护国寺上香，恰遇所换之头的亲人（B站热门视频，播放 2,224,492，UP主 古卷残灯）",
+      "summary": "【自制ai动画】聊斋系列之《陆判》（下） — a popular Bilibili video by 古卷残灯 (2,248,134 views).",
+      "summaryZh": "本片取材自《聊斋志异》陆判 我的妈呀，陆判下终于来了，我终于做完了！ 陆判下的改动很大，基本上是把原著都改了，毕竟原著就只是个古代爽文嘛，既然是按照批判讽刺的意向去做的，就一定要改的，不过对朱尔旦来说还是爽文。 陆判下的内容大概就是， 朱尔旦携发妻赴护国寺上香，恰遇所换之头的亲人（B站热门视频，播放 2,248,134，UP主 古卷残灯）",
       "tags": [
         "video",
         "bilibili"
@@ -6461,9 +6461,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 2224492,
-        "likes": 74787,
-        "danmaku": 4418,
+        "views": 2248134,
+        "likes": 75310,
+        "danmaku": 4441,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV18DCDzpEkE",
         "fetchedAt": "2026-12-18"
@@ -6477,8 +6477,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "她每天都来杀我【AI全民制作人】",
       "titleZh": "她每天都来杀我【AI全民制作人】",
-      "summary": "她每天都来杀我【AI全民制作人】 — a popular Bilibili video by 哼我超凶的哦 (1,977,104 views).",
-      "summaryZh": "结婚十年，我老婆每天晚上都会杀我一次。奇怪的是，第二天清晨，她依然会笑着叫我起床吃早饭。直到第3650次，我决定逃离这个循环，却发现了一个被我遗忘了十年的秘密……（B站热门视频，播放 1,977,104，UP主 哼我超凶的哦）",
+      "summary": "她每天都来杀我【AI全民制作人】 — a popular Bilibili video by 哼我超凶的哦 (1,991,483 views).",
+      "summaryZh": "结婚十年，我老婆每天晚上都会杀我一次。奇怪的是，第二天清晨，她依然会笑着叫我起床吃早饭。直到第3650次，我决定逃离这个循环，却发现了一个被我遗忘了十年的秘密……（B站热门视频，播放 1,991,483，UP主 哼我超凶的哦）",
       "tags": [
         "video",
         "bilibili"
@@ -6512,9 +6512,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1977104,
-        "likes": 106532,
-        "danmaku": 716,
+        "views": 1991483,
+        "likes": 107420,
+        "danmaku": 718,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV15KCCzgEbN",
         "fetchedAt": "2026-12-18"
@@ -6528,8 +6528,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "鸿蒙这一路走来，连质疑它的方式都更新了",
       "titleZh": "鸿蒙这一路走来，连质疑它的方式都更新了",
-      "summary": "鸿蒙这一路走来，连质疑它的方式都更新了 — a popular Bilibili video by 麻薯波比呀 (1,456,412 views).",
-      "summaryZh": "本期视频提及的事件以及信息来源如下： 《千行百业与鸿蒙生态同行，共话生态未来》，新华网，2026-12-15 《鸿蒙“过亿”，科技自信赢得市场底气》，新华网，2026-11-25 《AI追赶中美，欧洲还有多少机会？》，环球网，2026-12-04（B站热门视频，播放 1,456,412，UP主 麻薯波比呀）",
+      "summary": "鸿蒙这一路走来，连质疑它的方式都更新了 — a popular Bilibili video by 麻薯波比呀 (1,504,548 views).",
+      "summaryZh": "本期视频提及的事件以及信息来源如下： 《千行百业与鸿蒙生态同行，共话生态未来》，新华网，2026-12-15 《鸿蒙“过亿”，科技自信赢得市场底气》，新华网，2026-11-25 《AI追赶中美，欧洲还有多少机会？》，环球网，2026-12-04（B站热门视频，播放 1,504,548，UP主 麻薯波比呀）",
       "tags": [
         "video",
         "bilibili"
@@ -6563,9 +6563,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1456412,
-        "likes": 45402,
-        "danmaku": 2122,
+        "views": 1504548,
+        "likes": 45837,
+        "danmaku": 2131,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1m8UAzFEMx",
         "fetchedAt": "2026-12-18"
@@ -6579,8 +6579,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "你不是外国AI吗？",
       "titleZh": "你不是外国AI吗？",
-      "summary": "你不是外国AI吗？ — a popular Bilibili video by 冬冰 (1,370,407 views).",
-      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 @邦多利素世 @上善无形 @沉默寡言佰佰佰（B站热门视频，播放 1,370,407，UP主 冬冰）",
+      "summary": "你不是外国AI吗？ — a popular Bilibili video by 冬冰 (1,387,356 views).",
+      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 @邦多利素世 @上善无形 @沉默寡言佰佰佰（B站热门视频，播放 1,387,356，UP主 冬冰）",
       "tags": [
         "video",
         "bilibili"
@@ -6614,65 +6614,11 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1370407,
-        "likes": 57195,
+        "views": 1387356,
+        "likes": 57607,
         "danmaku": 868,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV11EUKzNEyX",
-        "fetchedAt": "2026-12-18"
-      },
-      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
-    },
-    {
-      "id": "bilibili-bv1e5utzoeoc",
-      "type": "work",
-      "category": "video",
-      "status": "community-reported",
-      "title": "齐 天 大 圣【AI MV大赛】",
-      "titleZh": "齐 天 大 圣【AI MV大赛】",
-      "summary": "齐 天 大 圣【AI MV大赛】 — a popular Bilibili video by 鹿幸lu (1,369,356 views).",
-      "summaryZh": "使用6.3astra和kling4.5制作（B站热门视频，播放 1,369,356，UP主 鹿幸lu）",
-      "tags": [
-        "video",
-        "bilibili",
-        "kling"
-      ],
-      "authorId": "bili-647339319",
-      "attribution": {
-        "workType": "curated",
-        "submittedBy": "ModelAtlas import (Bilibili popular API)",
-        "license": "See Bilibili / creator terms"
-      },
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18",
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-18",
-          "note": "Imported from the public Bilibili popular video API."
-        }
-      ],
-      "relations": [],
-      "editorialPick": false,
-      "source": "https://www.bilibili.com/video/BV1E5UTzoEoC",
-      "demo": {
-        "mode": "video",
-        "platform": "bilibili",
-        "previewUrl": "https://www.bilibili.com/video/BV1E5UTzoEoC"
-      },
-      "links": {
-        "originalPost": "https://www.bilibili.com/video/BV1E5UTzoEoC",
-        "website": "https://space.bilibili.com/647339319"
-      },
-      "models": [
-        "Kling"
-      ],
-      "stats": {
-        "views": 1369356,
-        "likes": 142583,
-        "danmaku": 575,
-        "source": "bilibili",
-        "sourceUrl": "https://www.bilibili.com/video/BV1E5UTzoEoC",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -6684,8 +6630,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】",
       "titleZh": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】",
-      "summary": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】 — a popular Bilibili video by 真誠最高 (1,164,253 views).",
-      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 updream是自己根据updream出的形象设计的 1214更新了，你用了吗？ 视频模型：seedance2.5 AI开支相当大，在此请求各位投币支持（B站热门视频，播放 1,164,253，UP主 真誠最高）",
+      "summary": "女儿更新后变聪明了，聪明全用在偷看电视上【AI整活放映厅】 — a popular Bilibili video by 真誠最高 (1,181,876 views).",
+      "summaryZh": "视频内容仅供娱乐，不代表对任何AI产品的商业评价或技术评测。角色形象参考来自b站up： @ZipZipPipe @这个刀子真甜 updream是自己根据updream出的形象设计的 1214更新了，你用了吗？ 视频模型：seedance2.5 AI开支相当大，在此请求各位投币支持（B站热门视频，播放 1,181,876，UP主 真誠最高）",
       "tags": [
         "video",
         "bilibili"
@@ -6719,9 +6665,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 1164253,
-        "likes": 85644,
-        "danmaku": 431,
+        "views": 1181876,
+        "likes": 86780,
+        "danmaku": 440,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1tPmUzDEVi",
         "fetchedAt": "2026-12-18"
@@ -6735,8 +6681,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "这才是！速趴赛亚人",
       "titleZh": "这才是！速趴赛亚人",
-      "summary": "这才是！速趴赛亚人 — a popular Bilibili video by 小王不AI干正事 (1,026,822 views).",
-      "summaryZh": "开个玩笑哈哈哈 本作品在可灵4.5preview中完成，AI发展太快太快了！（B站热门视频，播放 1,026,822，UP主 小王不AI干正事）",
+      "summary": "这才是！速趴赛亚人 — a popular Bilibili video by 小王不AI干正事 (1,043,141 views).",
+      "summaryZh": "开个玩笑哈哈哈 本作品在可灵4.5preview中完成，AI发展太快太快了！（B站热门视频，播放 1,043,141，UP主 小王不AI干正事）",
       "tags": [
         "video",
         "bilibili",
@@ -6773,9 +6719,9 @@ window.MODELATLAS_IMPORTED = {
         "Kling"
       ],
       "stats": {
-        "views": 1026822,
-        "likes": 69598,
-        "danmaku": 383,
+        "views": 1043141,
+        "likes": 70238,
+        "danmaku": 387,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1CgmUz2EZ8",
         "fetchedAt": "2026-12-18"
@@ -6789,8 +6735,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】",
       "titleZh": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】",
-      "summary": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】 — a popular Bilibili video by 少年白与花 (975,821 views).",
-      "summaryZh": "原创奇幻都市异能故事。花叶子，22岁，一直能看到另一个怪物世界。她本以为自己是中二病，直到遇见那个人，告诉了她“秽灵”的秘密。 全片使用4K画质，看了不烧心，纯用爱发电，大佬们赏个硬币吧~（B站热门视频，播放 975,821，UP主 少年白与花）",
+      "summary": "22岁没工作但能看到怪物？！《除秽少女》第一集【AI全民制作人】 — a popular Bilibili video by 少年白与花 (1,002,008 views).",
+      "summaryZh": "原创奇幻都市异能故事。花叶子，22岁，一直能看到另一个怪物世界。她本以为自己是中二病，直到遇见那个人，告诉了她“秽灵”的秘密。 全片使用4K画质，看了不烧心，纯用爱发电，大佬们赏个硬币吧~（B站热门视频，播放 1,002,008，UP主 少年白与花）",
       "tags": [
         "video",
         "bilibili"
@@ -6824,9 +6770,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 975821,
-        "likes": 7826,
-        "danmaku": 214,
+        "views": 1002008,
+        "likes": 8137,
+        "danmaku": 215,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1BPUczuEJc",
         "fetchedAt": "2026-12-18"
@@ -6840,8 +6786,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "异世界当铺【AI整活放映厅】",
       "titleZh": "异世界当铺【AI整活放映厅】",
-      "summary": "异世界当铺【AI整活放映厅】 — a popular Bilibili video by ka殿 (779,271 views).",
-      "summaryZh": "本期视频全程使用seedance2.5 4k制作，所有角色图和场景图提示词，可以加主页催更群获取。 「本期视频由updream制作」 updream传送门：https://www.updream.cn up的updream的邀请码：mE3PVJcePM，填写充值双方均可获得额外积（B站热门视频，播放 779,271，UP主 ka殿）",
+      "summary": "异世界当铺【AI整活放映厅】 — a popular Bilibili video by ka殿 (804,151 views).",
+      "summaryZh": "本期视频全程使用seedance2.5 4k制作，所有角色图和场景图提示词，可以加主页催更群获取。 「本期视频由updream制作」 updream传送门：https://www.updream.cn up的updream的邀请码：mE3PVJcePM，填写充值双方均可获得额外积（B站热门视频，播放 804,151，UP主 ka殿）",
       "tags": [
         "video",
         "bilibili"
@@ -6875,9 +6821,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 779271,
-        "likes": 53314,
-        "danmaku": 552,
+        "views": 804151,
+        "likes": 54866,
+        "danmaku": 575,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1kemmz3EpA",
         "fetchedAt": "2026-12-18"
@@ -6891,8 +6837,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】",
       "titleZh": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】",
-      "summary": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】 — a popular Bilibili video by 卡牌大师不是区 (729,889 views).",
-      "summaryZh": "点击即玩：https://www.bilibili.com/toy/fam-tavern-toy/index.html 原版模组作者@哎又是类魂 原版模型作者@伊洛是哥斯拉嘛（B站热门视频，播放 729,889，UP主 卡牌大师不是区）",
+      "summary": "【bilibilitoy】你可以在B站玩到MC酒鬼女神了！【B站AI创造公开赛】 — a popular Bilibili video by 卡牌大师不是区 (754,031 views).",
+      "summaryZh": "点击即玩：https://www.bilibili.com/toy/fam-tavern-toy/index.html 原版模组作者@哎又是类魂 原版模型作者@伊洛是哥斯拉嘛（B站热门视频，播放 754,031，UP主 卡牌大师不是区）",
       "tags": [
         "video",
         "bilibili"
@@ -6926,9 +6872,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 729889,
-        "likes": 62500,
-        "danmaku": 604,
+        "views": 754031,
+        "likes": 63572,
+        "danmaku": 626,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1vHUNzVEpP",
         "fetchedAt": "2026-12-18"
@@ -6942,8 +6888,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】",
       "titleZh": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】",
-      "summary": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】 — a popular Bilibili video by 阿Test正经比比 (633,493 views).",
-      "summaryZh": "参考文献: 《影视传播概论与技巧》 情感倾向理论——维基百科 Industry Life Cycle——Muntasir AI 短剧出海报告——霞光智库 AI 应用系列报告二：AI 重构视频产业，AI 短剧步入快车道——国泰海通 视频视频 《南塘县令有亿点强》 《AAA道士陈末》（B站热门视频，播放 633,493，UP主 阿Test正经比比）",
+      "summary": "几万块就能做出来的短剧，凭什么火遍全球？【阿Test正经比比】 — a popular Bilibili video by 阿Test正经比比 (664,767 views).",
+      "summaryZh": "参考文献: 《影视传播概论与技巧》 情感倾向理论——维基百科 Industry Life Cycle——Muntasir AI 短剧出海报告——霞光智库 AI 应用系列报告二：AI 重构视频产业，AI 短剧步入快车道——国泰海通 视频视频 《南塘县令有亿点强》 《AAA道士陈末》（B站热门视频，播放 664,767，UP主 阿Test正经比比）",
       "tags": [
         "video",
         "bilibili"
@@ -6977,9 +6923,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 633493,
-        "likes": 16507,
-        "danmaku": 1137,
+        "views": 664767,
+        "likes": 16955,
+        "danmaku": 1155,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1rmm9zdE73",
         "fetchedAt": "2026-12-18"
@@ -6993,8 +6939,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】",
       "titleZh": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】",
-      "summary": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】 — a popular Bilibili video by Mr丶Ass (419,475 views).",
-      "summaryZh": "看完不妨点赞、投币、收藏 画面由ai生成，后期、剪辑、配音由人工完成 欢迎加入群聊讨论~920853536 @我bilibilionly投了（B站热门视频，播放 419,475，UP主 Mr丶Ass）",
+      "summary": "假如MAPPA制作了♠️承太郎 VS 迪亚波罗♠️动画【极致打戏】【bilibilionly同人扶持计划】 — a popular Bilibili video by Mr丶Ass (429,238 views).",
+      "summaryZh": "看完不妨点赞、投币、收藏 画面由ai生成，后期、剪辑、配音由人工完成 欢迎加入群聊讨论~920853536 @我bilibilionly投了（B站热门视频，播放 429,238，UP主 Mr丶Ass）",
       "tags": [
         "video",
         "bilibili"
@@ -7028,9 +6974,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 419475,
-        "likes": 32098,
-        "danmaku": 378,
+        "views": 429238,
+        "likes": 33032,
+        "danmaku": 381,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1NMUuzzEE8",
         "fetchedAt": "2026-12-18"
@@ -7044,8 +6990,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版",
       "titleZh": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版",
-      "summary": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版 — a popular Bilibili video by 老暮途 (353,747 views).",
-      "summaryZh": "一直觉得《天降之物》没能以完整的动画形式迎来漫画的结局，是一件非常遗憾的事情。 所以这次尝试借助 AI，将漫画第77话制作成一集完整的动画，算是给自己，也给当年追过这部作品的朋友们圆一个梦。 制作过程中将原作漫画逐格拆分，参考动画人物设定，结合原版声优配音进行分镜设计、AI视频生（B站热门视频，播放 353,747，UP主 老暮途）",
+      "summary": "【天降之物】等了这么多年，终于把漫画大结局做成了动画！第77话｜AI动画化完整版 — a popular Bilibili video by 老暮途 (359,845 views).",
+      "summaryZh": "一直觉得《天降之物》没能以完整的动画形式迎来漫画的结局，是一件非常遗憾的事情。 所以这次尝试借助 AI，将漫画第77话制作成一集完整的动画，算是给自己，也给当年追过这部作品的朋友们圆一个梦。 制作过程中将原作漫画逐格拆分，参考动画人物设定，结合原版声优配音进行分镜设计、AI视频生（B站热门视频，播放 359,845，UP主 老暮途）",
       "tags": [
         "video",
         "bilibili",
@@ -7084,11 +7030,62 @@ window.MODELATLAS_IMPORTED = {
         "ComfyUI"
       ],
       "stats": {
-        "views": 353747,
-        "likes": 29059,
-        "danmaku": 1545,
+        "views": 359845,
+        "likes": 29614,
+        "danmaku": 1585,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1SZCCzeEB3",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1ymmdzeecu",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Gut Genug⚡《你已足够废》废废已废废⚡",
+      "titleZh": "Gut Genug⚡《你已足够废》废废已废废⚡",
+      "summary": "Gut Genug⚡《你已足够废》废废已废废⚡ — a popular Bilibili video by 青时晚 (338,514 views).",
+      "summaryZh": "AI 生成仅供娱乐，标题和封面都是玩梗，无实际意义（B站热门视频，播放 338,514，UP主 青时晚）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-3546894057868162",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1ymmdzeEcu",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1ymmdzeEcu"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1ymmdzeEcu",
+        "website": "https://space.bilibili.com/3546894057868162"
+      },
+      "models": [],
+      "stats": {
+        "views": 338514,
+        "likes": 20141,
+        "danmaku": 236,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1ymmdzeEcu",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -7100,8 +7097,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "异世界当铺2【AI整活放映厅】",
       "titleZh": "异世界当铺2【AI整活放映厅】",
-      "summary": "异世界当铺2【AI整活放映厅】 — a popular Bilibili video by ka殿 (312,722 views).",
-      "summaryZh": "虽然有完整的大纲，但具体的情节编排，台词设计都是要边做边想的，还有人物图，场景图，道具图和特效件，都是要化时间和精力设计的，然后一集的成本上千，目前只能靠投币回血，1枚硬币=30积分，生成1秒4k视频就要785积分。 然后up选bgm，要想一些梗，把梗融入作品，剪辑视频，压缩情节（B站热门视频，播放 312,722，UP主 ka殿）",
+      "summary": "异世界当铺2【AI整活放映厅】 — a popular Bilibili video by ka殿 (329,805 views).",
+      "summaryZh": "虽然有完整的大纲，但具体的情节编排，台词设计都是要边做边想的，还有人物图，场景图，道具图和特效件，都是要化时间和精力设计的，然后一集的成本上千，目前只能靠投币回血，1枚硬币=30积分，生成1秒4k视频就要785积分。 然后up选bgm，要想一些梗，把梗融入作品，剪辑视频，压缩情节（B站热门视频，播放 329,805，UP主 ka殿）",
       "tags": [
         "video",
         "bilibili"
@@ -7135,9 +7132,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 312722,
-        "likes": 38064,
-        "danmaku": 432,
+        "views": 329805,
+        "likes": 39856,
+        "danmaku": 448,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1UBmdz6E3K",
         "fetchedAt": "2026-12-18"
@@ -7151,8 +7148,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】",
       "titleZh": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】",
-      "summary": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】 — a popular Bilibili video by 157幺伍丌 (306,233 views).",
-      "summaryZh": "改编自官方群星计划故事短片pv 点击链接即可游玩链接： https://www.bilibili.com/toy/2ngFKdtCeWFF7IV5/index.html（B站热门视频，播放 306,233，UP主 157幺伍丌）",
+      "summary": "我把威龙的一生做成了游戏！干员故事游戏化01 群星计划——威龙【B站AI创造公开赛】 — a popular Bilibili video by 157幺伍丌 (326,342 views).",
+      "summaryZh": "改编自官方群星计划故事短片pv 点击链接即可游玩链接： https://www.bilibili.com/toy/2ngFKdtCeWFF7IV5/index.html（B站热门视频，播放 326,342，UP主 157幺伍丌）",
       "tags": [
         "video",
         "bilibili"
@@ -7186,9 +7183,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 306233,
-        "likes": 22977,
-        "danmaku": 315,
+        "views": 326342,
+        "likes": 24243,
+        "danmaku": 322,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1XeU3zbEGL",
         "fetchedAt": "2026-12-18"
@@ -7202,8 +7199,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "可灵4.5【斩龙VS雷狼龙】",
       "titleZh": "可灵4.5【斩龙VS雷狼龙】",
-      "summary": "可灵4.5【斩龙VS雷狼龙】 — a popular Bilibili video by 狂想脑 (302,353 views).",
-      "summaryZh": "更换了新片原，应该更清晰 下一期双天对决+投票 求关注 求点赞 求三连（B站热门视频，播放 302,353，UP主 狂想脑）",
+      "summary": "可灵4.5【斩龙VS雷狼龙】 — a popular Bilibili video by 狂想脑 (317,506 views).",
+      "summaryZh": "更换了新片原，应该更清晰 下一期双天对决+投票 求关注 求点赞 求三连（B站热门视频，播放 317,506，UP主 狂想脑）",
       "tags": [
         "video",
         "bilibili",
@@ -7240,62 +7237,11 @@ window.MODELATLAS_IMPORTED = {
         "Kling"
       ],
       "stats": {
-        "views": 302353,
-        "likes": 18310,
-        "danmaku": 369,
+        "views": 317506,
+        "likes": 19170,
+        "danmaku": 374,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1rWmXzWEGS",
-        "fetchedAt": "2026-12-18"
-      },
-      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
-    },
-    {
-      "id": "bilibili-bv1ymmdzeecu",
-      "type": "work",
-      "category": "video",
-      "status": "community-reported",
-      "title": "Gut Genug⚡《你已足够废》废废已废废⚡",
-      "titleZh": "Gut Genug⚡《你已足够废》废废已废废⚡",
-      "summary": "Gut Genug⚡《你已足够废》废废已废废⚡ — a popular Bilibili video by 青时晚 (296,738 views).",
-      "summaryZh": "AI 生成仅供娱乐，标题和封面都是玩梗，无实际意义（B站热门视频，播放 296,738，UP主 青时晚）",
-      "tags": [
-        "video",
-        "bilibili"
-      ],
-      "authorId": "bili-3546894057868162",
-      "attribution": {
-        "workType": "curated",
-        "submittedBy": "ModelAtlas import (Bilibili popular API)",
-        "license": "See Bilibili / creator terms"
-      },
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18",
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-18",
-          "note": "Imported from the public Bilibili popular video API."
-        }
-      ],
-      "relations": [],
-      "editorialPick": false,
-      "source": "https://www.bilibili.com/video/BV1ymmdzeEcu",
-      "demo": {
-        "mode": "video",
-        "platform": "bilibili",
-        "previewUrl": "https://www.bilibili.com/video/BV1ymmdzeEcu"
-      },
-      "links": {
-        "originalPost": "https://www.bilibili.com/video/BV1ymmdzeEcu",
-        "website": "https://space.bilibili.com/3546894057868162"
-      },
-      "models": [],
-      "stats": {
-        "views": 296738,
-        "likes": 17775,
-        "danmaku": 219,
-        "source": "bilibili",
-        "sourceUrl": "https://www.bilibili.com/video/BV1ymmdzeEcu",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -7307,8 +7253,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "凡人小品：韩立吹牛 【AI全民制作人】",
       "titleZh": "凡人小品：韩立吹牛 【AI全民制作人】",
-      "summary": "凡人小品：韩立吹牛 【AI全民制作人】 — a popular Bilibili video by Lucky鱼乐 (263,976 views).",
-      "summaryZh": "-（B站热门视频，播放 263,976，UP主 Lucky鱼乐）",
+      "summary": "凡人小品：韩立吹牛 【AI全民制作人】 — a popular Bilibili video by Lucky鱼乐 (278,373 views).",
+      "summaryZh": "-（B站热门视频，播放 278,373，UP主 Lucky鱼乐）",
       "tags": [
         "video",
         "bilibili"
@@ -7342,62 +7288,11 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 263976,
-        "likes": 13079,
-        "danmaku": 147,
+        "views": 278373,
+        "likes": 13660,
+        "danmaku": 152,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1WxUMzMECr",
-        "fetchedAt": "2026-12-18"
-      },
-      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
-    },
-    {
-      "id": "bilibili-bv1g8utzte4w",
-      "type": "work",
-      "category": "video",
-      "status": "community-reported",
-      "title": "AI突防加密体系：我在校内论坛见证密码学突破",
-      "titleZh": "AI突防加密体系：我在校内论坛见证密码学突破",
-      "summary": "AI突防加密体系：我在校内论坛见证密码学突破 — a popular Bilibili video by 分析学爱好者 (193,381 views).",
-      "summaryZh": "-（B站热门视频，播放 193,381，UP主 分析学爱好者）",
-      "tags": [
-        "video",
-        "bilibili"
-      ],
-      "authorId": "bili-441167301",
-      "attribution": {
-        "workType": "curated",
-        "submittedBy": "ModelAtlas import (Bilibili popular API)",
-        "license": "See Bilibili / creator terms"
-      },
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18",
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-18",
-          "note": "Imported from the public Bilibili popular video API."
-        }
-      ],
-      "relations": [],
-      "editorialPick": false,
-      "source": "https://www.bilibili.com/video/BV1g8UtzTE4w",
-      "demo": {
-        "mode": "video",
-        "platform": "bilibili",
-        "previewUrl": "https://www.bilibili.com/video/BV1g8UtzTE4w"
-      },
-      "links": {
-        "originalPost": "https://www.bilibili.com/video/BV1g8UtzTE4w",
-        "website": "https://space.bilibili.com/441167301"
-      },
-      "models": [],
-      "stats": {
-        "views": 193381,
-        "likes": 6263,
-        "danmaku": 235,
-        "source": "bilibili",
-        "sourceUrl": "https://www.bilibili.com/video/BV1g8UtzTE4w",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -7409,8 +7304,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "震惊！顶流粉丝撕x大战竟是这样？！丨妖怪澡堂丨第十二回丨【AI整活放映厅】",
       "titleZh": "震惊！顶流粉丝撕x大战竟是这样？！丨妖怪澡堂丨第十二回丨【AI整活放映厅】",
-      "summary": "震惊！顶流粉丝撕x大战竟是这样？！丨妖怪澡堂丨第十二回丨【AI整活放映厅】 — a popular Bilibili video by 叫兽易小星 (187,574 views).",
-      "summaryZh": "假师徒走红捞金，护哥哥无视真相。（B站热门视频，播放 187,574，UP主 叫兽易小星）",
+      "summary": "震惊！顶流粉丝撕x大战竟是这样？！丨妖怪澡堂丨第十二回丨【AI整活放映厅】 — a popular Bilibili video by 叫兽易小星 (269,154 views).",
+      "summaryZh": "假师徒走红捞金，护哥哥无视真相。（B站热门视频，播放 269,154，UP主 叫兽易小星）",
       "tags": [
         "video",
         "bilibili"
@@ -7444,11 +7339,62 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 187574,
-        "likes": 4001,
-        "danmaku": 309,
+        "views": 269154,
+        "likes": 4328,
+        "danmaku": 321,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1bEmozVEwJ",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1g8utzte4w",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "AI突防加密体系：我在校内论坛见证密码学突破",
+      "titleZh": "AI突防加密体系：我在校内论坛见证密码学突破",
+      "summary": "AI突防加密体系：我在校内论坛见证密码学突破 — a popular Bilibili video by 分析学爱好者 (199,259 views).",
+      "summaryZh": "-（B站热门视频，播放 199,259，UP主 分析学爱好者）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-441167301",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1g8UtzTE4w",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1g8UtzTE4w"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1g8UtzTE4w",
+        "website": "https://space.bilibili.com/441167301"
+      },
+      "models": [],
+      "stats": {
+        "views": 199259,
+        "likes": 6482,
+        "danmaku": 240,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1g8UtzTE4w",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -7460,8 +7406,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "【微电影】星河外卖员：智械危机",
       "titleZh": "【微电影】星河外卖员：智械危机",
-      "summary": "【微电影】星河外卖员：智械危机 — a popular Bilibili video by 最后讲述者 (129,350 views).",
-      "summaryZh": "既然拖更了一周，那就索性来一集大的吧！希望大家能吃饱~ （希望我们这个时间线AI叛乱那天能看到这个视频绕我一命）这期是目前耗费成本最高的，已经几乎燃尽了，求求大家能多多三连QAQ BGM：Humansongs by Po-uta（B站热门视频，播放 129,350，UP主 最后讲述者）",
+      "summary": "【微电影】星河外卖员：智械危机 — a popular Bilibili video by 最后讲述者 (197,846 views).",
+      "summaryZh": "既然拖更了一周，那就索性来一集大的吧！希望大家能吃饱~ （希望我们这个时间线AI叛乱那天能看到这个视频绕我一命）这期是目前耗费成本最高的，已经几乎燃尽了，求求大家能多多三连QAQ BGM：Humansongs by Po-uta（B站热门视频，播放 197,846，UP主 最后讲述者）",
       "tags": [
         "video",
         "bilibili"
@@ -7495,11 +7441,62 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 129350,
-        "likes": 9517,
-        "danmaku": 1226,
+        "views": 197846,
+        "likes": 12826,
+        "danmaku": 1324,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV11CU8zNEWD",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1xtmozdey2",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "一眼AI？可这一眼，我走了好远...",
+      "titleZh": "一眼AI？可这一眼，我走了好远...",
+      "summary": "一眼AI？可这一眼，我走了好远... — a popular Bilibili video by 雪鸢_P (131,792 views).",
+      "summaryZh": "谁又不是一点点积累审美 努力成长起来的普通人呢...... bgm：BV1SKsK6fEg5 《譬如我》（B站热门视频，播放 131,792，UP主 雪鸢_P）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-89207418",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1XTmozDEY2",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1XTmozDEY2"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1XTmozDEY2",
+        "website": "https://space.bilibili.com/89207418"
+      },
+      "models": [],
+      "stats": {
+        "views": 131792,
+        "likes": 48234,
+        "danmaku": 75,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1XTmozDEY2",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -7511,8 +7508,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "如果GPT 6.3 Astra出现在2013（1）",
       "titleZh": "如果GPT 6.3 Astra出现在2013（1）",
-      "summary": "如果GPT 6.3 Astra出现在2013（1） — a popular Bilibili video by 木数难数 (111,759 views).",
-      "summaryZh": "第二集已更新！点这里看下一集 https://www.bilibili.com/video/BV1dWmZzZEuf/ 2013 年国庆，室友在等我开黑，我在等《英雄联盟》下完。 趁这工夫，我把弟弟的数学题发给了新电脑自带的聊天软件——ChatGPT。 本片为虚构演绎，采用 AI（B站热门视频，播放 111,759，UP主 木数难数）",
+      "summary": "如果GPT 6.3 Astra出现在2013（1） — a popular Bilibili video by 木数难数 (123,769 views).",
+      "summaryZh": "第二集已更新！点这里看下一集 https://www.bilibili.com/video/BV1dWmZzZEuf/ 2013 年国庆，室友在等我开黑，我在等《英雄联盟》下完。 趁这工夫，我把弟弟的数学题发给了新电脑自带的聊天软件——ChatGPT。 本片为虚构演绎，采用 AI（B站热门视频，播放 123,769，UP主 木数难数）",
       "tags": [
         "video",
         "bilibili",
@@ -7549,9 +7546,9 @@ window.MODELATLAS_IMPORTED = {
         "GPT"
       ],
       "stats": {
-        "views": 111759,
-        "likes": 7955,
-        "danmaku": 185,
+        "views": 123769,
+        "likes": 8714,
+        "danmaku": 198,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1DCUwzhEJ1",
         "fetchedAt": "2026-12-18"
@@ -7565,8 +7562,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】",
       "titleZh": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】",
-      "summary": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】 — a popular Bilibili video by EdmundDZhang (89,839 views).",
-      "summaryZh": "2026年末首款3A恐怖大作！连同直播调教AI，做AI视频和做AI游戏一共花了大概11个小时左右，中间还搓了几个小软件。（B站热门视频，播放 89,839，UP主 EdmundDZhang）",
+      "summary": "一年玩800多款游戏的我 用AI制作了一款游戏【B站AI创造公开赛】 — a popular Bilibili video by EdmundDZhang (99,707 views).",
+      "summaryZh": "2026年末首款3A恐怖大作！连同直播调教AI，做AI视频和做AI游戏一共花了大概11个小时左右，中间还搓了几个小软件。（B站热门视频，播放 99,707，UP主 EdmundDZhang）",
       "tags": [
         "video",
         "bilibili"
@@ -7600,11 +7597,62 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 89839,
-        "likes": 7239,
-        "danmaku": 212,
+        "views": 99707,
+        "likes": 7768,
+        "danmaku": 228,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1oHU8zJEMH",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1cxmdzwebg",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】",
+      "titleZh": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】",
+      "summary": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】 — a popular Bilibili video by 欧了么哒 (97,783 views).",
+      "summaryZh": "鼠鼠模拟器https://www.bilibili.com/toy/OwpPr0zb9mtVTVsq/index.html【Bilibili Toy】 这野人魔了，是个魔人……（B站热门视频，播放 97,783，UP主 欧了么哒）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-1475102197",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1cXmdzwEbG",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1cXmdzwEbG"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1cXmdzwEbG",
+        "website": "https://space.bilibili.com/1475102197"
+      },
+      "models": [],
+      "stats": {
+        "views": 97783,
+        "likes": 9245,
+        "danmaku": 778,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1cXmdzwEbG",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -7616,8 +7664,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】",
       "titleZh": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】",
-      "summary": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】 — a popular Bilibili video by 阿青做游戏 (76,779 views).",
-      "summaryZh": "不用下载，B站点开就能玩：https://www.bilibili.com/toy/shangdi/index.html 正式版加了：神临（顶着你的头像下场砍人）、许愿、昼夜天气、血月丰年这些异象、巨人海怪僵尸龙卷风火山、坐船火车、英雄和复活、给国家改名，二十一个神迹随便放 不想（B站热门视频，播放 76,779，UP主 阿青做游戏）",
+      "summary": "上帝模拟器正式版来了！这次你可以亲自下凡了【B站AI创造公开赛】 — a popular Bilibili video by 阿青做游戏 (86,204 views).",
+      "summaryZh": "不用下载，B站点开就能玩：https://www.bilibili.com/toy/shangdi/index.html 正式版加了：神临（顶着你的头像下场砍人）、许愿、昼夜天气、血月丰年这些异象、巨人海怪僵尸龙卷风火山、坐船火车、英雄和复活、给国家改名，二十一个神迹随便放 不想（B站热门视频，播放 86,204，UP主 阿青做游戏）",
       "tags": [
         "video",
         "bilibili"
@@ -7651,9 +7699,9 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 76779,
-        "likes": 10801,
-        "danmaku": 113,
+        "views": 86204,
+        "likes": 12153,
+        "danmaku": 114,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1YKmozHE1e",
         "fetchedAt": "2026-12-18"
@@ -7667,8 +7715,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "这才是龙珠GT的真正打戏！可灵4.5重置龙珠GT！夯爆了",
       "titleZh": "这才是龙珠GT的真正打戏！可灵4.5重置龙珠GT！夯爆了",
-      "summary": "这才是龙珠GT的真正打戏！可灵4.5重置龙珠GT！夯爆了 — a popular Bilibili video by 暴怒的兔宝宝 (75,244 views).",
-      "summaryZh": "点个赞吧（B站热门视频，播放 75,244，UP主 暴怒的兔宝宝）",
+      "summary": "这才是龙珠GT的真正打戏！可灵4.5重置龙珠GT！夯爆了 — a popular Bilibili video by 暴怒的兔宝宝 (85,529 views).",
+      "summaryZh": "点个赞吧（B站热门视频，播放 85,529，UP主 暴怒的兔宝宝）",
       "tags": [
         "video",
         "bilibili",
@@ -7705,113 +7753,11 @@ window.MODELATLAS_IMPORTED = {
         "Kling"
       ],
       "stats": {
-        "views": 75244,
-        "likes": 3062,
-        "danmaku": 164,
+        "views": 85529,
+        "likes": 3464,
+        "danmaku": 187,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV145U4ztE3R",
-        "fetchedAt": "2026-12-18"
-      },
-      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
-    },
-    {
-      "id": "bilibili-bv1cxmdzwebg",
-      "type": "work",
-      "category": "video",
-      "status": "community-reported",
-      "title": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】",
-      "titleZh": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】",
-      "summary": "野人魔了！鼠鼠模拟器……【B站AI创造公开赛】 — a popular Bilibili video by 欧了么哒 (69,856 views).",
-      "summaryZh": "鼠鼠模拟器https://www.bilibili.com/toy/OwpPr0zb9mtVTVsq/index.html【Bilibili Toy】 这野人魔了，是个魔人……（B站热门视频，播放 69,856，UP主 欧了么哒）",
-      "tags": [
-        "video",
-        "bilibili"
-      ],
-      "authorId": "bili-1475102197",
-      "attribution": {
-        "workType": "curated",
-        "submittedBy": "ModelAtlas import (Bilibili popular API)",
-        "license": "See Bilibili / creator terms"
-      },
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18",
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-18",
-          "note": "Imported from the public Bilibili popular video API."
-        }
-      ],
-      "relations": [],
-      "editorialPick": false,
-      "source": "https://www.bilibili.com/video/BV1cXmdzwEbG",
-      "demo": {
-        "mode": "video",
-        "platform": "bilibili",
-        "previewUrl": "https://www.bilibili.com/video/BV1cXmdzwEbG"
-      },
-      "links": {
-        "originalPost": "https://www.bilibili.com/video/BV1cXmdzwEbG",
-        "website": "https://space.bilibili.com/1475102197"
-      },
-      "models": [],
-      "stats": {
-        "views": 69856,
-        "likes": 7498,
-        "danmaku": 758,
-        "source": "bilibili",
-        "sourceUrl": "https://www.bilibili.com/video/BV1cXmdzwEbG",
-        "fetchedAt": "2026-12-18"
-      },
-      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
-    },
-    {
-      "id": "bilibili-bv1ynmrz5eev",
-      "type": "work",
-      "category": "video",
-      "status": "community-reported",
-      "title": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】",
-      "titleZh": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】",
-      "summary": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】 — a popular Bilibili video by 牢大百科 (53,277 views).",
-      "summaryZh": "这又是一期全新的实验性节目！故事开头是牢大给的，经典长刀之夜开头。在给完角色设定和开头之后，让AI自由发挥。为了避免出现鱼八股，防御性写作，故障极其猫，顺便省点token，牢大会让AI出梗概，如果有关键台词可以直接写。后续再由哈基米和牢大扩写为完整段落。剧情走向全部是AI自己写的（B站热门视频，播放 53,277，UP主 牢大百科）",
-      "tags": [
-        "video",
-        "bilibili"
-      ],
-      "authorId": "bili-129139887",
-      "attribution": {
-        "workType": "curated",
-        "submittedBy": "ModelAtlas import (Bilibili popular API)",
-        "license": "See Bilibili / creator terms"
-      },
-      "version": "1.0.0",
-      "updatedAt": "2026-12-18",
-      "changelog": [
-        {
-          "version": "1.0.0",
-          "date": "2026-12-18",
-          "note": "Imported from the public Bilibili popular video API."
-        }
-      ],
-      "relations": [],
-      "editorialPick": false,
-      "source": "https://www.bilibili.com/video/BV1YNmRz5EEV",
-      "demo": {
-        "mode": "video",
-        "platform": "bilibili",
-        "previewUrl": "https://www.bilibili.com/video/BV1YNmRz5EEV"
-      },
-      "links": {
-        "originalPost": "https://www.bilibili.com/video/BV1YNmRz5EEV",
-        "website": "https://space.bilibili.com/129139887"
-      },
-      "models": [],
-      "stats": {
-        "views": 53277,
-        "likes": 5707,
-        "danmaku": 5512,
-        "source": "bilibili",
-        "sourceUrl": "https://www.bilibili.com/video/BV1YNmRz5EEV",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
@@ -7823,8 +7769,8 @@ window.MODELATLAS_IMPORTED = {
       "status": "community-reported",
       "title": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】",
       "titleZh": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】",
-      "summary": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】 — a popular Bilibili video by 抽乐个大象 (51,009 views).",
-      "summaryZh": "中文原版 BV1bW411n7fY 英文填词 BV1Et411H79x 音乐基底 av18521530 感谢各位B站前辈大佬们的精彩创作！ 上一期重制的《bad guy 大忽悠》承蒙大家厚爱，索性这次就玩把更大的，咱也算是参与了一个多亿的项目了。 都说超级碗是美国春晚，那这回干脆（B站热门视频，播放 51,009，UP主 抽乐个大象）",
+      "summary": "⚡《新念诗之王》｜ 赵本山巡演美国场⚡【AI MV大赛】 — a popular Bilibili video by 抽乐个大象 (76,593 views).",
+      "summaryZh": "中文原版 BV1bW411n7fY 英文填词 BV1Et411H79x 音乐基底 av18521530 感谢各位B站前辈大佬们的精彩创作！ 上一期重制的《bad guy 大忽悠》承蒙大家厚爱，索性这次就玩把更大的，咱也算是参与了一个多亿的项目了。 都说超级碗是美国春晚，那这回干脆（B站热门视频，播放 76,593，UP主 抽乐个大象）",
       "tags": [
         "video",
         "bilibili"
@@ -7858,14 +7804,1021 @@ window.MODELATLAS_IMPORTED = {
       },
       "models": [],
       "stats": {
-        "views": 51009,
-        "likes": 5167,
-        "danmaku": 515,
+        "views": 76593,
+        "likes": 7689,
+        "danmaku": 626,
         "source": "bilibili",
         "sourceUrl": "https://www.bilibili.com/video/BV1FLU8zsEkD",
         "fetchedAt": "2026-12-18"
       },
       "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "bilibili-bv1ynmrz5eev",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】",
+      "titleZh": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】",
+      "summary": "没有人类了！六个AI写的少女乐队番，故事能有多扭曲？【故事接龙01】 — a popular Bilibili video by 牢大百科 (64,269 views).",
+      "summaryZh": "这又是一期全新的实验性节目！故事开头是牢大给的，经典长刀之夜开头。在给完角色设定和开头之后，让AI自由发挥。为了避免出现鱼八股，防御性写作，故障极其猫，顺便省点token，牢大会让AI出梗概，如果有关键台词可以直接写。后续再由哈基米和牢大扩写为完整段落。剧情走向全部是AI自己写的（B站热门视频，播放 64,269，UP主 牢大百科）",
+      "tags": [
+        "video",
+        "bilibili"
+      ],
+      "authorId": "bili-129139887",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (Bilibili popular API)",
+        "license": "See Bilibili / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from the public Bilibili popular video API."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.bilibili.com/video/BV1YNmRz5EEV",
+      "demo": {
+        "mode": "video",
+        "platform": "bilibili",
+        "previewUrl": "https://www.bilibili.com/video/BV1YNmRz5EEV"
+      },
+      "links": {
+        "originalPost": "https://www.bilibili.com/video/BV1YNmRz5EEV",
+        "website": "https://space.bilibili.com/129139887"
+      },
+      "models": [],
+      "stats": {
+        "views": 64269,
+        "likes": 6514,
+        "danmaku": 6199,
+        "source": "bilibili",
+        "sourceUrl": "https://www.bilibili.com/video/BV1YNmRz5EEV",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: imported from the public Bilibili popular video API (view/like counts captured at fetch time)."
+    },
+    {
+      "id": "youtube-gzneghpxwju",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Introducing Sora 2",
+      "titleZh": "Introducing Sora 2",
+      "summary": "OpenAI — YouTube video with 553,145 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（553,145 播放），作者：OpenAI。",
+      "tags": [
+        "video",
+        "youtube",
+        "sora-2"
+      ],
+      "authorId": "yt-openai",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=gzneGhpXwjU"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+        "website": "https://www.youtube.com/@OpenAI"
+      },
+      "models": [
+        "Sora 2"
+      ],
+      "stats": {
+        "views": 553145,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=gzneGhpXwjU",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-1paowkvcjp0",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Sound on for Sora 2",
+      "titleZh": "Sound on for Sora 2",
+      "summary": "OpenAI — YouTube video with 558,775 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（558,775 播放），作者：OpenAI。",
+      "tags": [
+        "video",
+        "youtube",
+        "sora-2"
+      ],
+      "authorId": "yt-openai",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=1PaoWKvcJP0",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=1PaoWKvcJP0"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=1PaoWKvcJP0",
+        "website": "https://www.youtube.com/@OpenAI"
+      },
+      "models": [
+        "Sora 2"
+      ],
+      "stats": {
+        "views": 558775,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=1PaoWKvcJP0",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-hk6y8dapn-0",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Introducing Sora — OpenAI’s text-to-video model",
+      "titleZh": "Introducing Sora — OpenAI’s text-to-video model",
+      "summary": "OpenAI — YouTube video with 4,230,380 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（4,230,380 播放），作者：OpenAI。",
+      "tags": [
+        "video",
+        "youtube",
+        "sora"
+      ],
+      "authorId": "yt-openai",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=HK6y8DAPN_0"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+        "website": "https://www.youtube.com/@OpenAI"
+      },
+      "models": [
+        "Sora"
+      ],
+      "stats": {
+        "views": 4230380,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=HK6y8DAPN_0",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-odyroow1dco",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Meet Veo 3, our latest video generation model",
+      "titleZh": "Meet Veo 3, our latest video generation model",
+      "summary": "Google — YouTube video with 407,000 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（407,000 播放），作者：Google。",
+      "tags": [
+        "video",
+        "youtube",
+        "veo-3"
+      ],
+      "authorId": "yt-google",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=ODyROOW1dCo"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+        "website": "https://www.youtube.com/@Google"
+      },
+      "models": [
+        "Veo 3"
+      ],
+      "stats": {
+        "views": 407000,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=ODyROOW1dCo",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-mcfmn0ukrt0",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Veo 3 demo | Sailor and the sea",
+      "titleZh": "Veo 3 demo | Sailor and the sea",
+      "summary": "Google DeepMind — YouTube video with 556,560 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（556,560 播放），作者：Google DeepMind。",
+      "tags": [
+        "video",
+        "youtube",
+        "veo-3"
+      ],
+      "authorId": "yt-google-deepmind",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=mCFMn0UkRt0",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=mCFMn0UkRt0"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=mCFMn0UkRt0",
+        "website": "https://www.youtube.com/@googledeepmind"
+      },
+      "models": [
+        "Veo 3"
+      ],
+      "stats": {
+        "views": 556560,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=mCFMn0UkRt0",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-i06ef8alr2y",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Veo 3.1 - Designed to empower creatives",
+      "titleZh": "Veo 3.1 - Designed to empower creatives",
+      "summary": "Google DeepMind — YouTube video with 123,696 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（123,696 播放），作者：Google DeepMind。",
+      "tags": [
+        "video",
+        "youtube",
+        "veo-3-1"
+      ],
+      "authorId": "yt-google-deepmind",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=I06Ef8alr2Y",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=I06Ef8alr2Y"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=I06Ef8alr2Y",
+        "website": "https://www.youtube.com/@googledeepmind"
+      },
+      "models": [
+        "Veo 3.1"
+      ],
+      "stats": {
+        "views": 123696,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=I06Ef8alr2Y",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-ajpk3yttkz4",
+      "type": "work",
+      "category": "code",
+      "status": "community-reported",
+      "title": "Introducing Claude Code",
+      "titleZh": "Introducing Claude Code",
+      "summary": "Anthropic — YouTube video with 986,614 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（986,614 播放），作者：Anthropic。",
+      "tags": [
+        "video",
+        "youtube",
+        "code",
+        "claude-code",
+        "claude"
+      ],
+      "authorId": "yt-anthropic",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=AJpK3YTTKZ4"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+        "website": "https://www.youtube.com/@anthropic-ai"
+      },
+      "models": [
+        "Claude Code",
+        "Claude"
+      ],
+      "stats": {
+        "views": 986614,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=AJpK3YTTKZ4",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-owmu0pyyzbc",
+      "type": "work",
+      "category": "code",
+      "status": "community-reported",
+      "title": "Claude Code modernizes a legacy COBOL codebase",
+      "titleZh": "Claude Code modernizes a legacy COBOL codebase",
+      "summary": "Anthropic — YouTube video with 113,183 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（113,183 播放），作者：Anthropic。",
+      "tags": [
+        "video",
+        "youtube",
+        "code",
+        "claude-code",
+        "claude"
+      ],
+      "authorId": "yt-anthropic",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=OwMu0pyYZBc",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=OwMu0pyYZBc"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=OwMu0pyYZBc",
+        "website": "https://www.youtube.com/@anthropic-ai"
+      },
+      "models": [
+        "Claude Code",
+        "Claude"
+      ],
+      "stats": {
+        "views": 113183,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=OwMu0pyYZBc",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-ghg9q7ptptg",
+      "type": "work",
+      "category": "code",
+      "status": "community-reported",
+      "title": "Claude Code Review, explained",
+      "titleZh": "Claude Code Review, explained",
+      "summary": "Claude — YouTube video with 695,794 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（695,794 播放），作者：Claude。",
+      "tags": [
+        "video",
+        "youtube",
+        "code",
+        "claude-code",
+        "claude"
+      ],
+      "authorId": "yt-claude",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=ghg9q7ptPtg",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=ghg9q7ptPtg"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=ghg9q7ptPtg",
+        "website": "https://www.youtube.com/@claude"
+      },
+      "models": [
+        "Claude Code",
+        "Claude"
+      ],
+      "stats": {
+        "views": 695794,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=ghg9q7ptPtg",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-1lmrm6xuisy",
+      "type": "work",
+      "category": "audio",
+      "status": "community-reported",
+      "title": "Suno Studio – The first-ever generative audio workstation",
+      "titleZh": "Suno Studio – The first-ever generative audio workstation",
+      "summary": "Suno Music — YouTube video with 193,377,075 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（193,377,075 播放），作者：Suno Music。",
+      "tags": [
+        "video",
+        "youtube",
+        "audio",
+        "suno"
+      ],
+      "authorId": "yt-suno-music",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=1lmRm6XUisY",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=1lmRm6XUisY"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=1lmRm6XUisY",
+        "website": "https://www.youtube.com/@suno"
+      },
+      "models": [
+        "Suno"
+      ],
+      "stats": {
+        "views": 193377075,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=1lmRm6XUisY",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-72r1njnaune",
+      "type": "work",
+      "category": "audio",
+      "status": "community-reported",
+      "title": "Suno Ai Tutorial 2026 (For Complete Beginners)",
+      "titleZh": "Suno Ai Tutorial 2026 (For Complete Beginners)",
+      "summary": "ChillPanic — YouTube video with 484,878 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（484,878 播放），作者：ChillPanic。",
+      "tags": [
+        "video",
+        "youtube",
+        "audio",
+        "suno"
+      ],
+      "authorId": "yt-chillpanic",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=72R1NjNaUnE",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=72R1NjNaUnE"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=72R1NjNaUnE",
+        "website": "https://www.youtube.com/@chillpanic"
+      },
+      "models": [
+        "Suno"
+      ],
+      "stats": {
+        "views": 484878,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=72R1NjNaUnE",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-xd-7fnphzqy",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Kling 3.0 Model: Everyone a Director. It’s Time.",
+      "titleZh": "Kling 3.0 Model: Everyone a Director. It’s Time.",
+      "summary": "Kling AI — YouTube video with 47,280 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（47,280 播放），作者：Kling AI。",
+      "tags": [
+        "video",
+        "youtube",
+        "kling"
+      ],
+      "authorId": "yt-kling-ai",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=XD_7FNPhZQY",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=XD_7FNPhZQY"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=XD_7FNPhZQY",
+        "website": "https://www.youtube.com/@Kling_ai"
+      },
+      "models": [
+        "Kling"
+      ],
+      "stats": {
+        "views": 47280,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=XD_7FNPhZQY",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-pzoh1v5gaw0",
+      "type": "work",
+      "category": "video",
+      "status": "community-reported",
+      "title": "Kling AI 4.0 Tutorial | How to Make Cinematic AI Videos",
+      "titleZh": "Kling AI 4.0 Tutorial | How to Make Cinematic AI Videos",
+      "summary": "FILM CRUX — YouTube video with 1,133,049 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（1,133,049 播放），作者：FILM CRUX。",
+      "tags": [
+        "video",
+        "youtube",
+        "kling"
+      ],
+      "authorId": "yt-film-crux",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=PzOH1v5GaW0",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=PzOH1v5GaW0"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=PzOH1v5GaW0",
+        "website": "https://www.youtube.com/@FILMCRUX"
+      },
+      "models": [
+        "Kling"
+      ],
+      "stats": {
+        "views": 1133049,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=PzOH1v5GaW0",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-hl7kwmwklju",
+      "type": "work",
+      "category": "code",
+      "status": "community-reported",
+      "title": "How to Use ComfyUI (Step-by-Step Tutorial)",
+      "titleZh": "How to Use ComfyUI (Step-by-Step Tutorial)",
+      "summary": "Kevin Stratvert — YouTube video with 516,820 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（516,820 播放），作者：Kevin Stratvert。",
+      "tags": [
+        "video",
+        "youtube",
+        "code",
+        "comfyui"
+      ],
+      "authorId": "yt-kevin-stratvert",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=hl7kwMwkLJU",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=hl7kwMwkLJU"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=hl7kwMwkLJU",
+        "website": "https://www.youtube.com/@KevinStratvert"
+      },
+      "models": [
+        "ComfyUI"
+      ],
+      "stats": {
+        "views": 516820,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=hl7kwMwkLJU",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-44eff-trisg",
+      "type": "work",
+      "category": "automation",
+      "status": "community-reported",
+      "title": "Intro to Agent Builder",
+      "titleZh": "Intro to Agent Builder",
+      "summary": "OpenAI — YouTube video with 1,761,221 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（1,761,221 播放），作者：OpenAI。",
+      "tags": [
+        "video",
+        "youtube",
+        "automation",
+        "agent-builder",
+        "gpt"
+      ],
+      "authorId": "yt-openai",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=44eFf-tRiSg",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=44eFf-tRiSg"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=44eFf-tRiSg",
+        "website": "https://www.youtube.com/@OpenAI"
+      },
+      "models": [
+        "Agent Builder",
+        "GPT"
+      ],
+      "stats": {
+        "views": 1761221,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=44eFf-tRiSg",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-dwgnk1dufsm",
+      "type": "work",
+      "category": "automation",
+      "status": "community-reported",
+      "title": "AgentKit Demo",
+      "titleZh": "AgentKit Demo",
+      "summary": "OpenAI — YouTube video with 52,750 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（52,750 播放），作者：OpenAI。",
+      "tags": [
+        "video",
+        "youtube",
+        "automation",
+        "agentkit",
+        "gpt"
+      ],
+      "authorId": "yt-openai",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=DwGNK1DUFsM",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=DwGNK1DUFsM"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=DwGNK1DUFsM",
+        "website": "https://www.youtube.com/@OpenAI"
+      },
+      "models": [
+        "AgentKit",
+        "GPT"
+      ],
+      "stats": {
+        "views": 52750,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=DwGNK1DUFsM",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-p5-ooyksjhy",
+      "type": "work",
+      "category": "image",
+      "status": "community-reported",
+      "title": "Midjourney V7 Guide: Recreate Any Image or Style Consistently",
+      "titleZh": "Midjourney V7 Guide: Recreate Any Image or Style Consistently",
+      "summary": "CyberJungle — YouTube video with 77,252 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（77,252 播放），作者：CyberJungle。",
+      "tags": [
+        "video",
+        "youtube",
+        "image",
+        "midjourney"
+      ],
+      "authorId": "yt-cyberjungle",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=P5_oOykSjHY",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=P5_oOykSjHY"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=P5_oOykSjHY",
+        "website": "https://www.youtube.com/@cyberjungle"
+      },
+      "models": [
+        "Midjourney"
+      ],
+      "stats": {
+        "views": 77252,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=P5_oOykSjHY",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
+    },
+    {
+      "id": "youtube-8ezaa3it22m",
+      "type": "work",
+      "category": "image",
+      "status": "community-reported",
+      "title": "Midjourney V7 Is Here! Was It Worth The Wait?",
+      "titleZh": "Midjourney V7 Is Here! Was It Worth The Wait?",
+      "summary": "Theoretically Media — YouTube video with 44,645 views at fetch time.",
+      "summaryZh": "YouTube 热门视频（44,645 播放），作者：Theoretically Media。",
+      "tags": [
+        "video",
+        "youtube",
+        "image",
+        "midjourney"
+      ],
+      "authorId": "yt-theoretically-media",
+      "attribution": {
+        "workType": "curated",
+        "submittedBy": "ModelAtlas import (YouTube metadata)",
+        "license": "See YouTube / creator terms"
+      },
+      "version": "1.0.0",
+      "updatedAt": "2026-12-18",
+      "changelog": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "note": "Imported from public YouTube metadata (oEmbed + watch page)."
+        }
+      ],
+      "relations": [],
+      "editorialPick": false,
+      "source": "https://www.youtube.com/watch?v=8eZaA3iT22M",
+      "demo": {
+        "mode": "video",
+        "platform": "youtube",
+        "previewUrl": "https://www.youtube.com/watch?v=8eZaA3iT22M"
+      },
+      "links": {
+        "originalPost": "https://www.youtube.com/watch?v=8eZaA3iT22M",
+        "website": "https://www.youtube.com/@TheoreticallyMedia"
+      },
+      "models": [
+        "Midjourney"
+      ],
+      "stats": {
+        "views": 44645,
+        "source": "youtube",
+        "sourceUrl": "https://www.youtube.com/watch?v=8eZaA3iT22M",
+        "fetchedAt": "2026-12-18"
+      },
+      "evidence": "Community reported: title, channel and view count parsed from public YouTube oEmbed + watch page at fetch time."
     }
   ],
   "authors": [
@@ -8398,6 +9351,14 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/3546741672512264"
     },
     {
+      "id": "bili-3632299398662224",
+      "name": "阿青做游戏",
+      "nameZh": "阿青做游戏",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/3632299398662224"
+    },
+    {
       "id": "bili-3707000697391372",
       "name": "ka殿",
       "nameZh": "ka殿",
@@ -8414,44 +9375,12 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/703186600"
     },
     {
-      "id": "bili-3632299398662224",
-      "name": "阿青做游戏",
-      "nameZh": "阿青做游戏",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/3632299398662224"
-    },
-    {
-      "id": "bili-434376696",
-      "name": "阿Test正经比比",
-      "nameZh": "阿Test正经比比",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/434376696"
-    },
-    {
-      "id": "bili-4662548",
-      "name": "狂想脑",
-      "nameZh": "狂想脑",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/4662548"
-    },
-    {
       "id": "bili-2835818",
       "name": "熟练丶",
       "nameZh": "熟练丶",
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
       "website": "https://space.bilibili.com/2835818"
-    },
-    {
-      "id": "bili-570592",
-      "name": "真誠最高",
-      "nameZh": "真誠最高",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/570592"
     },
     {
       "id": "bili-336273011",
@@ -8462,12 +9391,28 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/336273011"
     },
     {
-      "id": "bili-3747562181888127",
-      "name": "少年白与花",
-      "nameZh": "少年白与花",
+      "id": "bili-4662548",
+      "name": "狂想脑",
+      "nameZh": "狂想脑",
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/3747562181888127"
+      "website": "https://space.bilibili.com/4662548"
+    },
+    {
+      "id": "bili-434376696",
+      "name": "阿Test正经比比",
+      "nameZh": "阿Test正经比比",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/434376696"
+    },
+    {
+      "id": "bili-570592",
+      "name": "真誠最高",
+      "nameZh": "真誠最高",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/570592"
     },
     {
       "id": "bili-1924115277",
@@ -8478,6 +9423,14 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/1924115277"
     },
     {
+      "id": "bili-3747562181888127",
+      "name": "少年白与花",
+      "nameZh": "少年白与花",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/3747562181888127"
+    },
+    {
       "id": "bili-181065872",
       "name": "老暮途",
       "nameZh": "老暮途",
@@ -8486,20 +9439,44 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/181065872"
     },
     {
+      "id": "bili-1475102197",
+      "name": "欧了么哒",
+      "nameZh": "欧了么哒",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/1475102197"
+    },
+    {
+      "id": "bili-2075871844",
+      "name": "Lucky鱼乐",
+      "nameZh": "Lucky鱼乐",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/2075871844"
+    },
+    {
+      "id": "bili-233474257",
+      "name": "是蒋先生哇",
+      "nameZh": "是蒋先生哇",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/233474257"
+    },
+    {
+      "id": "bili-44748304",
+      "name": "冬冰",
+      "nameZh": "冬冰",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/44748304"
+    },
+    {
       "id": "bili-3300049",
       "name": "木数难数",
       "nameZh": "木数难数",
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
       "website": "https://space.bilibili.com/3300049"
-    },
-    {
-      "id": "bili-433351",
-      "name": "EdmundDZhang",
-      "nameZh": "EdmundDZhang",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/433351"
     },
     {
       "id": "bili-129139887",
@@ -8518,20 +9495,12 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/3707020811176784"
     },
     {
-      "id": "bili-44748304",
-      "name": "冬冰",
-      "nameZh": "冬冰",
+      "id": "bili-433351",
+      "name": "EdmundDZhang",
+      "nameZh": "EdmundDZhang",
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/44748304"
-    },
-    {
-      "id": "bili-233474257",
-      "name": "是蒋先生哇",
-      "nameZh": "是蒋先生哇",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/233474257"
+      "website": "https://space.bilibili.com/433351"
     },
     {
       "id": "bili-3691007608621812",
@@ -8540,22 +9509,6 @@ window.MODELATLAS_IMPORTED = {
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
       "website": "https://space.bilibili.com/3691007608621812"
-    },
-    {
-      "id": "bili-2075871844",
-      "name": "Lucky鱼乐",
-      "nameZh": "Lucky鱼乐",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/2075871844"
-    },
-    {
-      "id": "bili-1475102197",
-      "name": "欧了么哒",
-      "nameZh": "欧了么哒",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/1475102197"
     },
     {
       "id": "bili-535601805",
@@ -8574,20 +9527,20 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/28579612"
     },
     {
-      "id": "bili-647339319",
-      "name": "鹿幸lu",
-      "nameZh": "鹿幸lu",
-      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
-      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/647339319"
-    },
-    {
       "id": "bili-2233459",
       "name": "叫兽易小星",
       "nameZh": "叫兽易小星",
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
       "website": "https://space.bilibili.com/2233459"
+    },
+    {
+      "id": "bili-42004342",
+      "name": "暴怒的兔宝宝",
+      "nameZh": "暴怒的兔宝宝",
+      "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
+      "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
+      "website": "https://space.bilibili.com/42004342"
     },
     {
       "id": "bili-441167301",
@@ -8598,12 +9551,108 @@ window.MODELATLAS_IMPORTED = {
       "website": "https://space.bilibili.com/441167301"
     },
     {
-      "id": "bili-42004342",
-      "name": "暴怒的兔宝宝",
-      "nameZh": "暴怒的兔宝宝",
+      "id": "bili-89207418",
+      "name": "雪鸢_P",
+      "nameZh": "雪鸢_P",
       "bio": "Bilibili creator (UP主), imported from the public popular-video API.",
       "bioZh": "B站 UP 主（公开热门视频 API 导入）。",
-      "website": "https://space.bilibili.com/42004342"
+      "website": "https://space.bilibili.com/89207418"
+    },
+    {
+      "id": "yt-openai",
+      "name": "OpenAI",
+      "nameZh": "OpenAI",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@OpenAI"
+    },
+    {
+      "id": "yt-google",
+      "name": "Google",
+      "nameZh": "Google",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@Google"
+    },
+    {
+      "id": "yt-google-deepmind",
+      "name": "Google DeepMind",
+      "nameZh": "Google DeepMind",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@googledeepmind"
+    },
+    {
+      "id": "yt-anthropic",
+      "name": "Anthropic",
+      "nameZh": "Anthropic",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@anthropic-ai"
+    },
+    {
+      "id": "yt-claude",
+      "name": "Claude",
+      "nameZh": "Claude",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@claude"
+    },
+    {
+      "id": "yt-suno-music",
+      "name": "Suno Music",
+      "nameZh": "Suno Music",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@suno"
+    },
+    {
+      "id": "yt-chillpanic",
+      "name": "ChillPanic",
+      "nameZh": "ChillPanic",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@chillpanic"
+    },
+    {
+      "id": "yt-kling-ai",
+      "name": "Kling AI",
+      "nameZh": "Kling AI",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@Kling_ai"
+    },
+    {
+      "id": "yt-film-crux",
+      "name": "FILM CRUX",
+      "nameZh": "FILM CRUX",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@FILMCRUX"
+    },
+    {
+      "id": "yt-kevin-stratvert",
+      "name": "Kevin Stratvert",
+      "nameZh": "Kevin Stratvert",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@KevinStratvert"
+    },
+    {
+      "id": "yt-cyberjungle",
+      "name": "CyberJungle",
+      "nameZh": "CyberJungle",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@cyberjungle"
+    },
+    {
+      "id": "yt-theoretically-media",
+      "name": "Theoretically Media",
+      "nameZh": "Theoretically Media",
+      "bio": "YouTube creator / official channel (imported from public YouTube metadata).",
+      "bioZh": "YouTube 创作者或官方频道（公开元数据导入）。",
+      "website": "https://www.youtube.com/@TheoreticallyMedia"
     }
   ]
 };
