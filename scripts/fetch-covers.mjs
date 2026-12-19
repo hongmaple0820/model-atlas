@@ -119,32 +119,55 @@ async function fetchHfSpaceCover(work) {
   return await downloadImage(thumb, work.id);
 }
 
-async function fetchExternalOgCover(work) {
-  const pageUrl = work.demo.previewUrl || work.demo.externalUrl || work.source;
-  if (!pageUrl || !/^https:\/\//i.test(pageUrl)) return null;
-  const res = await fetch(pageUrl, {
-    headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml' },
-    redirect: 'follow',
-    signal: AbortSignal.timeout(12000)
-  });
-  if (!res.ok) return null;
-  const html = (await res.text()).slice(0, 80000);
-  const patterns = [
-    /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i,
-    /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i,
-    /<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i,
-    /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image["']/i
-  ];
-  let imgUrl = '';
-  for (const re of patterns) {
-    const m = html.match(re);
-    if (m && m[1]) { imgUrl = m[1].trim().replace(/&amp;/g, '&'); break; }
+const AUTH_WALL_RE = /^https:\/\/(claude\.ai\/new|gemini\.google\.com\/?$|sora\.com\/?$|chat\.z\.ai\/?$)/i;
+
+function candidateExternalUrls(work) {
+  const links = work.links || {};
+  const preview = work.demo.previewUrl || work.demo.externalUrl || '';
+  const raw = AUTH_WALL_RE.test(preview)
+    ? [links.originalPost, work.source, links.website, preview, links.documentation]
+    : [preview, links.originalPost, work.source, links.website, links.documentation];
+  const seen = new Set();
+  const out = [];
+  for (const u of raw) {
+    if (typeof u === 'string' && /^https:\/\//i.test(u) && !seen.has(u)) {
+      seen.add(u);
+      out.push(u);
+    }
   }
-  if (!imgUrl) return null;
-  let abs;
-  try { abs = new URL(imgUrl, pageUrl).href; } catch { return null; }
-  if (!/^https:\/\//i.test(abs)) return null;
-  return await downloadImage(abs, work.id, { referer: pageUrl });
+  return out;
+}
+
+async function fetchExternalOgCover(work) {
+  for (const pageUrl of candidateExternalUrls(work)) {
+    try {
+      const res = await fetch(pageUrl, {
+        headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml' },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(12000)
+      });
+      if (!res.ok) continue;
+      const html = (await res.text()).slice(0, 100000);
+      const patterns = [
+        /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i,
+        /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i,
+        /<meta[^>]+name=["']twitter:image["'][^>]+content=["']([^"']+)["']/i,
+        /<meta[^>]+content=["']([^"']+)["'][^>]+name=["']twitter:image["']/i
+      ];
+      let imgUrl = '';
+      for (const re of patterns) {
+        const m = html.match(re);
+        if (m && m[1]) { imgUrl = m[1].trim().replace(/&amp;/g, '&'); break; }
+      }
+      if (!imgUrl) continue;
+      let abs;
+      try { abs = new URL(imgUrl, pageUrl).href; } catch { continue; }
+      if (!/^https:\/\//i.test(abs)) continue;
+      const saved = await downloadImage(abs, work.id, { referer: pageUrl });
+      if (saved) return saved;
+    } catch { /* try next candidate */ }
+  }
+  return null;
 }
 
 // ---- Headless Chrome/Edge CDP screenshotter for hosted-static interactive labs ----
@@ -246,6 +269,121 @@ async function captureHostedLabs(labs) {
   return results;
 }
 
+async function captureExternalSites(works) {
+  if (!works.length || NO_BROWSER) return {};
+  const browserExe = findBrowser();
+  if (!browserExe) { console.log('  ! No local Chrome/Edge found, skipping external site CDP screenshots'); return {}; }
+
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-ext-cdp-'));
+  const proc = spawn(browserExe, [
+    '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-extensions',
+    '--disable-blink-features=AutomationControlled', '--window-size=1280,800',
+    '--remote-debugging-port=0', `--user-data-dir=${userDataDir}`, 'about:blank'
+  ], { stdio: ['ignore', 'pipe', 'pipe'] });
+
+  const wsUrl = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('CDP startup timeout')), 15000);
+    let buf = '';
+    const onData = chunk => {
+      buf += chunk.toString('utf8');
+      const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (m) { clearTimeout(timer); resolve(m[1]); }
+    };
+    proc.stderr.on('data', onData);
+    proc.stdout.on('data', onData);
+    proc.on('exit', code => { clearTimeout(timer); reject(new Error('Browser exited early: ' + code)); });
+  }).catch(() => '');
+
+  const BLOCKED_RE = /(just a moment|attention required|verify you are human|access denied|403 forbidden|enable javascript and cookies|checking your browser|cloudflare|bot verification|sign in to continue)/i;
+  const results = {};
+
+  if (wsUrl) {
+    try {
+      const origin = new URL(wsUrl).origin.replace('ws://', 'http://');
+      const targets = await fetch(origin + '/json/list').then(r => r.json());
+      const pageTarget = targets.find(t => t.type === 'page' && t.webSocketDebuggerUrl);
+      if (pageTarget) {
+        const ws = new WebSocket(pageTarget.webSocketDebuggerUrl);
+        await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+        let seq = 1;
+        const pending = new Map();
+        let loadResolve = null;
+        ws.onmessage = ev => {
+          const msg = JSON.parse(ev.data);
+          if (msg.method === 'Page.loadEventFired' && loadResolve) { const r = loadResolve; loadResolve = null; r(); }
+          if (msg.id && pending.has(msg.id)) {
+            const { resolve, reject } = pending.get(msg.id);
+            pending.delete(msg.id);
+            if (msg.error) reject(new Error(msg.error.message)); else resolve(msg.result);
+          }
+        };
+        const send = (method, params = {}) => new Promise((resolve, reject) => {
+          const id = seq++;
+          pending.set(id, { resolve, reject });
+          ws.send(JSON.stringify({ id, method, params }));
+        });
+        const navigateAndWait = async (url, timeoutMs = 15000) => {
+          const waitLoad = new Promise(resolve => {
+            loadResolve = resolve;
+            setTimeout(() => { if (loadResolve === resolve) loadResolve = null; resolve(); }, timeoutMs);
+          });
+          await send('Page.navigate', { url });
+          await waitLoad;
+          await new Promise(r => setTimeout(r, 2400));
+        };
+
+        await send('Page.enable');
+        await send('Network.enable');
+        await send('Runtime.enable');
+        await send('Network.setUserAgentOverride', { userAgent: UA, acceptLanguage: 'en-US,en;q=0.9,zh-CN;q=0.8' });
+        await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+
+        for (const work of works) {
+          let captured = false;
+          for (const targetUrl of candidateExternalUrls(work)) {
+            try {
+              await navigateAndWait(targetUrl);
+              const inspect = await send('Runtime.evaluate', {
+                expression: `(() => {
+                  const title = document.title || '';
+                  const text = (document.body && document.body.innerText || '').slice(0, 600);
+                  const h = document.body ? document.body.scrollHeight : 0;
+                  return JSON.stringify({ title, text, h, href: location.href });
+                })()`,
+                returnByValue: true
+              });
+              const meta = JSON.parse((inspect && inspect.result && inspect.result.value) || '{}');
+              const combined = (meta.title || '') + ' ' + (meta.text || '');
+              if (!meta.text || meta.text.trim().length < 25 || BLOCKED_RE.test(combined)) {
+                console.log(`  ! [cdp] ${work.id} skipped (${targetUrl}) — blocked/empty: ${(meta.title || '').slice(0, 50)}`);
+                continue;
+              }
+              const shot = await send('Page.captureScreenshot', { format: 'webp', quality: 84 });
+              const buf = Buffer.from(shot.data, 'base64');
+              if (buf.length < 4000) continue;
+              const filename = work.id + '.webp';
+              await writeFile(path.join(coversDir, filename), buf);
+              results[work.id] = 'assets/covers/' + filename;
+              console.log(`  ✓ [cdp] ${work.id} -> ${results[work.id]} (${(buf.length / 1024).toFixed(1)} KB from ${targetUrl})`);
+              captured = true;
+              break;
+            } catch (err) {
+              console.log(`  ! [cdp] ${work.id} error (${targetUrl}): ${err.message}`);
+            }
+          }
+          if (!captured) console.log(`  ✗ [cdp] ${work.id} unavailable across all candidate URLs`);
+        }
+        ws.close();
+      }
+    } catch (err) {
+      console.log('  ! External CDP error: ' + err.message);
+    }
+  }
+  try { proc.kill(); } catch { /* ignore */ }
+  await rm(userDataDir, { recursive: true, force: true }).catch(() => {});
+  return results;
+}
+
 async function mapPool(items, limit, fn) {
   let idx = 0;
   async function worker() {
@@ -286,7 +424,8 @@ async function main() {
     Object.assign(covers, await captureHostedLabs(todoLabs));
   }
 
-  let okCount = 0, failCount = 0;
+  let okCount = 0;
+  const failedExternal = [];
   await mapPool(todoNet, CONCURRENCY, async work => {
     try {
       let rel = null;
@@ -299,13 +438,20 @@ async function main() {
       if (rel) {
         covers[work.id] = rel;
         okCount++;
-      } else {
-        failCount++;
+      } else if (work.demo.mode === 'external-site') {
+        failedExternal.push(work);
       }
     } catch {
-      failCount++;
+      if (work.demo.mode === 'external-site') failedExternal.push(work);
     }
   });
+
+  if (failedExternal.length && !NO_BROWSER) {
+    console.log(`\n▶ Headless Chrome CDP fallback for ${failedExternal.length} external site(s)…`);
+    const cdpCovers = await captureExternalSites(failedExternal);
+    okCount += Object.keys(cdpCovers).length;
+    Object.assign(covers, cdpCovers);
+  }
 
   // Sort keys deterministically
   const sorted = {};
@@ -314,7 +460,8 @@ async function main() {
   await writeFile(outJs, jsOut, 'utf8');
 
   const demoWorks = works.filter(w => !!w.demo).length;
-  console.log(`\n✓ Covers synced: ${Object.keys(sorted).length} / ${works.length} total works (${Object.keys(sorted).length} / ${demoWorks} demo works, +${okCount} fetched, ${failCount} skipped/unavailable)`);
+  const remaining = demoWorks - Object.keys(sorted).length;
+  console.log(`\n✓ Covers synced: ${Object.keys(sorted).length} / ${works.length} total works (${Object.keys(sorted).length} / ${demoWorks} demo works, +${okCount} fetched, ${remaining} remaining)`);
   console.log('  wrote: docs/data/covers.js');
 }
 
