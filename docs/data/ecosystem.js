@@ -11,7 +11,7 @@ window.MODELATLAS_ECOSYSTEM = {
       summaryZh: '面向 22+ 主流 AI 编码工具的配置生成与治理平台：13+ 工作流预设、Harness Engineering 流水线、G0–G22 质量门控与统一治理 DSL，一键导出完整项目配置。',
       tags: ['工作流', '22+ Agent', '质量门控', 'Next.js'],
       url: 'https://scale-os.hongmaple.top/',
-      repo: 'https://github.com/hongmaple0820/scale-os',
+      repo: null,
       highlight: true
     },
     {
@@ -37,7 +37,7 @@ window.MODELATLAS_ECOSYSTEM = {
       summaryZh: 'Local-first 多 Agent 协作工作站、可视化工作流引擎与个人知识库，用户数据全程留在本地浏览器。',
       tags: ['多 Agent', '工作流引擎', 'Local-First'],
       url: 'https://scale-os.hongmaple.top/',
-      repo: 'https://github.com/hongmaple0820/scale-os',
+      repo: null,
       highlight: false
     },
     {

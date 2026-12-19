@@ -10,7 +10,7 @@ const timeoutMs = Number(opts.timeout || 15000);
 const skip = new Set((opts.skip || '').split(',').filter(Boolean));
 const concurrency = Number(opts.concurrency || 8);
 
-const { works } = await loadData();
+const { works, authors, ecosystem } = await loadData();
 const urls = new Map();
 function add(value, id, kind) {
   if (!value || typeof value !== 'string') return;
@@ -31,6 +31,18 @@ for (const w of works) {
   }
   for (const [key, value] of Object.entries(w.links || {})) add(value, w.id, 'links.' + key);
   if (w.originalPrompt) add(w.originalPrompt.sourceUrl, w.id, 'originalPrompt');
+}
+for (const a of authors || []) {
+  for (const key of ['website', 'github', 'contact', 'profileUrl']) add(a && a[key], 'author:' + a.id, 'author.' + key);
+}
+if (ecosystem) {
+  for (const p of ecosystem.products || []) {
+    add(p.url, 'eco:' + p.id, 'ecosystem.url');
+    add(p.repo, 'eco:' + p.id, 'ecosystem.repo');
+  }
+  for (const r of ecosystem.resources || []) {
+    add(r.url, 'res:' + r.id, 'resource.url');
+  }
 }
 
 const list = Array.from(urls.values());
