@@ -1,4 +1,4 @@
-import { h, icon, $ } from './dom.js';
+import { h, icon } from './dom.js';
 import { brandMark } from './icons.js';
 import { t, getLang, switchLang, applyStatic, restoreScroll } from './i18n.js';
 import { BASE, url } from './base.js';
@@ -11,16 +11,18 @@ const NAV = [
   { id: 'works', key: 'works', file: 'works.html' },
   { id: 'prompts', key: 'prompts', file: 'prompts.html' },
   { id: 'creators', key: 'creators', file: 'creators.html' },
+  { id: 'agents', key: 'agents', file: 'agents.html' },
   { id: 'models', key: 'models', file: 'model-database.html' }
 ];
 
 export function mountShell({ page = 'home' } = {}) {
   initTheme();
   document.documentElement.lang = getLang() === 'zh' ? 'zh-CN' : 'en';
-  const TITLE_KEYS = { works: 'worksTitle', prompts: 'promptsTitle', creators: 'creatorsTitle', box: 'boxTitle', submit: 'submitTitle', models: 'modelsTitle' };
+  const TITLE_KEYS = { works: 'worksTitle', prompts: 'promptsTitle', creators: 'creatorsTitle', box: 'boxTitle', submit: 'submitTitle', models: 'modelsTitle', agents: 'agentsTitle' };
   if (TITLE_KEYS[page]) document.title = t(TITLE_KEYS[page]) + ' — ModelAtlas';
   const app = document.getElementById('app') || document.body;
 
+  const progress = h('div', { class: 'read-progress', 'aria-hidden': 'true' });
   const skip = h('a', { class: 'skip-link', href: '#main' }, t('skipToContent'));
   const brand = h('a', { class: 'brand', href: url('index.html'), 'aria-label': t('brand') + ' — ' + t('home') },
     brandMark(30), h('span', { class: 'brand-text' }, h('span', { class: 'brand-name' }, 'Model', h('b', {}, 'Atlas')), h('span', { class: 'brand-tag' }, t('tagline')))
@@ -59,24 +61,45 @@ export function mountShell({ page = 'home' } = {}) {
       h('div', { class: 'footer-col' }, h('h4', {}, t('footerExplore')),
         h('a', { href: url('works.html') }, t('works')), h('a', { href: url('prompts.html') }, t('prompts')), h('a', { href: url('creators.html') }, t('creators')), h('a', { href: url('box.html') }, t('box'))),
       h('div', { class: 'footer-col' }, h('h4', {}, t('footerAbout')),
-        h('a', { href: url('submit.html') }, t('submitCta')), h('a', { href: url('model-database.html') }, t('modelsTitle')), h('a', { href: 'https://github.com/hongmaple0820/model-atlas', target: '_blank', rel: 'noopener noreferrer' }, t('github') + ' ↗'))
+        h('a', { href: url('agents.html') }, t('agentsTitle')), h('a', { href: url('submit.html') }, t('submitCta')), h('a', { href: url('model-database.html') }, t('modelsTitle')), h('a', { href: 'https://github.com/hongmaple0820/model-atlas', target: '_blank', rel: 'noopener noreferrer' }, t('github') + ' ↗'))
     ),
     h('div', { class: 'container footer-bottom' }, h('span', {}, '© ' + year + ' ' + t('footerRights')), h('span', {}, t('localOnly')))
   );
 
-  // Place header before main, footer after main, dock at end.
   const main = document.getElementById('main') || app;
   document.body.insertBefore(skip, document.body.firstChild);
+  document.body.insertBefore(progress, document.body.firstChild);
   main.parentNode.insertBefore(header, main);
   main.parentNode.insertBefore(footer, main.nextSibling);
   document.body.appendChild(dock);
 
-  const toTop = h('button', { class: 'to-top', type: 'button', 'aria-label': t('toTop'), title: t('toTop') }, icon('arrow-up', 18));
-  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
-  document.body.appendChild(toTop);
-  const onScrollTop = () => toTop.classList.toggle('is-visible', window.scrollY > 700);
-  window.addEventListener('scroll', onScrollTop, { passive: true });
-  onScrollTop();
+  const scrollBehavior = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const toTop = h('button', { class: 'jump-btn', type: 'button', 'aria-label': t('toTop'), title: t('toTop') + ' (Home)' }, icon('arrow-up', 16));
+  const toBottom = h('button', { class: 'jump-btn', type: 'button', 'aria-label': t('toBottom'), title: t('toBottom') + ' (End)' }, icon('arrow-down', 16));
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: scrollBehavior() }));
+  toBottom.addEventListener('click', () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: scrollBehavior() }));
+  const jumpDock = h('div', { class: 'jump-dock' }, toTop, toBottom);
+  document.body.appendChild(jumpDock);
+
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+    progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+    jumpDock.classList.toggle('is-visible', doc.scrollHeight > window.innerHeight + 360);
+    toTop.disabled = window.scrollY < 140;
+    toBottom.disabled = window.scrollY >= max - 140;
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  requestAnimationFrame(onScroll);
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.target instanceof HTMLElement && (/^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable)) return;
+    if (e.key === 'Home') { e.preventDefault(); window.scrollTo({ top: 0, behavior: scrollBehavior() }); }
+    else if (e.key === 'End') { e.preventDefault(); window.scrollTo({ top: document.documentElement.scrollHeight, behavior: scrollBehavior() }); }
+  });
 
   const onFav = ids => { const el = document.querySelector('[data-fav-count]'); if (el) el.textContent = String(ids.length); };
   onFavoritesChange(onFav);

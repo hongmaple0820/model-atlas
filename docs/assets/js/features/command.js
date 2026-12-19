@@ -1,21 +1,45 @@
-import { h, icon, $, clear } from '../core/dom.js';
-import { t, L } from '../core/i18n.js';
-import { BASE, url, workUrl } from '../core/base.js';
+// Edition 4 Command Palette (⌘K / '/'): BM25F instant search, <mark> match highlighting,
+// recent search history, operator hints, and instant action commands.
+import { h, icon, clear } from '../core/dom.js';
+import { t, L, switchLang } from '../core/i18n.js';
+import { url, workUrl } from '../core/base.js';
 import { getCatalog } from '../data/catalog.js';
-import { searchWorks } from '../data/search.js';
+import { searchWorks, highlightMatches } from '../data/search.js';
 import { store } from '../core/store.js';
 import { getRecent } from '../features/favorites.js';
+import { cycleTheme } from '../features/theme.js';
 
 let dialog = null; let input = null; let resultsEl = null; let activeIndex = 0; let currentItems = [];
+
+function hl(text, query) {
+  if (!query) return [text];
+  return highlightMatches(text, query).map(seg => seg.hit ? h('mark', { class: 'hl' }, seg.text) : seg.text);
+}
 
 function quickLinks() {
   return [
     { label: t('works'), meta: t('worksTitle'), href: url('works.html'), iconName: 'layers' },
     { label: t('prompts'), meta: t('promptsTitle'), href: url('prompts.html'), iconName: 'quote' },
+    { label: t('agents'), meta: t('agentsTitle'), href: url('agents.html'), iconName: 'cpu' },
     { label: t('creators'), meta: t('creatorsTitle'), href: url('creators.html'), iconName: 'users' },
     { label: t('box'), meta: t('boxTitle'), href: url('box.html'), iconName: 'heart' },
-    { label: t('submit'), meta: t('submitTitle'), href: url('submit.html'), iconName: 'plus' },
-    { label: t('models'), meta: t('modelsTitle'), href: url('model-database.html'), iconName: 'sparkles' }
+    { label: t('submit'), meta: t('submitTitle'), href: url('submit.html'), iconName: 'plus' }
+  ];
+}
+
+function commandActions() {
+  return [
+    {
+      label: t('cmdRandomWork'), meta: 'SURPRISE ME', iconName: 'shuffle', kind: 'CMD',
+      run: () => {
+        const works = getCatalog().works;
+        if (!works.length) return;
+        location.href = workUrl(works[Math.floor(Math.random() * works.length)].id);
+      }
+    },
+    { label: t('cmdToggleTheme'), meta: 'LIGHT / DARK', iconName: 'sun', kind: 'CMD', run: () => cycleTheme() },
+    { label: t('cmdToggleLang'), meta: 'ZH / EN', iconName: 'globe', kind: 'CMD', run: () => switchLang() },
+    { label: t('cmdOpenAgents'), meta: '/api/index.json', iconName: 'cpu', kind: 'API', href: url('agents.html') }
   ];
 }
 
@@ -30,61 +54,91 @@ function rememberSearch(q) {
   store.set('recentSearches', list);
 }
 
-function itemNode(item, index) {
-  const el = h('a', { class: 'palette-item' + (index === activeIndex ? ' is-active' : ''), href: item.href, role: 'option', 'aria-selected': index === activeIndex ? 'true' : 'false' },
-    h('span', { class: 'palette-item-icon' }, icon(item.iconName || 'arrow-right', 16)),
-    h('span', { class: 'palette-item-body' }, h('strong', {}, item.label), h('small', {}, item.meta || '')),
+function itemNode(item, index, query = '') {
+  const tag = item.href ? 'a' : 'button';
+  const attrs = item.href
+    ? { class: 'palette-item' + (index === activeIndex ? ' is-active' : ''), href: item.href, role: 'option', 'aria-selected': index === activeIndex ? 'true' : 'false' }
+    : { class: 'palette-item' + (index === activeIndex ? ' is-active' : ''), type: 'button', role: 'option', 'aria-selected': index === activeIndex ? 'true' : 'false' };
+  const el = h(tag, attrs,
+    h('span', { class: 'palette-item-icon' }, icon(item.iconName || 'arrow-right', 15)),
+    h('span', { class: 'palette-item-body' },
+      h('strong', {}, ...hl(item.label, query)),
+      h('small', {}, ...hl(item.meta || '', query))
+    ),
     h('span', { class: 'palette-item-kind' }, item.kind || '')
   );
   el.addEventListener('mousemove', () => { if (activeIndex !== index) { activeIndex = index; markActive(); } });
+  if (!item.href && typeof item.run === 'function') {
+    el.addEventListener('click', () => { closePalette(); item.run(); });
+  }
   return el;
 }
 
 function markActive() {
   const nodes = resultsEl ? resultsEl.querySelectorAll('.palette-item') : [];
-  nodes.forEach((node, i) => { node.classList.toggle('is-active', i === activeIndex); node.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false'); if (i === activeIndex) node.scrollIntoView({ block: 'nearest' }); });
+  nodes.forEach((node, i) => {
+    node.classList.toggle('is-active', i === activeIndex);
+    node.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
+    if (i === activeIndex) node.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+function appendGroup(label, items, query = '') {
+  if (!items.length) return;
+  resultsEl.appendChild(h('p', { class: 'palette-group-label' }, label));
+  for (const item of items) {
+    currentItems.push(item);
+    resultsEl.appendChild(itemNode(item, currentItems.length - 1, query));
+  }
 }
 
 function render(query) {
   clear(resultsEl); currentItems = []; activeIndex = 0;
   const q = query.trim();
+  const catalog = getCatalog();
+
   if (!q) {
-    const recent = getRecent().slice(0, 4).map(r => ({ label: r.id, meta: '', href: workUrl(r.id), iconName: 'clock', kind: '' }));
-    const catalog = getCatalog();
-    const recentItems = getRecent().slice(0, 4).map(r => { const w = catalog.works.find(x => x.id === r.id); return w ? { label: L(w, 'title'), meta: t('works'), href: workUrl(w.id), iconName: 'clock', kind: t('works') } : null; }).filter(Boolean);
-    currentItems = [...recentItems, ...quickLinks().map(x => ({ ...x, kind: t('discover') }))];
-    const label = h('p', { class: 'palette-group-label' }, recentItems.length ? t('boxRecent') : t('quickLabel'));
-    resultsEl.appendChild(label);
-    currentItems.forEach((item, i) => resultsEl.appendChild(itemNode(item, i)));
-    if (recentItems.length) {
-      resultsEl.appendChild(h('p', { class: 'palette-group-label' }, t('quickLabel')));
-      quickLinks().forEach((item, i) => { currentItems.push({ ...item, kind: '' }); resultsEl.appendChild(itemNode(currentItems[currentItems.length - 1], currentItems.length - 1)); });
+    const recents = recentSearches();
+    if (recents.length) {
+      const chips = recents.map(term => h('button', {
+        class: 'palette-recent-chip', type: 'button',
+        onclick: () => { input.value = term; render(term); input.focus(); }
+      }, icon('clock', 11), term));
+      resultsEl.appendChild(h('p', { class: 'palette-group-label' }, t('cmdRecent')));
+      resultsEl.appendChild(h('div', { class: 'palette-recents' }, chips));
     }
+
+    const recentItems = getRecent().slice(0, 4).map(r => {
+      const w = catalog.works.find(x => x.id === r.id);
+      return w ? { label: L(w, 'title'), meta: L(w, 'summary').slice(0, 64), href: workUrl(w.id), iconName: 'clock', kind: t('works') } : null;
+    }).filter(Boolean);
+    appendGroup(t('boxRecent'), recentItems);
+    appendGroup(t('cmdActions'), commandActions());
+    appendGroup(t('quickLabel'), quickLinks().map(x => ({ ...x, kind: '' })));
     return;
   }
-  const catalog = getCatalog();
-  const works = searchWorks(catalog.works, catalog.authors, q, undefined).slice(0, 8);
-  const authorMatches = catalog.authors.filter(a => (a.name + ' ' + (a.nameZh || '') + ' ' + a.id).toLowerCase().includes(q.toLowerCase())).slice(0, 3);
-  if (!works.length && !authorMatches.length) {
+
+  const works = searchWorks(catalog.works, catalog.authors, q).slice(0, 8);
+  const ql = q.toLowerCase();
+  const authorMatches = catalog.authors.filter(a => (a.name + ' ' + (a.nameZh || '') + ' ' + a.id).toLowerCase().includes(ql)).slice(0, 3);
+  const cmdMatches = commandActions().filter(c => (c.label + ' ' + c.meta).toLowerCase().includes(ql));
+
+  if (!works.length && !authorMatches.length && !cmdMatches.length) {
     resultsEl.appendChild(h('div', { class: 'palette-empty' }, icon('search', 22), h('p', {}, t('emptyTitle')), h('small', {}, t('emptyBody'))));
     return;
   }
-  if (works.length) {
-    resultsEl.appendChild(h('p', { class: 'palette-group-label' }, t('works')));
-    for (const w of works) {
-      currentItems.push({ label: L(w, 'title'), meta: L(w, 'summary').slice(0, 64), href: workUrl(w.id), iconName: 'layers', kind: (w.demo && w.demo.mode) || '' });
-      resultsEl.appendChild(itemNode(currentItems[currentItems.length - 1], currentItems.length - 1));
-    }
-  }
-  if (authorMatches.length) {
-    resultsEl.appendChild(h('p', { class: 'palette-group-label' }, t('creators')));
-    for (const a of authorMatches) {
-      currentItems.push({ label: L(a, 'name'), meta: L(a, 'bio') || '', href: url('author.html?id=' + encodeURIComponent(a.id)), iconName: 'user', kind: t('creators') });
-      resultsEl.appendChild(itemNode(currentItems[currentItems.length - 1], currentItems.length - 1));
-    }
-  }
-  currentItems.push({ label: t('search') + ': ' + q, meta: t('viewAll'), href: url('works.html?q=' + encodeURIComponent(q)), iconName: 'arrow-right', kind: '' });
-  resultsEl.appendChild(itemNode(currentItems[currentItems.length - 1], currentItems.length - 1));
+  appendGroup(t('works'), works.map(w => ({
+    label: L(w, 'title'),
+    meta: L(w, 'summary').slice(0, 68),
+    href: workUrl(w.id),
+    iconName: (w.demo && w.demo.mode === 'hosted-static') ? 'play' : 'layers',
+    kind: (w.models && w.models[0]) || (w.demo && w.demo.mode) || ''
+  })), q);
+  appendGroup(t('creators'), authorMatches.map(a => ({
+    label: L(a, 'name'), meta: L(a, 'bio') || '', href: url('author.html?id=' + encodeURIComponent(a.id)), iconName: 'user', kind: t('creators')
+  })), q);
+  appendGroup(t('cmdActions'), cmdMatches, q);
+  appendGroup(t('search'), [{ label: t('search') + ': ' + q, meta: t('viewAll'), href: url('works.html?q=' + encodeURIComponent(q)), iconName: 'arrow-right', kind: 'ENTER' }]);
 }
 
 function go() {
@@ -93,7 +147,8 @@ function go() {
   const q = input.value.trim();
   if (q) rememberSearch(q);
   closePalette();
-  location.href = item.href;
+  if (typeof item.run === 'function') item.run();
+  else if (item.href) location.href = item.href;
 }
 
 function openPalette() {
@@ -118,11 +173,23 @@ export function initCommandPalette() {
   resultsEl = h('div', { class: 'palette-results', role: 'listbox' });
   const form = h('form', { class: 'palette-form', role: 'search' }, input);
   form.addEventListener('submit', e => { e.preventDefault(); go(); });
+
+  const opBar = h('div', { class: 'palette-ops' },
+    ['mode:hosted-static', 'has:original', 'model:Midjourney', 'platform:youtube'].map(op =>
+      h('button', { class: 'palette-op-chip', type: 'button', onclick: () => { input.value = op + ' '; render(input.value); input.focus(); } }, op)
+    )
+  );
+
   dialog = h('dialog', { class: 'palette', 'aria-label': t('search') },
     h('div', { class: 'palette-box' },
       h('div', { class: 'palette-head' }, icon('search', 18), form, h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('close'), onclick: closePalette }, icon('x', 18))),
+      opBar,
       resultsEl,
-      h('div', { class: 'palette-foot' }, h('span', {}, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' 选择'), h('span', {}, h('kbd', {}, '↵'), ' 打开'), h('span', {}, h('kbd', {}, 'Esc'), ' 关闭'))
+      h('div', { class: 'palette-foot' },
+        h('span', {}, h('kbd', {}, '↑'), h('kbd', {}, '↓'), ' Nav'),
+        h('span', {}, h('kbd', {}, '↵'), ' Open'),
+        h('span', {}, h('kbd', {}, 'Esc'), ' Close')
+      )
     )
   );
   dialog.addEventListener('click', e => { if (e.target === dialog) closePalette(); });
@@ -135,7 +202,7 @@ export function initCommandPalette() {
   });
   document.addEventListener('keydown', e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (dialog.open) closePalette(); else openPalette(); }
-    else if (e.key === '/' && !dialog.open && !(e.target instanceof HTMLElement && /^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable)) { e.preventDefault(); openPalette(); }
+    else if (e.key === '/' && !dialog.open && !(e.target instanceof HTMLElement && (/^(input|textarea|select)$/i.test(e.target.tagName) || e.target.isContentEditable))) { e.preventDefault(); openPalette(); }
   });
   document.body.appendChild(dialog);
 }

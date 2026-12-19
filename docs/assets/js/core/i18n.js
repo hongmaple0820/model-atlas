@@ -80,9 +80,23 @@ const zh = {
   footerModelsNote: '模型索引仅作为作品的制作背景与复现参考。',
   githubLink: '在 GitHub 上查看', submitRulesTitle: '投稿前请确认', submitRules: '① 来源公开可访问；② 原版提示词逐字摘录并标注出处；③ 不提交私密数据、密钥或未授权素材；④ 站内 Demo 必须是纯静态文件。',
   creatorsWorks: '作品', authorsCount: '{n} 位创作者',
-  toTop: '回到顶部', railPrev: '上一屏', railNext: '下一屏',
+  toTop: '回到顶部', toBottom: '直达底部', railPrev: '上一屏', railNext: '下一屏',
   modelsRailEyebrow: '按模型找作品', modelsRailTitle: '你正在用哪个模型？', modelsRailCopy: '从模型出发，直接看它被用来做过什么。',
-  statsTitle: '热度数据', statsNote: '数字来自公开接口的抓取时点，并非实时数据。', statsViews: '播放', statsLikes: '点赞', statsComments: '评论', statsDanmaku: '弹幕', statsSource: '数据来源', statsFetchedAt: '抓取日期'
+  statsTitle: '热度数据', statsNote: '数字来自公开接口的抓取时点，并非实时数据。', statsViews: '播放', statsLikes: '点赞', statsComments: '评论', statsDanmaku: '弹幕', statsSource: '数据来源', statsFetchedAt: '抓取日期',
+  agents: 'Agent API', agentsTitle: 'Agent 与静态 API 接入', agentsLede: '零鉴权、零 API Key 的纯静态 JSON + HTML 镜像与 agentskills.io 技能包，供任何 AI Agent 直接检索 ModelAtlas。',
+  quickPeek: '快速预览', quickPeekHint: '不离开当前位置，直接查看提示词、体验与来源',
+  sharePoster: '典藏分享卡', posterTitle: '生成典藏分享卡', posterSubtitle: 'Edition 4 印刷级画报 · 附带可扫二维码 · 本地 Canvas 渲染不上传',
+  posterDownloadPng: '下载 PNG', posterDownloadWebp: '下载 WebP', posterCopyImg: '复制图片', posterCopyLink: '复制直链',
+  posterCopiedImg: '海报图片已复制到剪贴板', posterScanHint: '扫码直达 ModelAtlas 作品页',
+  forYouTitle: '猜你想看', forYouCopy: '基于本机浏览与收藏偏好实时计算，零云端追踪。',
+  viewGrid: '画廊视图', viewList: '目录索引',
+  dispatchBadge: 'EDITION 4', dispatchText: '升级 BM25F+CJK 毫秒检索、典藏二维码分享卡、快速预览抽屉与免费 Agent 静态 API。', dispatchLink: '查看 Agent API ↗',
+  promptStats: '{chars} 字符 · 约 {tokens} Tokens · {lines} 行',
+  launchInTitle: '复制并前往外部工具运行', launchInNote: '点击会将提示词复制到剪贴板并打开对应工具官网（本站不提供免费推理接口，也不需要 API Key）。',
+  launchCopied: '已复制提示词，正在打开 {tool}…',
+  cmdActions: '快捷命令', cmdRecent: '最近搜索', cmdToggleTheme: '切换明暗主题', cmdToggleLang: '切换中/英文', cmdRandomWork: '随机打开一件作品', cmdOpenAgents: '打开 Agent API 接入中心',
+  kbdHint: '快捷键：J/K 切换卡片 · Space 快速预览 · ⌘K 搜索 · Home/End 顶底直达',
+  apiCopyUrl: '复制地址', apiCopyCurl: '复制 curl', apiPreview: '实时预览', apiLoading: '正在加载 JSON…'
 };
 
 const en = {
@@ -164,9 +178,23 @@ const en = {
   footerModelsNote: 'The model index exists only as production context and reproducibility support for works.',
   githubLink: 'View on GitHub', submitRulesTitle: 'Before submitting', submitRules: '① Sources must be public; ② quote original prompts verbatim with attribution; ③ no private data, keys or unlicensed assets; ④ hosted demos must be static files only.',
   creatorsWorks: 'works', authorsCount: '{n} creators',
-  toTop: 'Back to top', railPrev: 'Previous', railNext: 'Next',
+  toTop: 'Back to top', toBottom: 'Jump to bottom', railPrev: 'Previous', railNext: 'Next',
   modelsRailEyebrow: 'BY MODEL', modelsRailTitle: 'Which model do you use?', modelsRailCopy: 'Start from a model and see what people build with it.',
-  statsTitle: 'Popularity (dated source)', statsNote: 'Counts are a snapshot from public APIs at fetch time, not live data.', statsViews: 'Views', statsLikes: 'Likes', statsComments: 'Comments', statsDanmaku: 'Danmaku', statsSource: 'Source', statsFetchedAt: 'Fetched'
+  statsTitle: 'Popularity (dated source)', statsNote: 'Counts are a snapshot from public APIs at fetch time, not live data.', statsViews: 'Views', statsLikes: 'Likes', statsComments: 'Comments', statsDanmaku: 'Danmaku', statsSource: 'Source', statsFetchedAt: 'Fetched',
+  agents: 'Agent API', agentsTitle: 'Agent & Static API Hub', agentsLede: 'Zero-auth, zero-API-key static JSON endpoints, HTML table mirrors and an agentskills.io skill pack for AI agents.',
+  quickPeek: 'Quick peek', quickPeekHint: 'Inspect prompt, preview and links without leaving your scroll position',
+  sharePoster: 'Share poster', posterTitle: 'Archival Share Poster', posterSubtitle: 'Edition 4 print-grade card · scannable QR code · rendered locally on Canvas',
+  posterDownloadPng: 'Download PNG', posterDownloadWebp: 'Download WebP', posterCopyImg: 'Copy image', posterCopyLink: 'Copy link',
+  posterCopiedImg: 'Poster image copied to clipboard', posterScanHint: 'Scan to open on ModelAtlas',
+  forYouTitle: 'Picked for your taste', forYouCopy: 'Ranked locally from your on-device visits and saves. Zero tracking.',
+  viewGrid: 'Gallery grid', viewList: 'Index ledger',
+  dispatchBadge: 'EDITION 4', dispatchText: 'Now with BM25F+CJK instant search, archival QR share posters, quick-peek drawer & open Agent Static API.', dispatchLink: 'Explore Agent API ↗',
+  promptStats: '{chars} chars · ~{tokens} tokens · {lines} lines',
+  launchInTitle: 'Copy & open in external tool', launchInNote: 'Copies the prompt locally and opens the tool’s official site (no free inference endpoint or API key required).',
+  launchCopied: 'Prompt copied — opening {tool}…',
+  cmdActions: 'Commands', cmdRecent: 'Recent searches', cmdToggleTheme: 'Toggle light / dark theme', cmdToggleLang: 'Switch language (ZH / EN)', cmdRandomWork: 'Open a random work', cmdOpenAgents: 'Open Agent API Hub',
+  kbdHint: 'Keys: J/K step cards · Space quick peek · ⌘K search · Home/End top & bottom',
+  apiCopyUrl: 'Copy URL', apiCopyCurl: 'Copy curl', apiPreview: 'Live preview', apiLoading: 'Loading JSON…'
 };
 
 const DICTS = { zh, en };

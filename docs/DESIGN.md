@@ -1,6 +1,6 @@
-# Design system / 设计系统 — Edition 3 “Editorial Archive”
+# Design system / 设计系统 — Edition 4 “Archival Atelier”
 
-ModelAtlas is an editorial archive of AI works, not a SaaS dashboard. The visual world is a printed catalogue / screening programme: warm paper (light) or charcoal (dark), ink-first typography, hairline rules, one vermillion accent, archival duotone plates instead of rainbow gradients.
+ModelAtlas is an editorial atelier & archive of AI works, not a SaaS dashboard. Building on Edition 3’s warm paper / night-screening charcoal foundation, Edition 4 adds tactile interactive depth: architectural blueprint card plates, a top reading-progress vermillion hairline, a Quick-Peek slide-over drawer, a 1000×1320 Canvas Archival Share Poster studio with scannable QR codes, Grid/Ledger dual views with keyboard navigation, and a dedicated Agent & Static API Hub (`/agents.html`).
 
 ## Direction (decided with `impeccable` + `ui-ux-pro-max` guidance)
 - Swiss/editorial grid, high contrast, generous whitespace; content leads, chrome recedes.

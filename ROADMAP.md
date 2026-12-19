@@ -21,12 +21,11 @@ ModelAtlas is an **AI work box**: discover AI works, play hosted demos or launch
 - [DONE] Seed catalog: 210 works across official showcases, 80 verbatim CC0 prompts, 50 Hugging Face Spaces, 30 Bilibili popular AI videos, 18 YouTube AI videos, curated prompt templates and one clearly labelled illustrative hosted demo.
 - [DONE] Import pipeline (`scripts/import-works.mjs`) with source attribution, dated stats (Bilibili views/likes, HF likes), models metadata and bilingual fields.
 - [DONE] Iteration 2: card share, model filter across works/prompts, model rail on home, stats panel, rail arrows, back-to-top, cover fade-in, cross-document view transitions.
+- [DONE] Edition 4 "Archival Atelier": WeakMap-cached BM25F + CJK bigram + 1-edit fuzzy search, dynamic cross-facet counts, `<mark>` highlighting, Grid/Ledger dual view, keyboard navigation (`J`/`K`/`Space`/`F`/`Home`/`End`), Quick-Peek drawer, Canvas Archival Share Poster with zero-dep ISO QR code, local-only taste recommendations, Prompt Workbench with token estimator & external tool launchers, 3 new hosted interactive labs (4 total), static Agent JSON API + HTML mirrors (`/api/*`), `agentskills.io` progressive skill pack + `/agents.html`, Speculation Rules MPA prefetch/prerender, lean App-Shell SWR service worker, binary PNG PWA icons (`192`/`512`), per-work `og.svg` cards, `llms-full.txt`, and `scripts/sync.mjs` drift guard.
 
 ## Next
-- [PLAN] Grow real hosted-static demos (with permission or open licences) and real verbatim original prompts from creators.
-- [PLAN] Per-work OG images for works with local cover art.
-- [PLAN] PNG app icons (192/512) alongside the SVG manifest icon.
-- [PLAN] Search index optimisation if the catalog grows beyond ~2000 works (worker / precomputed index).
+- [PLAN] Continue growing real hosted-static demos (with permission or open licences) and verbatim original prompts from creators.
+- [PLAN] Search Web Worker offload only if catalog grows beyond ~5,000 works.
 - [PLAN] Richer collections curation (editorial pages for themed trails).
 
 ## Later (only with real demand)

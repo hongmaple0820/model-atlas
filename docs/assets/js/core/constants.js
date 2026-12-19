@@ -55,6 +55,8 @@ export const CATEGORY_KEYS = Object.keys(CATEGORIES);
 
 export const SORTS = {
   editorial: { zh: '编辑精选', en: 'Editor’s picks' },
+  recommended: { zh: '本地口味推荐', en: 'For you (local)' },
+  popular: { zh: '热度快照', en: 'Popularity (dated)' },
   updated: { zh: '最近更新', en: 'Recently updated' },
   title: { zh: '按标题', en: 'Title A–Z' }
 };

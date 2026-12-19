@@ -8,9 +8,9 @@ Static-first, zero-dependency, native ES modules. No framework, no bundler, no b
 - `core/base.js` derives the site root from `import.meta.url`, so modules work at any deployment path. In source mode (`docs/` served directly) work links use `item.html?id=`; when the build injects `<meta name="atlas-build">`, links switch to pretty `work/<id>/` URLs.
 - `core/dom.js` builds DOM with `h()` (text nodes only, no `innerHTML` for content), `core/i18n.js` provides dictionaries + `t()` / `L()` / `tx()`, `core/store.js` wraps versioned localStorage/sessionStorage with guards.
 - `data/media.js` is pure logic: https validation, platform domain matching, video URL parsing (YouTube/Bilibili/Vimeo), embed allowlist, `resolveExperience()`.
-- `data/search.js` is pure logic: token parsing (`platform:`, `mode:`, `category:`, `author:`, `tag:`), weighted search, facet counts, filtering and sorting.
+- `data/search.js` is pure logic: WeakMap-memoized BM25F inverted index with CJK unigram/bigram tokenization, Latin prefix matching, Damerau-Levenshtein 1-edit typo fallback, extended query operators (`platform:`, `mode:`, `category:`, `author:`, `tag:`, `model:`, `status:`, `has:`), dynamic `crossFacetCounts()`, safe `highlightMatches()`, and editorial/taste/popularity sorting.
 - `data/catalog-core.js` normalizes catalog data (single `work` view, author attachment, collection pruning, stats, related works). `data/catalog.js` is the thin browser loader plus `waitForData()`.
-- Features: `boot`, `command` (palette), `favorites` (local storage + events), `theme`, `toast`. Motion helpers in `core/motion.js`.
+- Features: `boot`, `command` (palette with operators, recent searches & action commands), `favorites` (local storage + events), `taste` (zero-tracking on-device preference scoring), `quick-peek` (slide-over archival drawer), `share-card` (local 1000×1320 Canvas poster + zero-dep ISO QR `core/qrcode.js`), `theme`, `toast`. Motion helpers in `core/motion.js`.
 
 ## Data flow
 ```text
@@ -21,17 +21,15 @@ docs/data/catalog.js (window.MODELATLAS_CATALOG / AUTHORS)
   -> localStorage: favorites, recent, theme, lang, recentSearches, sessionStorage: bootShown, scrollY
 ```
 
-## Build (`scripts/build-site.mjs`)
-- Zero dependencies. Copies `docs/` to `dist/` and computes a content-hash `buildId` from HTML/CSS/JS/data sources.
-- Injects `<meta name="atlas-build">` into every HTML page and replaces `<!-- atlas:manifest -->` with a depth-aware manifest link. `404.html` gets `<base href>` for the site path.
-- Generates `work/<id>/index.html` static shells: title, description, canonical, OG/Twitter tags (og:image when `assets/og-default.png` exists), `atlas-work-id`, JSON-LD `CreativeWork`, skeleton + `<noscript>`, loading the same `pages/item.js` renderer (single renderer, no duplicate templates).
-- Generates `sitemap.xml`, `robots.txt`, `feed.json` (JSON Feed 1.1), `feed.xml` (RSS 2.0), `llms.txt`, `manifest.webmanifest`, and `sw.js` with a versioned precache list.
-- `SITE_URL` env overrides the default `https://hongmaple0820.github.io/model-atlas/`.
-- `scripts/check-dist.mjs` verifies required outputs, every work shell (meta/canonical/JSON-LD), sitemap/feed/llms coverage, manifest/sw, and checks all local `href`/`src` links across generated HTML.
+## Build (`scripts/build-site.mjs` + `scripts/build-api.mjs` + `scripts/sync.mjs`)
+- Zero dependencies. Copies `docs/` and `skills/model-atlas/` to `dist/`, computes a content-hash `buildId`, injects Speculation Rules API (`<script type="speculationrules">`) for near-instant MPA prefetch/prerender, and generates binary PNG PWA icons (`assets/icon-192.png`, `assets/icon-512.png`) via Node's built-in `zlib`.
+- Generates `work/<id>/index.html` static shells AND per-work archival SVG Open Graph plates (`work/<id>/og.svg`): title, description, canonical, OG/Twitter tags, `atlas-work-id`, JSON-LD `CreativeWork`, skeleton + `<noscript>`, loading the single `pages/item.js` renderer.
+- Generates CORS-open static Agent API endpoints (`/api/index.json`, `works.json`, `prompts.json`, `authors.json`, `collections.json`, `models.json`, `skill.json`) plus semantic HTML table/article mirrors (`/api/works.html`, `prompts.html`, `skill.html`), `sitemap.xml`, `robots.txt`, `feed.json`, `feed.xml`, `llms.txt`, `llms-full.txt`, `manifest.webmanifest`, and a lean App-Shell SWR `sw.js`.
+- `npm run sync` / `npm run sync:check` (`scripts/sync.mjs`) runs validation, unit tests, static build, and zero-drift parity checks across all generated artifacts.
 
 ## Service worker
-- Registered only when `<meta name="atlas-build">` exists (built output), on http(s). Version = build hash; install precaches the app shell + all work shells; activate deletes old `modelatlas-*` caches and claims clients.
-- Fetch strategy: navigations network-first with cache fallback (404 → index); images cache-first with background fill; everything else (JS/CSS/data) network-first with cache fallback. Cross-origin requests are never intercepted.
+- Registered only when `<meta name="atlas-build">` exists (built output), on http(s). Version = build hash; install precaches only the ~22-file core App Shell (fast first visit), caching visited `work/` shells and `/api/` JSON at runtime.
+- Fetch strategy: navigations network-first with cache fallback; images/fonts cache-first; JS/CSS/data/API Stale-While-Revalidate (SWR). Cross-origin requests are never intercepted.
 
 ## Security
 - https-only URLs via `safeUrl`; embed hosts allowlisted (`youtube-nocookie.com`, `player.bilibili.com`, `player.vimeo.com`).

@@ -1,15 +1,20 @@
-import { h, icon, $, mount, clear } from '../core/dom.js';
-import { t, L, labelOf, tx, getLang } from '../core/i18n.js';
-import { url } from '../core/base.js';
+import { h, icon, clear } from '../core/dom.js';
+import { t, labelOf, getLang } from '../core/i18n.js';
+import { url, workUrl } from '../core/base.js';
 import { mountShell } from '../core/shell.js';
 import { getCatalog, waitForData } from '../data/catalog.js';
-import { filterWorks, facetCounts, availableFacetValues, hasAnyPrompt } from '../data/search.js';
+import { filterWorks, crossFacetCounts, availableFacetValues, hasAnyPrompt } from '../data/search.js';
 import { SORTS, MODES, PLATFORMS, CATEGORIES } from '../core/constants.js';
-import { workCard, emptyState } from '../components/cards.js';
+import { workCard, workRow, emptyState } from '../components/cards.js';
 import { revealAll } from '../core/motion.js';
 import { getFilterState, setParams, onParamsChange } from '../core/router.js';
+import { store } from '../core/store.js';
+import { scoreWorkForProfile, getTasteProfile, recordTaste } from '../features/taste.js';
+import { openQuickPeek } from '../features/quick-peek.js';
+import { toggleFavorite } from '../features/favorites.js';
+import { toast } from '../features/toast.js';
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 18;
 const FACETS = ['mode', 'platform', 'category', 'model', 'prompt', 'source'];
 const DEFAULTS = { q: '', mode: 'all', platform: 'all', category: 'all', model: 'all', prompt: 'all', source: 'all', sort: 'editorial' };
 
@@ -19,7 +24,13 @@ export async function mountWorks(view = 'all') {
   const catalog = getCatalog();
   const baseWorks = view === 'prompts' ? catalog.works.filter(hasAnyPrompt) : catalog.works;
   const main = document.getElementById('main');
-  const state = { ...getFilterState(), limit: PAGE_SIZE };
+  const state = {
+    ...getFilterState(),
+    limit: PAGE_SIZE,
+    layout: store.get('worksLayout', 'grid') === 'list' ? 'list' : 'grid'
+  };
+  let currentFiltered = [];
+  let focusIndex = -1;
 
   const hero = h('section', { class: 'page-hero container' },
     h('p', { class: 'eyebrow' }, view === 'prompts' ? 'PROMPT LIBRARY' : 'WORKS LIBRARY'),
@@ -32,19 +43,40 @@ export async function mountWorks(view = 'all') {
   let searchTimer = null;
   searchInput.addEventListener('input', () => {
     window.clearTimeout(searchTimer);
-    searchTimer = window.setTimeout(() => { state.q = searchInput.value; state.limit = PAGE_SIZE; syncUrl(); syncControls(); renderResults(); }, 160);
+    searchTimer = window.setTimeout(() => { state.q = searchInput.value; state.limit = PAGE_SIZE; syncUrl(); syncControls(); renderResults(); }, 90);
   });
 
+  // Quick preset filter strip for one-click narrowing
+  const quickPresets = [
+    { key: 'mode', value: 'hosted-static', iconName: 'play', label: t('quickPlayable') },
+    { key: 'mode', value: 'video', iconName: 'video', label: t('quickVideos') },
+    { key: 'prompt', value: 'original', iconName: 'quote', label: t('quickPrompts') },
+    { key: 'source', value: 'yes', iconName: 'code', label: t('quickSources') }
+  ];
+  const presetRow = h('div', { class: 'container preset-strip' }, quickPresets.map(p => {
+    const btn = h('button', { class: 'preset-pill', type: 'button', 'data-preset-key': p.key, 'data-preset-val': p.value }, icon(p.iconName, 13), p.label);
+    btn.addEventListener('click', () => {
+      state[p.key] = state[p.key] === p.value ? 'all' : p.value;
+      state.limit = PAGE_SIZE;
+      syncUrl(); syncControls(); renderResults();
+    });
+    return btn;
+  }));
+
   function optionList(key) {
-    const counts = facetCounts(baseWorks, key);
-    const opts = [{ value: 'all', label: t('filterAll') + ' (' + baseWorks.length + ')' }];
+    const { total, counts } = crossFacetCounts(baseWorks, state, key, { authors: catalog.authors });
+    const opts = [{ value: 'all', label: t('filterAll') + ' (' + total + ')' }];
     if (key === 'prompt') {
       opts.push({ value: 'original', label: t('hasOriginalPrompt') + ' (' + (counts.original || 0) + ')' });
       opts.push({ value: 'any', label: t('hasAnyPrompt') + ' (' + (counts.any || 0) + ')' });
       return opts;
     }
     if (key === 'source') { opts.push({ value: 'yes', label: t('hasSource') + ' (' + (counts.yes || 0) + ')' }); return opts; }
-    if (key === 'model') { for (const model of availableFacetValues(baseWorks, 'model')) opts.push({ value: model, label: model + ' (' + (counts[model] || 0) + ')' }); return opts; }
+    if (key === 'model') {
+      const models = availableFacetValues(baseWorks, 'model').sort((a, b) => (counts[b] || 0) - (counts[a] || 0) || a.localeCompare(b));
+      for (const model of models) opts.push({ value: model, label: model + ' (' + (counts[model] || 0) + ')' });
+      return opts;
+    }
     const group = key === 'mode' ? MODES : key === 'platform' ? PLATFORMS : CATEGORIES;
     const groupName = key === 'mode' ? 'MODES' : key === 'platform' ? 'PLATFORMS' : 'CATEGORIES';
     for (const value of availableFacetValues(baseWorks, key)) {
@@ -54,18 +86,24 @@ export async function mountWorks(view = 'all') {
     return opts;
   }
 
+  function populateSelect(sel, key) {
+    const options = key === 'sort'
+      ? Object.entries(SORTS).map(([value, label]) => ({ value, label: label[getLang()] || label.en }))
+      : optionList(key);
+    sel.replaceChildren(...options.map(opt => h('option', { value: opt.value }, opt.label)));
+    sel.value = state[key] || (key === 'sort' ? 'editorial' : 'all');
+  }
+
   function makeSelect(key) {
     const labelKey = key === 'mode' ? 'filterMode' : key === 'platform' ? 'filterPlatform' : key === 'category' ? 'filterCategory' : key === 'model' ? 'models' : key === 'prompt' ? 'filterPrompt' : key === 'source' ? 'filterSource' : 'filterSort';
     const sel = h('select', { class: 'select', 'data-filter-key': key, 'aria-label': t(labelKey) });
-    const options = key === 'sort' ? Object.entries(SORTS).map(([value, label]) => ({ value, label: label[getLang()] || label.en })) : optionList(key);
-    for (const opt of options) { const o = h('option', { value: opt.value }, opt.label); sel.appendChild(o); }
-    sel.value = state[key] || 'all';
+    populateSelect(sel, key);
     sel.addEventListener('change', () => { state[key] = sel.value; state.limit = PAGE_SIZE; syncUrl(); syncControls(); renderResults(); });
     return h('label', { class: 'field-inline' }, h('span', {}, t(labelKey)), sel);
   }
 
   const filterControls = h('div', { class: 'filter-bar', 'aria-label': t('activeFilters') }, ['sort', ...FACETS].map(makeSelect));
-  const sheetSelects = h('div', { class: 'sheet-fields' }, FACETS.map(makeSelect));
+  const sheetSelects = h('div', { class: 'sheet-fields' }, ['sort', ...FACETS].map(makeSelect));
 
   const sheet = h('dialog', { class: 'filter-sheet' },
     h('div', { class: 'sheet-head' }, h('h2', {}, t('filterMode')), h('button', { class: 'icon-btn', type: 'button', 'aria-label': t('close'), onclick: () => sheet.close() }, icon('x', 18))),
@@ -75,13 +113,30 @@ export async function mountWorks(view = 'all') {
 
   const filterButton = h('button', { class: 'btn btn-ghost filter-open', type: 'button', onclick: () => { syncControls(); sheet.showModal(); } }, icon('filter', 16), t('filterMode'));
 
+  const gridBtn = h('button', { class: 'view-btn', type: 'button', 'aria-label': t('viewGrid'), title: t('viewGrid') }, icon('grid', 15));
+  const listBtn = h('button', { class: 'view-btn', type: 'button', 'aria-label': t('viewList'), title: t('viewList') }, icon('list', 15));
+  const setLayout = next => { state.layout = next; store.set('worksLayout', next); syncViewToggle(); renderResults(); };
+  gridBtn.addEventListener('click', () => setLayout('grid'));
+  listBtn.addEventListener('click', () => setLayout('list'));
+  const viewToggle = h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'Layout' }, gridBtn, listBtn);
+  function syncViewToggle() {
+    gridBtn.classList.toggle('is-active', state.layout === 'grid');
+    listBtn.classList.toggle('is-active', state.layout === 'list');
+  }
+  syncViewToggle();
+
   const toolbar = h('div', { class: 'container works-toolbar' }, h('div', { class: 'works-search-wrap' }, icon('search', 17), searchInput), filterButton, filterControls);
   const chipsRow = h('div', { class: 'container active-chips', 'aria-live': 'polite' });
   const countEl = h('p', { class: 'results-count', 'aria-live': 'polite' });
+  const kbdHintEl = h('span', { class: 'kbd-hint' }, t('kbdHint'));
   const gridHost = h('div', { class: 'container' });
   const moreHost = h('div', { class: 'container more-host' });
 
-  main.replaceChildren(hero, toolbar, chipsRow, h('div', { class: 'container results-head' }, countEl), gridHost, moreHost, sheet);
+  main.replaceChildren(
+    hero, toolbar, presetRow, chipsRow,
+    h('div', { class: 'container results-head' }, h('div', { class: 'results-head-left' }, countEl, kbdHintEl), viewToggle),
+    gridHost, moreHost, sheet
+  );
 
   function syncUrl() {
     const patch = {};
@@ -90,8 +145,14 @@ export async function mountWorks(view = 'all') {
   }
 
   function syncControls() {
-    for (const sel of main.querySelectorAll('select[data-filter-key]')) { const key = sel.dataset.filterKey; if (sel.value !== (state[key] || 'all')) sel.value = state[key] || 'all'; }
+    for (const sel of main.querySelectorAll('select[data-filter-key]')) {
+      const key = sel.dataset.filterKey;
+      populateSelect(sel, key);
+    }
     for (const input of main.querySelectorAll('[data-filter-search]')) { if (input.value !== state.q) input.value = state.q; }
+    for (const btn of presetRow.querySelectorAll('[data-preset-key]')) {
+      btn.classList.toggle('is-active', state[btn.dataset.presetKey] === btn.dataset.presetVal);
+    }
   }
 
   function resetFilters() {
@@ -124,8 +185,23 @@ export async function mountWorks(view = 'all') {
     }
   }
 
+  function highlightFocusCard() {
+    const cards = gridHost.querySelectorAll('[data-work-id]');
+    cards.forEach((el, idx) => {
+      el.classList.toggle('is-kbd-focus', idx === focusIndex);
+      if (idx === focusIndex) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    });
+  }
+
   function renderResults() {
-    const filtered = filterWorks(baseWorks, state, { view: 'all' });
+    const profile = getTasteProfile();
+    const filtered = filterWorks(baseWorks, state, {
+      view: 'all',
+      authors: catalog.authors,
+      tasteScorer: w => scoreWorkForProfile(w, profile)
+    });
+    currentFiltered = filtered;
+    focusIndex = -1;
     countEl.textContent = t('resultsCount', { n: filtered.length });
     renderChips();
     const shown = filtered.slice(0, state.limit);
@@ -134,15 +210,42 @@ export async function mountWorks(view = 'all') {
       moreHost.replaceChildren();
       return;
     }
-    gridHost.replaceChildren(h('div', { class: 'work-grid' }, shown.map(w => workCard(w))));
-    revealAll(gridHost);
+    if (state.layout === 'list') {
+      gridHost.replaceChildren(h('div', { class: 'work-ledger' }, shown.map(w => workRow(w, { query: state.q }))));
+    } else {
+      gridHost.replaceChildren(h('div', { class: 'work-grid' }, shown.map(w => workCard(w, { query: state.q }))));
+      revealAll(gridHost);
+    }
     clear(moreHost);
     if (filtered.length > state.limit) {
       moreHost.appendChild(h('button', { class: 'btn btn-ghost load-more', type: 'button', onclick: () => { state.limit += PAGE_SIZE; renderResults(); } }, t('loadMore') + ' (' + (filtered.length - state.limit) + ')'));
     }
   }
 
+  // Keyboard power navigation: J/K step cards, Space quick-peek, Enter open, F favorite
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    if (e.target instanceof HTMLElement && (/^(input|textarea|select|button|a)$/i.test(e.target.tagName) || e.target.isContentEditable)) return;
+    const shownCount = Math.min(currentFiltered.length, state.limit);
+    if (!shownCount) return;
+    const k = e.key.toLowerCase();
+    if (k === 'j') { e.preventDefault(); focusIndex = Math.min(shownCount - 1, focusIndex + 1); highlightFocusCard(); }
+    else if (k === 'k') { e.preventDefault(); focusIndex = Math.max(0, focusIndex <= 0 ? 0 : focusIndex - 1); highlightFocusCard(); }
+    else if (e.key === ' ' && focusIndex >= 0 && currentFiltered[focusIndex]) { e.preventDefault(); openQuickPeek(currentFiltered[focusIndex]); }
+    else if (e.key === 'Enter' && focusIndex >= 0 && currentFiltered[focusIndex]) { e.preventDefault(); location.href = workUrl(currentFiltered[focusIndex].id); }
+    else if (k === 'f' && focusIndex >= 0 && currentFiltered[focusIndex]) {
+      e.preventDefault();
+      const w = currentFiltered[focusIndex];
+      const added = toggleFavorite(w.id);
+      if (added) recordTaste(w, 'favorite');
+      toast(added ? t('toastFavAdded') : t('toastFavRemoved'));
+      renderResults();
+    }
+  });
+
   onParamsChange(next => { Object.assign(state, next, { limit: PAGE_SIZE }); syncControls(); renderResults(); });
+  syncControls();
   renderResults();
 }
 

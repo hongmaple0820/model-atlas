@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -64,7 +65,8 @@ if (r.status !== 0) fail('showcase validation failed');
 
 if (!skipTests) {
   log('\n▶ unit tests');
-  r = spawnSync(process.execPath, ['--test', 'tests/*.test.mjs'], { cwd: root, stdio: 'inherit', shell: isWin });
+  const testFiles = readdirSync(path.join(root, 'tests')).filter(f => f.endsWith('.test.mjs')).sort().map(f => path.join('tests', f));
+  r = spawnSync(process.execPath, ['--test', ...testFiles], { cwd: root, stdio: 'inherit' });
   if (r.status !== 0) fail('unit tests failed');
 }
 

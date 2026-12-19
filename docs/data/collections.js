@@ -14,6 +14,13 @@ window.MODELATLAS_COLLECTIONS = [
     workIds: ['sora-2-showcase', 'kling-ai', 'nano-banana', 'elevenlabs-voice-library', 'runway-gen']
   },
   {
+    id: 'interactive-labs',
+    title: 'Interactive Labs — Playable Right Here',
+    titleZh: '站内交互实验室 · 点开即玩',
+    description: 'Zero-dependency static interactive studios hosted directly in ModelAtlas sandbox — prompt compiler, generative flow field, VRAM/context visualizer and gradient lab.',
+    workIds: ['prompt-anatomy-studio', 'shader-field-atelier', 'model-context-visualizer', 'atlas-gradient-lab']
+  },
+  {
     id: 'prompt-starters',
     title: 'Prompt starters',
     titleZh: '提示词入门',

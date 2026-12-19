@@ -1,13 +1,24 @@
-import { h, icon, $ } from '../core/dom.js';
+import { h, icon } from '../core/dom.js';
 import { t, L, tx } from '../core/i18n.js';
 import { url, workUrl } from '../core/base.js';
 import { mountShell } from '../core/shell.js';
 import { getCatalog, waitForData } from '../data/catalog.js';
 import { workStats } from '../data/catalog-core.js';
-import { workCard, workGrid, sectionHead, rail, creatorChip, emptyState } from '../components/cards.js';
+import { workGrid, sectionHead, rail, creatorChip, emptyState } from '../components/cards.js';
 import { revealAll, animateCount } from '../core/motion.js';
 import { initBoot, bootPhase } from '../features/boot.js';
-import { getRecent } from '../features/favorites.js';
+import { getRecent, getFavorites } from '../features/favorites.js';
+import { recommendWorks, topInterests } from '../features/taste.js';
+
+function dispatchStrip() {
+  return h('div', { class: 'dispatch-strip' },
+    h('div', { class: 'container dispatch-inner' },
+      h('span', { class: 'dispatch-badge' }, icon('zap', 12), t('dispatchBadge')),
+      h('span', { class: 'dispatch-text' }, t('dispatchText')),
+      h('a', { class: 'dispatch-link', href: url('agents.html') }, t('dispatchLink'))
+    )
+  );
+}
 
 function heroSection(catalog) {
   const stats = workStats(catalog.works);
@@ -26,12 +37,17 @@ function heroSection(catalog) {
     h('button', { class: 'pill pill-action', type: 'button', onclick: goRandom }, icon('shuffle', 14), t('quickRandom'))
   );
   const statItems = [ [stats.works, t('statsWorks')], [stats.playable, t('statsPlayable')], [stats.originalPrompts, t('statsPrompts')], [stats.creators, t('statsCreators')] ];
+  const ddNodes = [];
   const ledger = h('aside', { class: 'hero-ledger', 'aria-label': t('statsWorks') },
-    h('div', { class: 'ledger-head' }, h('span', { class: 'ledger-mark' }, 'MODELATLAS / INDEX'), h('span', {}, 'VOL. 2026')),
-    h('dl', { class: 'ledger-stats' }, statItems.map(([n, label]) => h('div', { class: 'ledger-row' }, h('dt', {}, label), h('dd', {}, String(n).padStart(2, '0'))))),
+    h('div', { class: 'ledger-head' }, h('span', { class: 'ledger-mark' }, 'MODELATLAS / INDEX'), h('span', {}, 'EDITION 4 · 2026')),
+    h('dl', { class: 'ledger-stats' }, statItems.map(([n, label]) => {
+      const dd = h('dd', { 'data-target-count': String(n) }, String(n).padStart(2, '0'));
+      ddNodes.push({ dd, n });
+      return h('div', { class: 'ledger-row' }, h('dt', {}, label), dd);
+    })),
     h('p', { class: 'ledger-foot' }, t('heroKicker'))
   );
-  return h('section', { class: 'home-hero' },
+  const section = h('section', { class: 'home-hero' },
     h('div', { class: 'container hero-inner' },
       h('div', { class: 'hero-grid' },
         h('div', { class: 'hero-main' },
@@ -43,6 +59,8 @@ function heroSection(catalog) {
       )
     )
   );
+  requestAnimationFrame(() => { for (const { dd, n } of ddNodes) if (n > 1) animateCount(dd, n); });
+  return section;
 }
 
 function goRandom() {
@@ -52,10 +70,11 @@ function goRandom() {
   location.href = workUrl(pick.id);
 }
 
-function railSection({ eyebrow, title, copy, works, action }) {
+function railSection({ eyebrow, title, copy, works, action, extra }) {
   if (!works || !works.length) return null;
   return h('section', { class: 'home-section container' },
     sectionHead({ eyebrow, title, copy, action }),
+    extra || null,
     rail(works)
   );
 }
@@ -79,10 +98,28 @@ async function main() {
   const authorsWithWorks = catalog.authors.map(a => ({ author: a, count: works.filter(w => w.authorId === a.id).length })).filter(x => x.count > 0);
 
   const nodes = [];
+  nodes.push(dispatchStrip());
   nodes.push(heroSection(catalog));
 
   if (!works.length) {
     nodes.push(h('section', { class: 'container home-section' }, emptyState({ title: t('emptyTitle'), body: t('emptyBody'), action: h('a', { class: 'btn btn-primary', href: url('submit.html') }, t('emptyAction')) })));
+  }
+
+  // Personalized local-only recommendations when the user has interacted
+  const recs = recommendWorks(works, { excludeIds: getFavorites().slice(0, 4), limit: 6 });
+  if (recs.length >= 2) {
+    const interests = topInterests();
+    const interestBar = interests.length
+      ? h('div', { class: 'taste-chips' }, interests.map(it => h('a', { class: 'taste-chip', href: url('works.html?' + (it.kind === 'model' ? 'model=' : 'q=') + encodeURIComponent(it.label)) }, it.label)))
+      : null;
+    nodes.push(railSection({
+      eyebrow: 'FOR YOU',
+      title: t('forYouTitle'),
+      copy: t('forYouCopy'),
+      works: recs,
+      extra: interestBar,
+      action: h('a', { class: 'text-link', href: url('works.html?sort=recommended') }, t('viewAll'), icon('arrow-right', 15))
+    }));
   }
 
   if (fallbackPicks.length) {
@@ -92,12 +129,13 @@ async function main() {
     ));
   }
 
+  nodes.push(railSection({ eyebrow: t('playableEyebrow'), title: t('playableTitle'), copy: t('playableCopy'), works: playable, action: h('a', { class: 'text-link', href: url('works.html?mode=hosted-static') }, t('viewAll'), icon('arrow-right', 15)) }));
+
   for (const collection of catalog.collections) {
     const colWorks = collection.workIds.map(id => works.find(w => w.id === id)).filter(Boolean);
     nodes.push(railSection({ eyebrow: tx('编辑合集', 'CURATED COLLECTION'), title: L(collection, 'title'), copy: L(collection, 'description'), works: colWorks }));
   }
 
-  nodes.push(railSection({ eyebrow: t('playableEyebrow'), title: t('playableTitle'), copy: t('playableCopy'), works: playable, action: h('a', { class: 'text-link', href: url('works.html?mode=hosted-static') }, t('viewAll'), icon('arrow-right', 15)) }));
   nodes.push(railSection({ eyebrow: t('videosEyebrow'), title: t('videosTitle'), copy: t('videosCopy'), works: videos, action: h('a', { class: 'text-link', href: url('works.html?mode=video') }, t('viewAll'), icon('arrow-right', 15)) }));
   nodes.push(railSection({ eyebrow: t('promptsEyebrow'), title: t('promptsTitle'), copy: t('promptsCopy'), works: promptWorks, action: h('a', { class: 'text-link', href: url('prompts.html') }, t('viewAll'), icon('arrow-right', 15)) }));
 
@@ -105,7 +143,7 @@ async function main() {
   for (const w of works) for (const m of w.models || []) modelCounts.set(m, (modelCounts.get(m) || 0) + 1);
   const topModels = Array.from(modelCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14);
   if (topModels.length) {
-    nodes.push(h('section', { class: 'home-section container' }, 
+    nodes.push(h('section', { class: 'home-section container' },
       sectionHead({ eyebrow: t('modelsRailEyebrow'), title: t('modelsRailTitle'), copy: t('modelsRailCopy') }),
       h('div', { class: 'model-rail', 'data-reveal': '' }, topModels.map(([name, count]) => h('a', { class: 'model-pill', href: url('works.html?model=' + encodeURIComponent(name)) }, icon('sparkles', 14), h('span', {}, name), h('b', {}, String(count))))),
     ));
@@ -126,7 +164,11 @@ async function main() {
   nodes.push(h('section', { class: 'container home-section' },
     h('div', { class: 'cta-banner', 'data-reveal': '' },
       h('div', null, h('p', { class: 'eyebrow' }, t('submitEyebrow')), h('h2', {}, t('submitTitle')), h('p', {}, t('submitCopy'))),
-      h('div', { class: 'cta-actions' }, h('a', { class: 'btn btn-primary btn-lg', href: url('submit.html') }, t('submitCta'), icon('arrow-right', 17)), h('a', { class: 'btn btn-ghost btn-lg', href: 'https://github.com/hongmaple0820/model-atlas', target: '_blank', rel: 'noopener noreferrer' }, icon('github', 17), t('github')))
+      h('div', { class: 'cta-actions' },
+        h('a', { class: 'btn btn-primary btn-lg', href: url('submit.html') }, t('submitCta'), icon('arrow-right', 17)),
+        h('a', { class: 'btn btn-ghost btn-lg', href: url('agents.html') }, icon('cpu', 17), t('agents')),
+        h('a', { class: 'btn btn-ghost btn-lg', href: 'https://github.com/hongmaple0820/model-atlas', target: '_blank', rel: 'noopener noreferrer' }, icon('github', 17), t('github'))
+      )
     )
   ));
 

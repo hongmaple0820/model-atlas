@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context & MoE VRAM Budget Visualizer — ModelAtlas Lab</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --bg: #f3efe5; --card: #fbf8f1; --ink: #141310; --muted: #6e675a; --line: #d8d1c1; --accent: #b8321c; --ok: #2c6642; --warn: #9a5a1c; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d0d0f; --card: #151518; --ink: #efeae0; --muted: #989083; --line: rgba(239,234,224,.15); --accent: #ff5b39; --ok: #77d09b; --warn: #e7b264; } }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: ui-sans-serif, -apple-system, 'Segoe UI', 'PingFang SC', sans-serif; padding: clamp(16px, 3vw, 32px); }
+  .shell { max-width: 1080px; margin: 0 auto; display: grid; gap: 20px; }
+  header { border-bottom: 2px solid var(--ink); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+  h1 { margin: 0; font-family: Georgia, 'Noto Serif SC', serif; font-size: clamp(24px, 3.4vw, 36px); }
+  .mono { font: 600 10.5px ui-monospace, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .card { border: 1px solid var(--line); background: var(--card); border-radius: 4px; padding: 18px; display: grid; gap: 14px; }
+  .field { display: grid; gap: 6px; }
+  .field label { display: flex; justify-content: space-between; font: 600 11px ui-monospace, Menlo, monospace; text-transform: uppercase; color: var(--muted); }
+  input[type=range], select { width: 100%; accent-color: var(--accent); }
+  select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--bg); color: var(--ink); font: 13px ui-monospace, monospace; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .kpi { border: 1px solid var(--line); background: var(--bg); padding: 14px; border-radius: 3px; }
+  .kpi small { display: block; font: 600 9.5px ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .kpi strong { display: block; margin-top: 6px; font-family: Georgia, serif; font-size: 28px; }
+  .bar-stack { height: 26px; display: flex; border: 1px solid var(--ink); border-radius: 2px; overflow: hidden; }
+  .seg-w { background: var(--ink); }
+  .seg-kv { background: var(--accent); }
+  .seg-oh { background: var(--warn); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; font: 11px ui-monospace, monospace; color: var(--muted); }
+  .legend i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: middle; }
+  .fits { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+  .fit { padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px; font: 11.5px ui-monospace, monospace; display: flex; justify-content: space-between; }
+  .fit.ok { border-color: var(--ok); color: var(--ok); }
+  .fit.no { opacity: .48; }
+  .scale-bars { display: grid; gap: 8px; }
+  .scale-row { display: grid; grid-template-columns: 150px 1fr 78px; align-items: center; gap: 10px; font: 11.5px ui-monospace, monospace; }
+  .scale-track { height: 10px; background: var(--bg); border: 1px solid var(--line); }
+  .scale-fill { height: 100%; background: var(--accent); }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div>
+      <div class="mono">MODELATLAS LAB · 03 · ESTIMATION CALCULATOR</div>
+      <h1>Context Window & MoE VRAM Visualizer</h1>
+    </div>
+    <span class="mono">Rule-of-thumb math · not a vendor benchmark</span>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <div class="field">
+        <label>Preset Architecture</label>
+        <select id="preset">
+          <option value="8,8,32,8">Dense 8B (e.g. Llama-class)</option>
+          <option value="35,3,48,8" selected>Sparse MoE 35B-A3B (Active 3B)</option>
+          <option value="70,70,80,8">Dense 70B (GQA 8)</option>
+          <option value="671,37,61,8">Frontier MoE 671B-A37B</option>
+        </select>
+      </div>
+      <div class="field"><label>Total Params (B) <span id="vTotal">35B</span></label><input id="totalB" type="range" min="1" max="700" value="35"></div>
+      <div class="field"><label>Active Params (B) <span id="vActive">3B</span></label><input id="activeB" type="range" min="1" max="120" value="3"></div>
+      <div class="field">
+        <label>Weight Quantization</label>
+        <select id="quant">
+          <option value="2.0">FP16 / BF16 (2.0 B/param)</option>
+          <option value="1.05">FP8 (1.05 B/param)</option>
+          <option value="0.62" selected>Q4_K_M / NVFP4 (~0.62 B/param)</option>
+          <option value="0.38">IQ2 / 2.5-bit (~0.38 B/param)</option>
+        </select>
+      </div>
+      <div class="field"><label>Context Tokens <span id="vCtx">32,768</span></label><input id="ctx" type="range" min="12" max="21" value="15"></div>
+      <div class="field"><label>Concurrent Sequences <span id="vBatch">1</span></label><input id="batch" type="range" min="1" max="16" value="1"></div>
+    </section>
+
+    <section class="card">
+      <div class="kpis">
+        <div class="kpi"><small>Total Memory Needed</small><strong id="kTotal">0 GB</strong></div>
+        <div class="kpi"><small>Active Compute Ratio</small><strong id="kRatio">0%</strong></div>
+        <div class="kpi"><small>Context Equivalent</small><strong id="kBook">0</strong></div>
+      </div>
+      <div>
+        <div class="bar-stack">
+          <div class="seg-w" id="segW"></div>
+          <div class="seg-kv" id="segKv"></div>
+          <div class="seg-oh" id="segOh"></div>
+        </div>
+        <div class="legend" style="margin-top:8px">
+          <span><i style="background:var(--ink)"></i>Weights <b id="lW">0</b> GB</span>
+          <span><i style="background:var(--accent)"></i>KV Cache <b id="lKv">0</b> GB</span>
+          <span><i style="background:var(--warn)"></i>Runtime Overhead <b id="lOh">0</b> GB</span>
+        </div>
+      </div>
+      <div>
+        <div class="mono" style="margin-bottom:8px">Hardware Fit Check (Single-Device VRAM / Unified RAM)</div>
+        <div class="fits" id="fits"></div>
+      </div>
+      <div>
+        <div class="mono" style="margin-bottom:8px">Context Window Scale Reference</div>
+        <div class="scale-bars" id="scales"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const HW = [
+    { name: 'RTX 4060 8GB', gb: 8 },
+    { name: 'RTX 4070 12GB', gb: 12 },
+    { name: 'RTX 4080 16GB', gb: 16 },
+    { name: 'RTX 4090 / 5090', gb: 24 },
+    { name: 'RTX 5090 32GB', gb: 32 },
+    { name: 'Mac Unified 64GB', gb: 48 },
+    { name: 'A100 / H100 80GB', gb: 80 },
+    { name: 'Mac Studio 192GB', gb: 150 }
+  ];
+  const SCALES = [
+    { label: 'Research Paper (8K)', tok: 8192 },
+    { label: 'Short Novel (64K)', tok: 65536 },
+    { label: 'Medium Repo (256K)', tok: 262144 },
+    { label: 'Full Trilogy (1M)', tok: 1048576 }
+  ];
+
+  $('preset').addEventListener('change', () => {
+    const [tot, act] = $('preset').value.split(',').map(Number);
+    $('totalB').value = tot;
+    $('activeB').value = Math.min(act, 120);
+    render();
+  });
+
+  ['totalB', 'activeB', 'quant', 'ctx', 'batch'].forEach(id => $(id).addEventListener('input', render));
+
+  function render() {
+    const totalB = Number($('totalB').value);
+    const activeB = Math.min(totalB, Number($('activeB').value));
+    const bpp = Number($('quant').value);
+    const ctxTok = 1 << Number($('ctx').value);
+    const batch = Number($('batch').value);
+
+    $('vTotal').textContent = totalB + 'B';
+    $('vActive').textContent = activeB + 'B';
+    $('vCtx').textContent = ctxTok.toLocaleString();
+    $('vBatch').textContent = String(batch);
+
+    const weightsGB = totalB * bpp;
+    // Approximate GQA FP8/FP16 KV cache scaling with active parameter footprint
+    const kvPer1K = Math.max(0.015, Math.sqrt(activeB) * 0.018);
+    const kvGB = (ctxTok / 1024) * kvPer1K * batch;
+    const overheadGB = 0.8 + weightsGB * 0.04;
+    const totalGB = weightsGB + kvGB + overheadGB;
+
+    $('kTotal').textContent = totalGB.toFixed(1) + ' GB';
+    $('kRatio').textContent = Math.round((activeB / Math.max(1, totalB)) * 100) + '%';
+    $('kBook').textContent = ctxTok >= 1000000 ? (ctxTok / 1000000).toFixed(1) + 'M tok' : Math.round(ctxTok / 1024) + 'K tok';
+
+    $('lW').textContent = weightsGB.toFixed(1);
+    $('lKv').textContent = kvGB.toFixed(2);
+    $('lOh').textContent = overheadGB.toFixed(1);
+    $('segW').style.width = (weightsGB / totalGB * 100).toFixed(1) + '%';
+    $('segKv').style.width = (kvGB / totalGB * 100).toFixed(1) + '%';
+    $('segOh').style.width = (overheadGB / totalGB * 100).toFixed(1) + '%';
+
+    const fitsEl = $('fits');
+    fitsEl.replaceChildren(...HW.map(hw => {
+      const ok = totalGB <= hw.gb;
+      const div = document.createElement('div');
+      div.className = 'fit ' + (ok ? 'ok' : 'no');
+      const a = document.createElement('span'); a.textContent = hw.name;
+      const b = document.createElement('strong'); b.textContent = ok ? 'FITS ✓' : 'OFFLOAD';
+      div.append(a, b);
+      return div;
+    }));
+
+    const scalesEl = $('scales');
+    scalesEl.replaceChildren(...SCALES.map(s => {
+      const pct = Math.min(100, (ctxTok / s.tok) * 100);
+      const row = document.createElement('div'); row.className = 'scale-row';
+      const lbl = document.createElement('span'); lbl.textContent = s.label;
+      const track = document.createElement('div'); track.className = 'scale-track';
+      const fill = document.createElement('div'); fill.className = 'scale-fill'; fill.style.width = pct.toFixed(1) + '%';
+      track.appendChild(fill);
+      const val = document.createElement('span'); val.textContent = (ctxTok / s.tok).toFixed(2) + '×';
+      row.append(lbl, track, val);
+      return row;
+    }));
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { h, icon, copyText, mount } from '../core/dom.js';
+import { h, icon, copyText } from '../core/dom.js';
 import { t, L, labelOf, tx } from '../core/i18n.js';
 import { BASE, url, workUrl } from '../core/base.js';
 import { mountShell } from '../core/shell.js';
@@ -7,6 +7,9 @@ import { relatedWorks } from '../data/catalog-core.js';
 import { resolveExperience, safeUrl } from '../data/media.js';
 import { workCard, coverNode, modeChip, platformChip, statusBadge, favoriteButton, sectionHead } from '../components/cards.js';
 import { recordVisit } from '../features/favorites.js';
+import { recordTaste } from '../features/taste.js';
+import { openSharePoster } from '../features/share-card.js';
+import { estimatePromptMetrics, PROMPT_LAUNCH_TARGETS } from '../features/quick-peek.js';
 import { toast } from '../features/toast.js';
 import { revealAll } from '../core/motion.js';
 
@@ -53,19 +56,43 @@ function experienceNote(exp) {
 }
 
 function primaryCta(work, exp) {
-  if (exp.kind === 'hosted') return h('a', { class: 'btn btn-primary btn-lg', href: url('play.html?id=' + encodeURIComponent(work.id)) }, icon('play', 18), t('playHosted'));
-  if (exp.kind === 'video' && exp.embeddable) return h('a', { class: 'btn btn-primary btn-lg', href: url('play.html?id=' + encodeURIComponent(work.id)) }, icon('play', 18), t('viewVideo'));
-  if (exp.kind === 'embed') return h('a', { class: 'btn btn-primary btn-lg', href: url('play.html?id=' + encodeURIComponent(work.id)) }, icon('layers', 18), t('viewEmbed'));
-  if (exp.kind === 'external' && exp.launchUrl) return h('a', { class: 'btn btn-primary btn-lg', href: exp.launchUrl, target: '_blank', rel: 'noopener noreferrer' }, icon('arrow-up-right', 18), t('openExternal'));
-  if (exp.kind === 'video' && exp.launchUrl) return h('a', { class: 'btn btn-primary btn-lg', href: exp.launchUrl, target: '_blank', rel: 'noopener noreferrer' }, icon('video', 18), t('viewVideo'));
+  const onPlay = () => recordTaste(work, 'play');
+  if (exp.kind === 'hosted') return h('a', { class: 'btn btn-primary btn-lg', href: url('play.html?id=' + encodeURIComponent(work.id)), onclick: onPlay }, icon('play', 18), t('playHosted'));
+  if (exp.kind === 'video' && exp.embeddable) return h('a', { class: 'btn btn-primary btn-lg', href: url('play.html?id=' + encodeURIComponent(work.id)), onclick: onPlay }, icon('play', 18), t('viewVideo'));
+  if (exp.kind === 'embed') return h('a', { class: 'btn btn-primary btn-lg', href: url('play.html?id=' + encodeURIComponent(work.id)), onclick: onPlay }, icon('layers', 18), t('viewEmbed'));
+  if (exp.kind === 'external' && exp.launchUrl) return h('a', { class: 'btn btn-primary btn-lg', href: exp.launchUrl, target: '_blank', rel: 'noopener noreferrer', onclick: onPlay }, icon('arrow-up-right', 18), t('openExternal'));
+  if (exp.kind === 'video' && exp.launchUrl) return h('a', { class: 'btn btn-primary btn-lg', href: exp.launchUrl, target: '_blank', rel: 'noopener noreferrer', onclick: onPlay }, icon('video', 18), t('viewVideo'));
   if (exp.kind === 'gallery') return h('a', { class: 'btn btn-primary btn-lg', href: '#gallery' }, icon('image', 18), t('viewGallery'));
   return null;
 }
 
-function shareButton(work) {
+function sharePosterButton(work) {
+  return h('button', { class: 'btn btn-ghost btn-lg', type: 'button', onclick: () => openSharePoster(work) }, icon('poster', 17), t('sharePoster'));
+}
+
+function copyLinkButton(work) {
   const btn = h('button', { class: 'btn btn-ghost btn-lg', type: 'button' }, icon('share', 17), t('share'));
-  btn.addEventListener('click', async () => { const ok = await copyText(location.href); toast(ok ? t('linkCopied') : t('copyFailed')); });
+  btn.addEventListener('click', async () => { recordTaste(work, 'share'); const ok = await copyText(location.href); toast(ok ? t('linkCopied') : t('copyFailed')); });
   return btn;
+}
+
+function externalPromptLaunchers(work, getText) {
+  const chips = PROMPT_LAUNCH_TARGETS.map(target => {
+    const btn = h('button', { class: 'launch-chip', type: 'button' }, target.name, icon('arrow-up-right', 12));
+    btn.addEventListener('click', async () => {
+      const txt = getText();
+      if (!txt) return;
+      recordTaste(work, 'copyPrompt');
+      await copyText(txt);
+      toast(t('launchCopied', { tool: target.name }));
+      window.open(target.url, '_blank', 'noopener,noreferrer');
+    });
+    return btn;
+  });
+  return h('div', { class: 'prompt-workbench' },
+    h('div', { class: 'workbench-head' }, h('strong', {}, t('launchInTitle')), h('span', {}, t('launchInNote'))),
+    h('div', { class: 'launch-row' }, chips)
+  );
 }
 
 function experiencePanel(work, exp) {
@@ -104,18 +131,23 @@ function galleryPanel(work) {
 function originalPromptPanel(work, author) {
   const op = work.originalPrompt;
   if (!op || !op.text) return null;
+  const metrics = estimatePromptMetrics(op.text);
   const copyBtn = h('button', { class: 'btn btn-primary', type: 'button' }, icon('copy', 16), t('copyOriginal'));
-  copyBtn.addEventListener('click', async () => { const ok = await copyText(op.text); toast(ok ? t('copied') : t('copyFailed')); });
+  copyBtn.addEventListener('click', async () => { recordTaste(work, 'copyPrompt'); const ok = await copyText(op.text); toast(ok ? t('copied') : t('copyFailed')); });
   const citeBtn = h('button', { class: 'btn btn-ghost', type: 'button' }, icon('quote', 16), t('copyCitation'));
   citeBtn.addEventListener('click', async () => { const ok = await copyText(buildCitation(work, author)); toast(ok ? t('citationCopied') : t('copyFailed')); });
   const attrLabel = { 'creator-supplied': t('attrCreatorSupplied'), 'source-quoted': t('attrSourceQuoted'), 'community-submitted': t('attrCommunity') }[op.attribution] || op.attribution || '';
   return h('section', { class: 'panel prompt-panel original-prompt-panel', 'data-reveal': '' },
     h('p', { class: 'eyebrow' }, t('originalPromptEyebrow')),
-    h('h2', { class: 'panel-title' }, t('originalPromptTitle')),
+    h('div', { class: 'panel-title-row' },
+      h('h2', { class: 'panel-title' }, t('originalPromptTitle')),
+      h('span', { class: 'prompt-metrics' }, t('promptStats', metrics))
+    ),
     h('p', { class: 'panel-copy' }, t('originalPromptNote')),
     h('div', { class: 'prompt-meta' }, h('span', {}, t('promptLanguage') + ': ' + (op.language || '—')), h('span', {}, t('promptAttribution') + ': ' + attrLabel)),
     h('pre', { class: 'original-prompt-text', tabindex: '0' }, op.text),
-    h('div', { class: 'panel-actions' }, copyBtn, citeBtn, op.sourceUrl ? h('a', { class: 'text-link', href: op.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, tx('提示词出处', 'Prompt source'), icon('arrow-up-right', 14)) : null)
+    h('div', { class: 'panel-actions' }, copyBtn, citeBtn, op.sourceUrl ? h('a', { class: 'text-link', href: op.sourceUrl, target: '_blank', rel: 'noopener noreferrer' }, tx('提示词出处', 'Prompt source'), icon('arrow-up-right', 14)) : null),
+    externalPromptLaunchers(work, () => op.text)
   );
 }
 
@@ -123,8 +155,18 @@ function derivativePromptPanel(work) {
   if (!work.prompt) return null;
   const vars = Array.isArray(work.variables) ? work.variables : [];
   const output = h('textarea', { class: 'prompt-output', rows: '10', readonly: '', 'aria-label': t('derivativeTitle') });
+  const metricsEl = h('span', { class: 'prompt-metrics' });
   const inputs = [];
-  const update = () => { let value = work.prompt; for (const v of vars) { const input = inputs.find(i => i.dataset.var === v.name); const val = (input && input.value) || v.placeholder || ''; value = value.split('{{' + v.name + '}}').join(val); } output.value = value; };
+  const update = () => {
+    let value = work.prompt;
+    for (const v of vars) {
+      const input = inputs.find(i => i.dataset.var === v.name);
+      const val = (input && input.value) || v.placeholder || '';
+      value = value.split('{{' + v.name + '}}').join(val);
+    }
+    output.value = value;
+    metricsEl.textContent = t('promptStats', estimatePromptMetrics(value));
+  };
   const fieldNodes = vars.map(v => {
     const id = 'var-' + v.name;
     const input = h('input', { id, class: 'input', 'data-var': v.name, placeholder: v.placeholder || '', value: '' });
@@ -133,16 +175,20 @@ function derivativePromptPanel(work) {
     return h('div', { class: 'field' }, h('label', { for: id }, v.label || v.name), input);
   });
   const copyBtn = h('button', { class: 'btn btn-primary', type: 'button' }, icon('copy', 16), t('copyDerivative'));
-  copyBtn.addEventListener('click', async () => { const ok = await copyText(output.value); toast(ok ? t('copied') : t('copyFailed')); });
+  copyBtn.addEventListener('click', async () => { recordTaste(work, 'copyPrompt'); const ok = await copyText(output.value); toast(ok ? t('copied') : t('copyFailed')); });
   update();
   return h('section', { class: 'panel derivative-panel', 'data-reveal': '' },
     h('p', { class: 'eyebrow' }, t('derivativeEyebrow')),
-    h('h2', { class: 'panel-title' }, t('derivativeTitle')),
+    h('div', { class: 'panel-title-row' },
+      h('h2', { class: 'panel-title' }, t('derivativeTitle')),
+      metricsEl
+    ),
     h('p', { class: 'panel-copy' }, t('derivativeNote')),
     vars.length ? h('div', { class: 'field-grid' }, fieldNodes) : null,
     h('label', { class: 'sr-only', for: 'derivativeOutput' }, t('derivativeTitle')),
     (() => { output.id = 'derivativeOutput'; return output; })(),
-    h('div', { class: 'panel-actions' }, copyBtn)
+    h('div', { class: 'panel-actions' }, copyBtn),
+    externalPromptLaunchers(work, () => output.value)
   );
 }
 
@@ -223,6 +269,7 @@ async function main() {
   const work = catalog.works.find(w => w.id === resolveWorkId());
   if (!work) { notFound(main, catalog); return; }
   recordVisit(work.id);
+  recordTaste(work, 'view');
   document.body.classList.add('has-sticky-cta');
   document.title = L(work, 'title') + ' — ModelAtlas';
   setMetaDescription(L(work, 'summary'));
@@ -242,7 +289,13 @@ async function main() {
       ...(work.models || []).map(model => h('a', { class: 'tag tag-model', href: url('works.html?model=' + encodeURIComponent(model)) }, icon('sparkles', 11), model)),
       ...(work.tags || []).slice(0, 5).map(tag => h('span', { class: 'tag' }, tag))
     ),
-    h('div', { class: 'work-hero-actions' }, cta, favoriteButton(work, { large: true }), shareButton(work), work.hasOriginalPrompt ? (() => { const b = h('button', { class: 'btn btn-ghost btn-lg', type: 'button' }, icon('quote', 16), t('copyOriginal')); b.addEventListener('click', async () => { const ok = await copyText(work.originalPrompt.text); toast(ok ? t('copied') : t('copyFailed')); }); return b; })() : null)
+    h('div', { class: 'work-hero-actions' },
+      cta,
+      favoriteButton(work, { large: true }),
+      sharePosterButton(work),
+      copyLinkButton(work),
+      work.hasOriginalPrompt ? (() => { const b = h('button', { class: 'btn btn-ghost btn-lg', type: 'button' }, icon('quote', 16), t('copyOriginal')); b.addEventListener('click', async () => { recordTaste(work, 'copyPrompt'); const ok = await copyText(work.originalPrompt.text); toast(ok ? t('copied') : t('copyFailed')); }); return b; })() : null
+    )
   );
 
   const related = relatedWorks(catalog.works, work, 3);
