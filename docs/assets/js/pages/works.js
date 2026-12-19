@@ -95,7 +95,7 @@ export async function mountWorks(view = 'all') {
   }
 
   function makeSelect(key) {
-    const labelKey = key === 'mode' ? 'filterMode' : key === 'platform' ? 'filterPlatform' : key === 'category' ? 'filterCategory' : key === 'model' ? 'models' : key === 'prompt' ? 'filterPrompt' : key === 'source' ? 'filterSource' : 'filterSort';
+    const labelKey = key === 'mode' ? 'filterMode' : key === 'platform' ? 'filterPlatform' : key === 'category' ? 'filterCategory' : key === 'model' ? 'filterModel' : key === 'prompt' ? 'filterPrompt' : key === 'source' ? 'filterSource' : 'filterSort';
     const sel = h('select', { class: 'select', 'data-filter-key': key, 'aria-label': t(labelKey) });
     populateSelect(sel, key);
     sel.addEventListener('change', () => { state[key] = sel.value; state.limit = PAGE_SIZE; syncUrl(); syncControls(); renderResults(); });

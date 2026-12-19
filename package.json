@@ -9,6 +9,7 @@
     "build": "node scripts/build-site.mjs",
     "build:api": "node scripts/build-api.mjs",
     "fetch:covers": "node scripts/fetch-covers.mjs",
+    "optimize:covers": "node scripts/optimize-covers.mjs",
     "dev": "node scripts/dev.mjs",
     "validate": "node scripts/validate-catalog.mjs && node scripts/validate-showcases.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
