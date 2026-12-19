@@ -1,4 +1,9 @@
-# Reference: Supporting Model & Provider Registry (`/api/models.json`)
+# Reference: Supporting Model & Provider Registry (`https://atlas.hongmaple.top/api/models.json`)
+
+## Endpoint
+
+- JSON: `GET https://atlas.hongmaple.top/api/models.json`
+- Web page: `https://atlas.hongmaple.top/model-database.html`
 
 ## Purpose
 

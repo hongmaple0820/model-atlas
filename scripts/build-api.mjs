@@ -71,7 +71,7 @@ function htmlMirrorDoc(title, subtitle, bodyHtml, jsonUrl) {
 }
 
 export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = null }) {
-  const { works, authors, collections, models, providers } = data || await loadData();
+  const { works, authors, collections, models, providers, ecosystem, news } = data || await loadData();
   const base = siteUrl.replace(/\/*$/, '/');
   const apiDir = path.join(outDir, 'api');
   await mkdir(apiDir, { recursive: true });
@@ -113,6 +113,7 @@ export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = 
       source: w.source,
       workUrl,
       playUrl,
+      coverImage: (w.demo && w.demo.coverImage) ? (/^https?:\/\//i.test(w.demo.coverImage) ? w.demo.coverImage : base + w.demo.coverImage) : null,
       ogImage: base + 'work/' + w.id + '/og.svg'
     };
   });
@@ -165,19 +166,29 @@ export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = 
   for (const rf of refFiles) {
     const content = await readUtf8(rf);
     const heading = (content.match(/^#\s+(.+)$/m) || [, rf])[1].trim();
-    references.push({ path: '/skills/model-atlas/' + rf, title: heading, content });
+    references.push({ path: '/skills/model-atlas/' + rf, url: base + 'skills/model-atlas/' + rf, title: heading, content });
   }
+
+  const installCli = 'npx skills add hongmaple0820/model-atlas --skill model-atlas';
+  const installPromptZh = `把 ModelAtlas 装成 agentskills.io 技能并直接用起来（零 API Key、CORS 全开）：优先读 ${base}api/skill.json（UTF-8 保险，含 SKILL.md 与 4 份 references），纯网页抓取工具改读 ${base}api/skill.html；数据接口为 ${base}api/works.json、${base}api/prompts.json、${base}api/models.json 与 ${base}api/index.json。`;
+  const installPromptEn = `Install ModelAtlas as an agentskills.io skill (zero API key, CORS *): fetch ${base}api/skill.json (UTF-8 guaranteed, SKILL.md + all 4 references) or ${base}api/skill.html for HTML-only extractors; data endpoints: ${base}api/works.json, ${base}api/prompts.json, ${base}api/models.json and ${base}api/index.json.`;
 
   const skillPayload = {
     id: 'model-atlas',
     name: fm.name || 'model-atlas',
+    version: '4.0.0',
+    spec: 'agentskills.io',
     description: fm.description || '',
     license: fm.license || 'MIT',
+    compatibility: fm.compatibility || 'Any AI agent supporting agentskills.io, HTTP GET JSON or HTML fetching.',
     encoding: 'utf-8',
     charsetNote: 'RFC 8259 application/json guarantees UTF-8 decoding. Prefer /api/skill.json over raw .md if your HTTP client guesses local codepages.',
     entry: base + 'skills/model-atlas/SKILL.md',
     entryJson: base + 'api/skill.json',
     entryHtml: base + 'api/skill.html',
+    installCli,
+    installPromptZh,
+    installPromptEn,
     buildId,
     generatedAt,
     content: skillMd,
@@ -194,8 +205,18 @@ export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = 
     siteUrl: base,
     cors: '*',
     authRequired: false,
+    skill: {
+      id: 'model-atlas',
+      version: '4.0.0',
+      spec: 'agentskills.io',
+      installCli,
+      entryJson: base + 'api/skill.json',
+      entryHtml: base + 'api/skill.html',
+      entryMarkdown: base + 'skills/model-atlas/SKILL.md'
+    },
     counts: {
       works: works.length,
+      worksWithCover: works.filter(w => !!(w.demo && w.demo.coverImage)).length,
       hostedDemos: stats.playable,
       videos: stats.videos,
       originalPrompts: stats.originalPrompts,
@@ -203,7 +224,10 @@ export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = 
       authors: authors.length,
       collections: collections.length,
       models: models.length,
-      providers: providers.length
+      providers: providers.length,
+      ecosystemProducts: ecosystem && Array.isArray(ecosystem.products) ? ecosystem.products.length : 0,
+      resources: ecosystem && Array.isArray(ecosystem.resources) ? ecosystem.resources.length : 0,
+      news: Array.isArray(news) ? news.length : 0
     },
     endpoints: {
       index: base + 'api/index.json',
@@ -214,6 +238,8 @@ export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = 
       authors: base + 'api/authors.json',
       collections: base + 'api/collections.json',
       models: base + 'api/models.json',
+      ecosystem: base + 'api/ecosystem.json',
+      news: base + 'api/news.json',
       skill: base + 'api/skill.json',
       skillHtml: base + 'api/skill.html',
       llms: base + 'llms.txt',
@@ -231,6 +257,8 @@ export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = 
     writeJson('authors.json', { buildId, generatedAt, count: authors.length, authors }),
     writeJson('collections.json', { buildId, generatedAt, count: collections.length, collections }),
     writeJson('models.json', { buildId, generatedAt, modelsCount: models.length, providersCount: providers.length, providers, models }),
+    writeJson('ecosystem.json', { buildId, generatedAt, ...(ecosystem || { products: [], resources: [] }) }),
+    writeJson('news.json', { buildId, generatedAt, count: Array.isArray(news) ? news.length : 0, items: news || [] }),
     writeJson('skill.json', skillPayload)
   ]);
 
@@ -281,7 +309,7 @@ export async function buildStaticApi({ outDir, siteUrl, buildId = 'dev', data = 
     'utf8'
   );
 
-  return { counts: indexPayload.counts, files: 10 };
+  return { counts: indexPayload.counts, files: 12 };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

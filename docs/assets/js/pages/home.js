@@ -2,23 +2,13 @@ import { h, icon } from '../core/dom.js';
 import { t, L, tx } from '../core/i18n.js';
 import { url, workUrl } from '../core/base.js';
 import { mountShell } from '../core/shell.js';
-import { getCatalog, waitForData } from '../data/catalog.js';
+import { getCatalog, getEcosystem, waitForData } from '../data/catalog.js';
 import { workStats } from '../data/catalog-core.js';
 import { workGrid, sectionHead, rail, creatorChip, emptyState } from '../components/cards.js';
 import { revealAll, animateCount } from '../core/motion.js';
 import { initBoot, bootPhase } from '../features/boot.js';
 import { getRecent, getFavorites } from '../features/favorites.js';
 import { recommendWorks, topInterests } from '../features/taste.js';
-
-function dispatchStrip() {
-  return h('div', { class: 'dispatch-strip' },
-    h('div', { class: 'container dispatch-inner' },
-      h('span', { class: 'dispatch-badge' }, icon('zap', 12), t('dispatchBadge')),
-      h('span', { class: 'dispatch-text' }, t('dispatchText')),
-      h('a', { class: 'dispatch-link', href: url('agents.html') }, t('dispatchLink'))
-    )
-  );
-}
 
 function heroSection(catalog) {
   const stats = workStats(catalog.works);
@@ -33,13 +23,13 @@ function heroSection(catalog) {
     h('a', { class: 'pill', href: url('works.html?mode=hosted-static') }, icon('play', 14), t('quickPlayable')),
     h('a', { class: 'pill', href: url('works.html?mode=video') }, icon('video', 14), t('quickVideos')),
     h('a', { class: 'pill', href: url('works.html?prompt=original') }, icon('quote', 14), t('quickPrompts')),
-    h('a', { class: 'pill', href: url('works.html?source=yes') }, icon('code', 14), t('quickSources')),
+    h('a', { class: 'pill', href: url('models.html') }, icon('sparkles', 14), t('models')),
     h('button', { class: 'pill pill-action', type: 'button', onclick: goRandom }, icon('shuffle', 14), t('quickRandom'))
   );
   const statItems = [ [stats.works, t('statsWorks')], [stats.playable, t('statsPlayable')], [stats.originalPrompts, t('statsPrompts')], [stats.creators, t('statsCreators')] ];
   const ddNodes = [];
   const ledger = h('aside', { class: 'hero-ledger', 'aria-label': t('statsWorks') },
-    h('div', { class: 'ledger-head' }, h('span', { class: 'ledger-mark' }, 'MODELATLAS / INDEX'), h('span', {}, 'EDITION 4 · 2026')),
+    h('div', { class: 'ledger-head' }, h('span', { class: 'ledger-mark' }, 'MODELATLAS / INDEX'), h('span', {}, 'EDITION 5 · 2026')),
     h('dl', { class: 'ledger-stats' }, statItems.map(([n, label]) => {
       const dd = h('dd', { 'data-target-count': String(n) }, String(n).padStart(2, '0'));
       ddNodes.push({ dd, n });
@@ -79,6 +69,26 @@ function railSection({ eyebrow, title, copy, works, action, extra }) {
   );
 }
 
+function ecosystemPreviewSection(products) {
+  const picks = (products || []).filter(p => p.highlight).slice(0, 4);
+  if (!picks.length) return null;
+  return h('section', { class: 'home-section container' },
+    sectionHead({
+      title: tx('鸿枫生态产品推荐', 'Hongmaple Ecosystem'),
+      copy: tx('同系列开源工作流、认知记忆 OS、桌面插件包与可玩 AI 游戏盒子。', 'Sister workflows, cognitive memory OS, desktop plugins and playable AI apps.'),
+      action: h('a', { class: 'text-link', href: url('ecosystem.html') }, tx('全部生态与资源', 'All Ecosystem & Resources'), icon('arrow-right', 15))
+    }),
+    h('div', { class: 'eco-home-grid' }, picks.map(p =>
+      h('a', { class: 'eco-mini-card', href: p.url, target: '_blank', rel: 'noopener noreferrer', 'data-reveal': '' },
+        h('span', { class: 'chip chip-mode' }, p.badge),
+        h('strong', {}, L(p, 'name')),
+        h('p', {}, L(p, 'summary')),
+        h('span', { class: 'eco-mini-go' }, tx('直达体验 ↗', 'Open ↗'))
+      )
+    ))
+  );
+}
+
 async function main() {
   mountShell({ page: 'home' });
   const boot = initBoot();
@@ -86,26 +96,29 @@ async function main() {
   await waitForData();
   bootPhase(2);
   const catalog = getCatalog();
+  const eco = getEcosystem();
   const main = document.getElementById('main');
   const works = catalog.works;
   const recent = getRecent();
 
-  const editorial = works.filter(w => w.editorialPick).slice(0, 6);
-  const fallbackPicks = editorial.length ? editorial : works.slice().sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || ''))).slice(0, 6);
+  // Prefer editorial picks that have real covers for maximum first-screen visual impact
+  const editorial = works
+    .filter(w => w.editorialPick)
+    .sort((a, b) => Number(!!(b.demo && b.demo.coverImage)) - Number(!!(a.demo && a.demo.coverImage)))
+    .slice(0, 6);
+  const fallbackPicks = editorial.length ? editorial : works.slice(0, 6);
   const playable = works.filter(w => w.demo && w.demo.mode === 'hosted-static');
   const videos = works.filter(w => w.demo && (w.demo.mode === 'video' || w.demo.mode === 'image-gallery'));
   const promptWorks = works.filter(w => w.hasAnyPrompt).slice(0, 8);
   const authorsWithWorks = catalog.authors.map(a => ({ author: a, count: works.filter(w => w.authorId === a.id).length })).filter(x => x.count > 0);
 
   const nodes = [];
-  nodes.push(dispatchStrip());
   nodes.push(heroSection(catalog));
 
   if (!works.length) {
     nodes.push(h('section', { class: 'container home-section' }, emptyState({ title: t('emptyTitle'), body: t('emptyBody'), action: h('a', { class: 'btn btn-primary', href: url('submit.html') }, t('emptyAction')) })));
   }
 
-  // Personalized local-only recommendations when the user has interacted
   const recs = recommendWorks(works, { excludeIds: getFavorites().slice(0, 4), limit: 6 });
   if (recs.length >= 2) {
     const interests = topInterests();
@@ -137,17 +150,20 @@ async function main() {
   }
 
   nodes.push(railSection({ eyebrow: t('videosEyebrow'), title: t('videosTitle'), copy: t('videosCopy'), works: videos, action: h('a', { class: 'text-link', href: url('works.html?mode=video') }, t('viewAll'), icon('arrow-right', 15)) }));
-  nodes.push(railSection({ eyebrow: t('promptsEyebrow'), title: t('promptsTitle'), copy: t('promptsCopy'), works: promptWorks, action: h('a', { class: 'text-link', href: url('prompts.html') }, t('viewAll'), icon('arrow-right', 15)) }));
+  nodes.push(railSection({ eyebrow: t('promptsEyebrow'), title: t('promptsTitle'), copy: t('promptsCopy'), works: promptWorks, action: h('a', { class: 'text-link', href: url('works.html?prompt=original') }, t('viewAll'), icon('arrow-right', 15)) }));
 
   const modelCounts = new Map();
   for (const w of works) for (const m of w.models || []) modelCounts.set(m, (modelCounts.get(m) || 0) + 1);
   const topModels = Array.from(modelCounts.entries()).sort((a, b) => b[1] - a[1]).slice(0, 14);
   if (topModels.length) {
     nodes.push(h('section', { class: 'home-section container' },
-      sectionHead({ eyebrow: t('modelsRailEyebrow'), title: t('modelsRailTitle'), copy: t('modelsRailCopy') }),
+      sectionHead({ eyebrow: t('modelsRailEyebrow'), title: t('modelsRailTitle'), copy: t('modelsRailCopy'), action: h('a', { class: 'text-link', href: url('models.html') }, t('modelsShowdownTitle'), icon('arrow-right', 15)) }),
       h('div', { class: 'model-rail', 'data-reveal': '' }, topModels.map(([name, count]) => h('a', { class: 'model-pill', href: url('works.html?model=' + encodeURIComponent(name)) }, icon('sparkles', 14), h('span', {}, name), h('b', {}, String(count))))),
     ));
   }
+
+  const ecoSec = ecosystemPreviewSection(eco.products);
+  if (ecoSec) nodes.push(ecoSec);
 
   if (recent.length) {
     const recentWorks = recent.map(r => works.find(w => w.id === r.id)).filter(Boolean).slice(0, 6);
@@ -167,7 +183,7 @@ async function main() {
       h('div', { class: 'cta-actions' },
         h('a', { class: 'btn btn-primary btn-lg', href: url('submit.html') }, t('submitCta'), icon('arrow-right', 17)),
         h('a', { class: 'btn btn-ghost btn-lg', href: url('agents.html') }, icon('cpu', 17), t('agents')),
-        h('a', { class: 'btn btn-ghost btn-lg', href: 'https://github.com/hongmaple0820/model-atlas', target: '_blank', rel: 'noopener noreferrer' }, icon('github', 17), t('github'))
+        h('a', { class: 'btn btn-ghost btn-lg', href: url('about.html') }, icon('info', 17), t('about'))
       )
     )
   ));

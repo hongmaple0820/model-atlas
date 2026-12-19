@@ -9,6 +9,7 @@ docs/                              source site (also the dev preview target)
   item.html?id=<work-id>           作品详情 (query URL for source mode)
   play.html?id=<work-id>           放映厅 (hosted demo / video facade)
   box.html                         我的盒子 (local favorites + recent + share)
+  agents.html                      Agent 接入中心 (标准 Skill 卡 + 接入提示词 + 试跑台 + 静态 API)
   submit.html                      投稿向导 (local draft + GitHub issue link)
   404.html
   model-database.html model.html models.html    supporting model index
@@ -65,7 +66,7 @@ Use kebab-case IDs. IDs are immutable once published; add an alias/redirect if a
 - **Prompts** — works carrying an original or editorial prompt; original and adapted prompts are separated.
 - **Creators** — author directory and per-creator works.
 - **Models & tools** — supporting index linked from related pages, not the homepage hero.
-- **Agent access** — machine-readable exports (`data/catalog.js`, `feed.json`, `llms.txt`) are real; MCP/API stays planned until implemented.
+- **Agent access** — unified `agentskills.io` skill (`skills/model-atlas/`), `/agents.html` interactive hub, CORS-open `/api/*.json` & `/api/*.html` mirrors, `llms.txt`, `llms-full.txt`, and feeds are shipped; MCP server remains planned until implemented.
 
 ## Quality and discovery
 - The website index in `docs/data/catalog.js` is the single source for cards and showcase metadata; do not duplicate item metadata in HTML.

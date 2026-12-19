@@ -22,10 +22,24 @@ export async function loadData() {
   ]);
   let imported = null;
   if (await existsFile('docs/data/works-imported.js')) imported = await loadScript('docs/data/works-imported.js', 'MODELATLAS_IMPORTED');
+  let covers = {};
+  if (await existsFile('docs/data/covers.js')) covers = (await loadScript('docs/data/covers.js', 'MODELATLAS_COVERS')) || {};
+  let ecosystem = null;
+  if (await existsFile('docs/data/ecosystem.js')) ecosystem = await loadScript('docs/data/ecosystem.js', 'MODELATLAS_ECOSYSTEM');
+  let news = [];
+  if (await existsFile('docs/data/news.js')) news = (await loadScript('docs/data/news.js', 'MODELATLAS_NEWS')) || [];
+
   const merged = imported || {};
+  const allWorks = [...(works || []), ...((merged && Array.isArray(merged.works)) ? merged.works : [])].map(w => {
+    if (w && w.demo && !w.demo.coverImage && covers[w.id]) {
+      return { ...w, demo: { ...w.demo, coverImage: covers[w.id] } };
+    }
+    return w;
+  });
+
   return {
-    works: [...(works || []), ...((merged && Array.isArray(merged.works)) ? merged.works : [])],
+    works: allWorks,
     authors: [...(authors || []), ...((merged && Array.isArray(merged.authors)) ? merged.authors : [])],
-    collections, models, providers
+    collections, models, providers, covers, ecosystem, news
   };
 }

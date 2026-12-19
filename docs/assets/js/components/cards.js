@@ -1,4 +1,4 @@
-import { h, icon, cx } from '../core/dom.js';
+import { h, icon, cx, copyText } from '../core/dom.js';
 import { t, L, labelOf } from '../core/i18n.js';
 import { BASE, workUrl } from '../core/base.js';
 import { resolveExperience } from '../data/media.js';
@@ -83,8 +83,10 @@ export function coverNode(work, opts = {}) {
   const modeIcon = (demo.mode && { 'hosted-static': 'play', 'video': 'video', 'external-site': 'arrow-up-right', 'image-gallery': 'image', 'interactive-embed': 'layers' }[demo.mode]) || 'grid';
   if (exp.cover) {
     const img = h('img', { class: 'work-cover-img', src: exp.cover, alt: exp.coverAlt || L(work, 'title'), loading: opts.eager ? 'eager' : 'lazy', decoding: 'async', width: '640', height: '400' });
-    img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+    const markLoaded = () => img.classList.add('is-loaded');
+    img.addEventListener('load', markLoaded, { once: true });
     img.addEventListener('error', () => { const ph = coverPlaceholder(work, label); img.replaceWith(ph); }, { once: true });
+    if (img.complete && img.naturalWidth > 0) markLoaded();
     return h('div', { class: 'work-cover has-image' }, img, h('span', { class: 'work-cover-mode' }, icon(modeIcon, 13), label));
   }
   return coverPlaceholder(work, label);
@@ -160,12 +162,32 @@ export function favoriteButton(work, { large = false } = {}) {
   return btn;
 }
 
+export function promptCopyButton(work) {
+  const promptText = (work.originalPrompt && work.originalPrompt.text) || work.prompt || '';
+  if (!promptText) return null;
+  const btn = h('button', {
+    class: 'signal-btn signal-prompt',
+    type: 'button',
+    title: t('copyPromptQuick'),
+    'aria-label': t('copyPromptQuick') + ' · ' + L(work, 'title')
+  }, icon('copy', 11), t('copyPromptQuick'));
+  btn.addEventListener('click', async event => {
+    event.preventDefault();
+    event.stopPropagation();
+    recordTaste(work, 'copyPrompt');
+    const ok = await copyText(promptText);
+    toast(ok ? t('copied') : t('copyFailed'));
+  });
+  return btn;
+}
+
 export function workCard(work, { eager = false, compact = false, query = '' } = {}) {
   const title = L(work, 'title');
   const summary = L(work, 'summary');
   const author = work.author;
   const href = workUrl(work.id);
   const statCount = work.stats && (work.stats.views ? formatCompactCount(work.stats.views) + ' ' + t('statsViews') : work.stats.likes ? formatCompactCount(work.stats.likes) + ' ' + t('statsLikes') : '');
+  const copyPromptBtn = promptCopyButton(work);
 
   const body = h('div', { class: 'work-card-body' },
     h('div', { class: 'work-card-meta' }, modeChip(work), platformChip(work), statusBadge(work), ...(work.models || []).slice(0, 1).map(m => h('span', { class: 'chip chip-model' }, m))),
@@ -175,7 +197,7 @@ export function workCard(work, { eager = false, compact = false, query = '' } = 
       author ? h('span', { class: 'work-author' }, icon('user', 12), L(author, 'name')) : null,
       h('span', { class: 'work-signals' },
         statCount ? h('span', { class: 'signal signal-stat', title: t('statsNote') }, statCount) : null,
-        work.hasOriginalPrompt ? h('span', { class: 'signal signal-prompt', title: t('hasOriginalPrompt') }, icon('quote', 11), 'Prompt') : null,
+        copyPromptBtn,
         work.hasSource ? h('span', { class: 'signal', title: t('hasSource') }, icon('code', 11), 'Code') : null,
         work.editorialPick ? h('span', { class: 'signal signal-pick', title: t('editorialEyebrow') }, icon('star', 11), 'Pick') : null
       )
@@ -198,6 +220,7 @@ export function workRow(work, { query = '' } = {}) {
   const href = workUrl(work.id);
   const indexNo = String((hashHue(work.id) % 900) + 100);
   const statCount = work.stats && (work.stats.views ? formatCompactCount(work.stats.views) : work.stats.likes ? '♥ ' + formatCompactCount(work.stats.likes) : '');
+  const promptText = (work.originalPrompt && work.originalPrompt.text) || work.prompt || '';
 
   return h('article', { class: 'work-row', 'data-work-id': work.id },
     h('span', { class: 'work-row-no' }, 'No.' + indexNo),
@@ -212,6 +235,7 @@ export function workRow(work, { query = '' } = {}) {
       statCount ? h('span', { class: 'work-row-stat' }, statCount) : null
     ),
     h('div', { class: 'work-row-actions' },
+      promptText ? h('button', { class: 'icon-btn', type: 'button', title: t('copyPromptQuick'), 'aria-label': t('copyPromptQuick'), onclick: async () => { recordTaste(work, 'copyPrompt'); const ok = await copyText(promptText); toast(ok ? t('copied') : t('copyFailed')); } }, icon('copy', 15)) : null,
       h('button', { class: 'icon-btn', type: 'button', title: t('quickPeek'), 'aria-label': t('quickPeek'), onclick: () => openQuickPeek(work) }, icon('eye', 16)),
       h('button', { class: 'icon-btn', type: 'button', title: t('sharePoster'), 'aria-label': t('sharePoster'), onclick: () => openSharePoster(work) }, icon('poster', 16)),
       favoriteButton(work, { large: false })

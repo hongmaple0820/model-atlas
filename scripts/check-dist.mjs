@@ -20,11 +20,12 @@ const SITE_URL = (process.env.SITE_URL || 'https://atlas.hongmaple.top/').replac
 const siteBase = new URL(SITE_URL).pathname.replace(/\/*$/, '/');
 const failures = [];
 const mustExist = [
-  'index.html', 'works.html', 'prompts.html', 'agents.html', 'creators.html', 'box.html', 'item.html', 'play.html', 'author.html', 'submit.html', '404.html',
-  'model-database.html', 'model.html', 'models.html', 'manifest.webmanifest', 'sw.js', 'sitemap.xml', 'robots.txt', 'feed.json', 'feed.xml', 'llms.txt', 'llms-full.txt',
+  'index.html', 'works.html', 'prompts.html', 'models.html', 'ecosystem.html', 'agents.html', 'about.html', 'news.html', 'creators.html', 'box.html', 'item.html', 'play.html', 'author.html', 'submit.html', '404.html',
+  'model-database.html', 'model.html', 'manifest.webmanifest', 'sw.js', 'sitemap.xml', 'robots.txt', 'feed.json', 'feed.xml', 'llms.txt', 'llms-full.txt',
   'assets/icon-192.png', 'assets/icon-512.png',
+  'assets/social/wechat-mp.png', 'assets/social/support-wechat.png', 'assets/social/support-alipay.png', 'assets/social/support-zsxq.jpg',
   'api/index.json', 'api/works.json', 'api/works.html', 'api/prompts.json', 'api/prompts.html',
-  'api/authors.json', 'api/collections.json', 'api/models.json', 'api/skill.json', 'api/skill.html',
+  'api/authors.json', 'api/collections.json', 'api/models.json', 'api/ecosystem.json', 'api/news.json', 'api/skill.json', 'api/skill.html',
   'skills/model-atlas/SKILL.md'
 ];
 for (const rel of mustExist) {

@@ -60,7 +60,7 @@ const speculationTag = '<script type="speculationrules">' + JSON.stringify({
   }],
   prerender: [{
     source: 'document',
-    where: { href_matches: '/(index\\.html|works\\.html|prompts\\.html|creators\\.html|agents\\.html|work/.*)' },
+    where: { href_matches: '/(index\\.html|works\\.html|models\\.html|ecosystem\\.html|agents\\.html|about\\.html|news\\.html|work/.*)' },
     eagerness: 'conservative'
   }]
 }) + '</script>';
@@ -184,6 +184,8 @@ for (const work of works) {
     '  <script defer src="../../data/catalog.js"></script>',
     '  <script defer src="../../data/collections.js"></script>',
     '  <script defer src="../../data/works-imported.js"></script>',
+    '  <script defer src="../../data/covers.js"></script>',
+    '  <script defer src="../../data/news.js"></script>',
     '  <script type="module" src="../../assets/js/pages/item.js"></script>',
     '</head>',
     '<body data-page="works">',
@@ -204,9 +206,12 @@ const latestUpdate = works.map(w => w.updatedAt).sort().reverse()[0] || today;
 const pageUrls = [
   { loc: SITE_URL, lastmod: latestUpdate, priority: '1.0' },
   { loc: SITE_URL + 'works.html', lastmod: latestUpdate, priority: '0.9' },
-  { loc: SITE_URL + 'prompts.html', lastmod: latestUpdate, priority: '0.8' },
+  { loc: SITE_URL + 'models.html', lastmod: latestUpdate, priority: '0.8' },
+  { loc: SITE_URL + 'ecosystem.html', lastmod: latestUpdate, priority: '0.8' },
   { loc: SITE_URL + 'agents.html', lastmod: latestUpdate, priority: '0.8' },
-  { loc: SITE_URL + 'creators.html', lastmod: latestUpdate, priority: '0.7' },
+  { loc: SITE_URL + 'about.html', lastmod: latestUpdate, priority: '0.7' },
+  { loc: SITE_URL + 'news.html', lastmod: latestUpdate, priority: '0.7' },
+  { loc: SITE_URL + 'creators.html', lastmod: latestUpdate, priority: '0.6' },
   { loc: SITE_URL + 'model-database.html', lastmod: latestUpdate, priority: '0.5' },
   { loc: SITE_URL + 'submit.html', lastmod: latestUpdate, priority: '0.4' }
 ];
@@ -248,11 +253,14 @@ const llmsLines = [
   '## Pages',
   '',
   '- [Home](' + SITE_URL + ')',
-  '- [Works library](' + SITE_URL + 'works.html)',
-  '- [Prompt library](' + SITE_URL + 'prompts.html)',
-  '- [Agent & Static API Hub](' + SITE_URL + 'agents.html)',
+  '- [Works & Prompts library](' + SITE_URL + 'works.html)',
+  '- [Model Showdown](' + SITE_URL + 'models.html)',
+  '- [Hongmaple Ecosystem & Resources](' + SITE_URL + 'ecosystem.html)',
+  '- [Agent Skill & Static API Hub](' + SITE_URL + 'agents.html)',
+  '- [Bulletin & Updates](' + SITE_URL + 'news.html)',
+  '- [About & Disclaimer](' + SITE_URL + 'about.html)',
   '- [Creators](' + SITE_URL + 'creators.html)',
-  '- [Model index (supporting)](' + SITE_URL + 'model-database.html)',
+  '- [Supporting Model Specs](' + SITE_URL + 'model-database.html)',
   '',
   '## Works',
   ''
@@ -296,10 +304,10 @@ await writeFile(path.join(distDir, 'manifest.webmanifest'), JSON.stringify(manif
 
 // ---- service worker: LEAN App-Shell precache (~22 core files instead of 230+) + SWR runtime caching ----
 const corePrecache = [
-  'index.html', 'works.html', 'prompts.html', 'agents.html', 'creators.html', 'box.html', 'item.html', 'play.html', '404.html',
+  'index.html', 'works.html', 'models.html', 'ecosystem.html', 'agents.html', 'about.html', 'news.html', 'creators.html', 'box.html', 'item.html', 'play.html', '404.html',
   'manifest.webmanifest', 'assets/model-atlas-mark.svg', 'assets/icon-192.png',
   'assets/fonts/fonts.css', 'assets/css/tokens.css', 'assets/css/atlas.css',
-  'data/catalog.js', 'data/collections.js', 'data/works-imported.js',
+  'data/catalog.js', 'data/collections.js', 'data/works-imported.js', 'data/covers.js', 'data/ecosystem.js', 'data/news.js',
   'assets/js/theme-init.js', 'assets/js/core/shell.js', 'assets/js/data/search.js', 'assets/js/pages/home.js', 'assets/js/pages/works.js'
 ];
 const versionedPrecache = corePrecache.map(p => /\.(css|js)$/.test(p) || p.startsWith('data/') ? p + '?v=' + buildId : p);

@@ -13,10 +13,22 @@ export async function waitForData() {
 export function getCatalog() {
   if (cached) return cached;
   const imported = window.MODELATLAS_IMPORTED || {};
-  const works = [...(Array.isArray(window.MODELATLAS_CATALOG) ? window.MODELATLAS_CATALOG : []), ...(Array.isArray(imported.works) ? imported.works : [])];
-  const authors = [...(Array.isArray(window.MODELATLAS_AUTHORS) ? window.MODELATLAS_AUTHORS : []), ...(Array.isArray(imported.authors) ? imported.authors : [])];
+  const covers = window.MODELATLAS_COVERS || {};
+  const rawWorks = [
+    ...(Array.isArray(window.MODELATLAS_CATALOG) ? window.MODELATLAS_CATALOG : []),
+    ...(Array.isArray(imported.works) ? imported.works : [])
+  ].map(w => {
+    if (w && w.demo && !w.demo.coverImage && covers[w.id]) {
+      return { ...w, demo: { ...w.demo, coverImage: covers[w.id] } };
+    }
+    return w;
+  });
+  const authors = [
+    ...(Array.isArray(window.MODELATLAS_AUTHORS) ? window.MODELATLAS_AUTHORS : []),
+    ...(Array.isArray(imported.authors) ? imported.authors : [])
+  ];
   const collections = window.MODELATLAS_COLLECTIONS || [];
-  cached = normalizeCatalog(works, authors, collections);
+  cached = normalizeCatalog(rawWorks, authors, collections);
   return cached;
 }
 
@@ -32,3 +44,5 @@ export function getAuthor(id) {
 
 export function getModels() { return Array.isArray(window.MODELATLAS_MODELS) ? window.MODELATLAS_MODELS : []; }
 export function getProviders() { return Array.isArray(window.MODELATLAS_PROVIDERS) ? window.MODELATLAS_PROVIDERS : []; }
+export function getEcosystem() { return window.MODELATLAS_ECOSYSTEM || { products: [], resources: [] }; }
+export function getNews() { return Array.isArray(window.MODELATLAS_NEWS) ? window.MODELATLAS_NEWS : []; }

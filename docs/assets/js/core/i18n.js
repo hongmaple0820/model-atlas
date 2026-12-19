@@ -4,7 +4,7 @@ import { STATUSES, MODES, PLATFORMS, CATEGORIES } from './constants.js';
 const zh = {
   brand: 'ModelAtlas', tagline: 'AI 作品盒子',
   skipToContent: '跳到主内容', primaryNav: '主导航', mobileNav: '快捷导航',
-  discover: '发现', works: '作品', prompts: '提示词', creators: '作者', models: '模型', box: '我的盒子', submit: '投稿', search: '搜索',
+  discover: '发现', works: '作品库', prompts: '提示词', creators: '作者', models: '模型对照', ecosystem: '生态资源', about: '关于我们', news: '公告中心', box: '我的盒子', submit: '投稿', search: '搜索',
   theme: '切换主题', themeLight: '亮色画廊', themeDark: '暗色放映厅', themeSystem: '跟随系统', language: '切换语言', menu: '菜单',
   close: '关闭', back: '返回', copy: '复制', copied: '已复制', copyFailed: '复制失败，请手动选择文本。',
   viewAll: '查看全部', viewDetail: '查看作品', open: '打开', openNewTab: '在新标签页打开',
@@ -83,7 +83,8 @@ const zh = {
   toTop: '回到顶部', toBottom: '直达底部', railPrev: '上一屏', railNext: '下一屏',
   modelsRailEyebrow: '按模型找作品', modelsRailTitle: '你正在用哪个模型？', modelsRailCopy: '从模型出发，直接看它被用来做过什么。',
   statsTitle: '热度数据', statsNote: '数字来自公开接口的抓取时点，并非实时数据。', statsViews: '播放', statsLikes: '点赞', statsComments: '评论', statsDanmaku: '弹幕', statsSource: '数据来源', statsFetchedAt: '抓取日期',
-  agents: 'Agent API', agentsTitle: 'Agent 与静态 API 接入', agentsLede: '零鉴权、零 API Key 的纯静态 JSON + HTML 镜像与 agentskills.io 技能包，供任何 AI Agent 直接检索 ModelAtlas。',
+  agents: 'Agent 技能', agentsTitle: 'Agent 接入与标准 Skill', agentsLede: '遵循 agentskills.io 规范的单一技能包（model-atlas）：一键复制接入提示词发给任意对话 Agent，或用一条 CLI 命令安装到本地 IDE。零 API Key、CORS 全开。',
+  skillCopyPrompt: '复制 Agent 接入提示词', skillPromptCopied: '接入提示词已复制 — 直接粘贴发给你的 AI Agent', skillCopyCli: '复制 CLI 安装命令', skillCopySample: '复制示例问法',
   quickPeek: '快速预览', quickPeekHint: '不离开当前位置，直接查看提示词、体验与来源',
   sharePoster: '典藏分享卡', posterTitle: '生成典藏分享卡', posterSubtitle: 'Edition 4 印刷级画报 · 附带可扫二维码 · 本地 Canvas 渲染不上传',
   posterDownloadPng: '下载 PNG', posterDownloadWebp: '下载 WebP', posterCopyImg: '复制图片', posterCopyLink: '复制直链',
@@ -96,13 +97,19 @@ const zh = {
   launchCopied: '已复制提示词，正在打开 {tool}…',
   cmdActions: '快捷命令', cmdRecent: '最近搜索', cmdToggleTheme: '切换明暗主题', cmdToggleLang: '切换中/英文', cmdRandomWork: '随机打开一件作品', cmdOpenAgents: '打开 Agent API 接入中心',
   kbdHint: '快捷键：J/K 切换卡片 · Space 快速预览 · ⌘K 搜索 · Home/End 顶底直达',
-  apiCopyUrl: '复制地址', apiCopyCurl: '复制 curl', apiPreview: '实时预览', apiLoading: '正在加载 JSON…'
+  apiCopyUrl: '复制地址', apiCopyCurl: '复制 curl', apiPreview: '实时预览', apiLoading: '正在加载 JSON…',
+  copyPromptQuick: '复制提示词',
+  noticeAll: '全部公告', noticeClose: '收起公告条',
+  ecoTitle: '鸿枫生态与 AI 资源库', ecoLede: '工作流、记忆系统、桌面插件、同系 AI 应用，以及精选免费开源创作资源站——一站直达。',
+  aboutTitle: '关于我们与免责声明', aboutLede: '关于 ModelAtlas、免费投稿指南、作者鸿枫全渠道联系、赞赏社群与版权声明。',
+  newsTitle: '公告中心', newsLede: '版本更新、收录上新、生态动态与投稿引导。常驻公告置顶显示。',
+  modelsShowdownTitle: '模型对照实验室', modelsShowdownLede: '按模型直接看真实代表作，并在同一创作领域里横向对照各路模型的表现；底部附带支撑模型参数索引与 WaytoAGI 模型档案。'
 };
 
 const en = {
   brand: 'ModelAtlas', tagline: 'AI work box',
   skipToContent: 'Skip to main content', primaryNav: 'Primary navigation', mobileNav: 'Quick navigation',
-  discover: 'Discover', works: 'Works', prompts: 'Prompts', creators: 'Creators', models: 'Models', box: 'My box', submit: 'Submit', search: 'Search',
+  discover: 'Discover', works: 'Works', prompts: 'Prompts', creators: 'Creators', models: 'Models', ecosystem: 'Ecosystem', about: 'About', news: 'Bulletin', box: 'My box', submit: 'Submit', search: 'Search',
   theme: 'Toggle theme', themeLight: 'Light gallery', themeDark: 'Dark theater', themeSystem: 'System', language: 'Switch language', menu: 'Menu',
   close: 'Close', back: 'Back', copy: 'Copy', copied: 'Copied', copyFailed: 'Copy failed — select the text manually.',
   viewAll: 'View all', viewDetail: 'View work', open: 'Open', openNewTab: 'Open in new tab',
@@ -181,7 +188,8 @@ const en = {
   toTop: 'Back to top', toBottom: 'Jump to bottom', railPrev: 'Previous', railNext: 'Next',
   modelsRailEyebrow: 'BY MODEL', modelsRailTitle: 'Which model do you use?', modelsRailCopy: 'Start from a model and see what people build with it.',
   statsTitle: 'Popularity (dated source)', statsNote: 'Counts are a snapshot from public APIs at fetch time, not live data.', statsViews: 'Views', statsLikes: 'Likes', statsComments: 'Comments', statsDanmaku: 'Danmaku', statsSource: 'Source', statsFetchedAt: 'Fetched',
-  agents: 'Agent API', agentsTitle: 'Agent & Static API Hub', agentsLede: 'Zero-auth, zero-API-key static JSON endpoints, HTML table mirrors and an agentskills.io skill pack for AI agents.',
+  agents: 'Agent Skill', agentsTitle: 'Agent Skills & Integration', agentsLede: 'One canonical agentskills.io skill pack (model-atlas): copy a ready-to-paste prompt for any chat Agent or install via one CLI command. Zero API keys, CORS *.',
+  skillCopyPrompt: 'Copy Agent install prompt', skillPromptCopied: 'Install prompt copied — paste it straight into your AI Agent', skillCopyCli: 'Copy CLI install command', skillCopySample: 'Copy sample prompt',
   quickPeek: 'Quick peek', quickPeekHint: 'Inspect prompt, preview and links without leaving your scroll position',
   sharePoster: 'Share poster', posterTitle: 'Archival Share Poster', posterSubtitle: 'Edition 4 print-grade card · scannable QR code · rendered locally on Canvas',
   posterDownloadPng: 'Download PNG', posterDownloadWebp: 'Download WebP', posterCopyImg: 'Copy image', posterCopyLink: 'Copy link',
@@ -194,7 +202,13 @@ const en = {
   launchCopied: 'Prompt copied — opening {tool}…',
   cmdActions: 'Commands', cmdRecent: 'Recent searches', cmdToggleTheme: 'Toggle light / dark theme', cmdToggleLang: 'Switch language (ZH / EN)', cmdRandomWork: 'Open a random work', cmdOpenAgents: 'Open Agent API Hub',
   kbdHint: 'Keys: J/K step cards · Space quick peek · ⌘K search · Home/End top & bottom',
-  apiCopyUrl: 'Copy URL', apiCopyCurl: 'Copy curl', apiPreview: 'Live preview', apiLoading: 'Loading JSON…'
+  apiCopyUrl: 'Copy URL', apiCopyCurl: 'Copy curl', apiPreview: 'Live preview', apiLoading: 'Loading JSON…',
+  copyPromptQuick: 'Copy prompt',
+  noticeAll: 'All notices', noticeClose: 'Dismiss notice',
+  ecoTitle: 'Hongmaple Ecosystem & AI Resources', ecoLede: 'Workflows, cognitive memory OS, desktop plugins, sister AI apps, and vetted free creator resources in one place.',
+  aboutTitle: 'About & Disclaimer', aboutLede: 'About ModelAtlas, free submission guide, author contacts, community support and copyright disclaimer.',
+  newsTitle: 'Bulletin & Updates', newsLede: 'Release updates, new additions, ecosystem news and submission guidance. Pinned notices stay on top.',
+  modelsShowdownTitle: 'Model Showdown', modelsShowdownLede: 'Browse real works grouped by model and compare competing models side-by-side by domain, backed by the dated model specs index and WaytoAGI Archive.'
 };
 
 const DICTS = { zh, en };

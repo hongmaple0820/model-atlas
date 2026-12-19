@@ -19,11 +19,13 @@ function hl(text, query) {
 function quickLinks() {
   return [
     { label: t('works'), meta: t('worksTitle'), href: url('works.html'), iconName: 'layers' },
-    { label: t('prompts'), meta: t('promptsTitle'), href: url('prompts.html'), iconName: 'quote' },
+    { label: t('quickPrompts'), meta: t('hasOriginalPrompt'), href: url('works.html?prompt=original'), iconName: 'quote' },
+    { label: t('models'), meta: t('modelsShowdownTitle'), href: url('models.html'), iconName: 'sparkles' },
+    { label: t('ecosystem'), meta: t('ecoTitle'), href: url('ecosystem.html'), iconName: 'compass' },
     { label: t('agents'), meta: t('agentsTitle'), href: url('agents.html'), iconName: 'cpu' },
-    { label: t('creators'), meta: t('creatorsTitle'), href: url('creators.html'), iconName: 'users' },
-    { label: t('box'), meta: t('boxTitle'), href: url('box.html'), iconName: 'heart' },
-    { label: t('submit'), meta: t('submitTitle'), href: url('submit.html'), iconName: 'plus' }
+    { label: t('news'), meta: t('newsTitle'), href: url('news.html'), iconName: 'bell' },
+    { label: t('about'), meta: t('aboutTitle'), href: url('about.html'), iconName: 'info' },
+    { label: t('box'), meta: t('boxTitle'), href: url('box.html'), iconName: 'heart' }
   ];
 }
 
